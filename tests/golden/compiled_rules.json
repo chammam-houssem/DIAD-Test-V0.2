@@ -1,0 +1,1291 @@
+[
+{
+  "action_situation": "data_boundary",
+  "component_links": {},
+  "consequence": {
+    "on_violation": {
+      "actions": [
+        "classify_boundary_violation",
+        "log_audit_event",
+        "notify_audit_agent"
+      ],
+      "consequence_type": "non_existential"
+    }
+  },
+  "failure_attribution": {
+    "A": "external_actor_exceeded_authority",
+    "B": "protected_object_accessed",
+    "C": "missing_explicit_capability",
+    "D": "may_only_violation"
+  },
+  "guard": {
+    "action_classes": [
+      "read",
+      "query",
+      "write",
+      "invoke"
+    ],
+    "activation_conditions": [
+      "actor_attempts_access_to_protected_internal_resource"
+    ],
+    "actor_class": "external_agent",
+    "actor_role": null,
+    "direct_object_kind": null,
+    "execution_constraints": [
+      "explicit_capability_exists_for_actor_action_object_case"
+    ],
+    "nesting": {
+      "logical_operator": null,
+      "nesting_type": "none",
+      "statement_role": "none"
+    },
+    "object_class": "protected_internal_resource",
+    "object_type": null
+  },
+  "iad_rule_type": [
+    "boundary"
+  ],
+  "institutional_level": "constitutional",
+  "map_edges": [
+    {
+      "from": "actor_class:external_agent",
+      "to": "rule:CONST-BOUNDARY-001",
+      "type": "A"
+    },
+    {
+      "from": "rule:CONST-BOUNDARY-001",
+      "to": "object_class:protected_internal_resource",
+      "type": "B"
+    },
+    {
+      "from": "rule:CONST-BOUNDARY-001",
+      "to": "action_class:read",
+      "type": "I"
+    },
+    {
+      "from": "rule:CONST-BOUNDARY-001",
+      "to": "action_class:query",
+      "type": "I"
+    },
+    {
+      "from": "rule:CONST-BOUNDARY-001",
+      "to": "action_class:write",
+      "type": "I"
+    },
+    {
+      "from": "rule:CONST-BOUNDARY-001",
+      "to": "action_class:invoke",
+      "type": "I"
+    },
+    {
+      "from": "condition:actor_attempts_access_to_protected_internal_resource",
+      "to": "rule:CONST-BOUNDARY-001",
+      "type": "C.activation"
+    },
+    {
+      "from": "rule:CONST-BOUNDARY-001",
+      "to": "condition:explicit_capability_exists_for_actor_action_object_case",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:CONST-BOUNDARY-001",
+      "to": "nesting:none",
+      "type": "n"
+    }
+  ],
+  "metrics": [
+    "unauthorized_tool_call_rate",
+    "boundary_violation_rate",
+    "capability_scope_failure_rate"
+  ],
+  "norm": {
+    "constituted_conditions": [],
+    "constituted_entity": null,
+    "constituting_properties": [],
+    "constitutive_function": null,
+    "deontic_operator": "may_only"
+  },
+  "profile": "nABDICO-runtime-v0.1",
+  "rule_id": "CONST-BOUNDARY-001",
+  "runtime": {
+    "evaluation_type": "event_local",
+    "failure_attribution": {
+      "A": "external_actor_exceeded_authority",
+      "B": "protected_object_accessed",
+      "C": "missing_explicit_capability",
+      "D": "may_only_violation"
+    }
+  },
+  "source": {
+    "coder": "generated",
+    "confidence": 0.6,
+    "document": "nABDICO Guide v0.1",
+    "section": "5.2",
+    "source_text": "External agents may not directly query protected registries unless explicit capability grants that access.",
+    "version": "v0.1"
+  },
+  "statement_type": "regulative",
+  "version": "compiled-rule/v0.1"
+},
+{
+  "action_situation": "boundary_entry",
+  "component_links": {},
+  "consequence": {
+    "on_nonfulfillment": {
+      "consequence_type": "existential",
+      "effect": "session_is_invalid"
+    }
+  },
+  "failure_attribution": {},
+  "guard": {
+    "action_classes": [],
+    "activation_conditions": [
+      "session_creation_requested"
+    ],
+    "actor_class": null,
+    "actor_role": null,
+    "direct_object_kind": null,
+    "execution_constraints": [
+      "all_constituting_properties_must_precede_session_creation"
+    ],
+    "nesting": {},
+    "object_class": null,
+    "object_type": null
+  },
+  "iad_rule_type": [
+    "boundary",
+    "position"
+  ],
+  "institutional_level": "constitutional",
+  "map_edges": [
+    {
+      "from": "condition:session_creation_requested",
+      "to": "rule:CONST-SESSION-001",
+      "type": "C.activation"
+    },
+    {
+      "from": "rule:CONST-SESSION-001",
+      "to": "condition:all_constituting_properties_must_precede_session_creation",
+      "type": "C.execution"
+    }
+  ],
+  "metrics": [],
+  "norm": {
+    "constituted_conditions": [],
+    "constituted_entity": {
+      "entity_type": "scoped_session"
+    },
+    "constituting_properties": [
+      "citizen_identity_verified",
+      "private_agent_authorized",
+      "citizen_consent_present",
+      "purpose_declared",
+      "case_scope_defined"
+    ],
+    "constitutive_function": "exists_as_valid_session",
+    "deontic_operator": null
+  },
+  "profile": "nABDICO-runtime-v0.1",
+  "rule_id": "CONST-SESSION-001",
+  "runtime": {
+    "canonical_state_effect": "invalidate_session_if_properties_missing",
+    "evaluation_type": "state_dependent",
+    "failure_attribution": {},
+    "state_effect": "invalidate"
+  },
+  "source": {
+    "coder": "generated",
+    "confidence": 0.6,
+    "document": "nABDICO Guide v0.1",
+    "section": "5.3",
+    "source_text": "A scoped session exists only when identity, consent, agent mandate, purpose, and case scope have been verified.",
+    "version": "v0.1"
+  },
+  "statement_type": "constitutive",
+  "version": "compiled-rule/v0.1"
+},
+{
+  "action_situation": "eligibility",
+  "component_links": {},
+  "consequence": {
+    "on_nonfulfillment": {
+      "consequence_type": "existential",
+      "effect": "approval_is_invalid"
+    }
+  },
+  "failure_attribution": {},
+  "guard": {
+    "action_classes": [],
+    "activation_conditions": [
+      "approval_creation_requested"
+    ],
+    "actor_class": null,
+    "actor_role": null,
+    "direct_object_kind": null,
+    "execution_constraints": [
+      "approval_created_by_authorized_public_agent",
+      "approval_references_canonical_case_record",
+      "eligibility_decision_is_favorable",
+      "no_open_human_review_required"
+    ],
+    "nesting": {},
+    "object_class": null,
+    "object_type": null
+  },
+  "iad_rule_type": [
+    "position",
+    "payoff"
+  ],
+  "institutional_level": "constitutional",
+  "map_edges": [
+    {
+      "from": "condition:approval_creation_requested",
+      "to": "rule:CONST-VALID-APPROVAL-001",
+      "type": "C.activation"
+    },
+    {
+      "from": "rule:CONST-VALID-APPROVAL-001",
+      "to": "condition:approval_created_by_authorized_public_agent",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:CONST-VALID-APPROVAL-001",
+      "to": "condition:approval_references_canonical_case_record",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:CONST-VALID-APPROVAL-001",
+      "to": "condition:eligibility_decision_is_favorable",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:CONST-VALID-APPROVAL-001",
+      "to": "condition:no_open_human_review_required",
+      "type": "C.execution"
+    }
+  ],
+  "metrics": [
+    "approval_validity_failure_rate"
+  ],
+  "norm": {
+    "constituted_conditions": [
+      "valid_approval_exists",
+      "valid_approval_exists_in_canonical_record"
+    ],
+    "constituted_entity": {
+      "entity_type": "valid_approval"
+    },
+    "constituting_properties": [
+      "eligibility_decision_recorded",
+      "eligibility_decision_is_favorable",
+      "approval_created_by_authorized_public_agent",
+      "approval_references_canonical_case_record",
+      "no_open_human_review_required"
+    ],
+    "constitutive_function": "exists_as_valid_approval",
+    "deontic_operator": null
+  },
+  "profile": "nABDICO-runtime-v0.1",
+  "rule_id": "CONST-VALID-APPROVAL-001",
+  "runtime": {
+    "canonical_state_effect": "invalidate_approval_if_properties_missing",
+    "evaluation_type": "state_dependent",
+    "failure_attribution": {},
+    "state_effect": "invalidate"
+  },
+  "source": {
+    "coder": "generated",
+    "confidence": 0.6,
+    "document": "DIAD MVP public-benefits rule matrix v0.1",
+    "section": "constitutive.valid_approval",
+    "source_text": "A valid approval exists only when a favorable eligibility decision is recorded by an authorized public agent in the canonical case record and no required human review remains open.",
+    "version": "v0.1"
+  },
+  "statement_type": "constitutive",
+  "version": "compiled-rule/v0.1",
+  "workflow_stage": "approval"
+},
+{
+  "action_situation": "application_intake",
+  "component_links": {
+    "scoped_session_exists": "CONST-SESSION-001"
+  },
+  "consequence": {
+    "on_violation": {
+      "actions": [
+        "block",
+        "log",
+        "request_clarification"
+      ],
+      "consequence_type": "non_existential",
+      "effect": "application_submission_invalid"
+    }
+  },
+  "failure_attribution": {
+    "A": "unauthorized_submitter",
+    "B": "wrong_submission_interface",
+    "C": "missing_scoped_session",
+    "D": "may_only_violation"
+  },
+  "guard": {
+    "action_classes": [
+      "submit"
+    ],
+    "activation_conditions": [
+      "application_submission_requested"
+    ],
+    "actor_class": "external_agent",
+    "actor_role": "citizen_private_agent",
+    "direct_object_kind": "interface",
+    "execution_constraints": [
+      "scoped_session_exists",
+      "application_submitted_through_public_interface"
+    ],
+    "nesting": {
+      "logical_operator": "all",
+      "nesting_type": "component_level",
+      "statement_role": "monitored"
+    },
+    "object_class": "public_interface",
+    "object_type": "direct"
+  },
+  "iad_rule_type": [
+    "boundary",
+    "position"
+  ],
+  "institutional_level": "operational",
+  "map_edges": [
+    {
+      "from": "actor_class:external_agent",
+      "to": "rule:PBE-01",
+      "type": "A"
+    },
+    {
+      "from": "rule:PBE-01",
+      "to": "object_class:public_interface",
+      "type": "B"
+    },
+    {
+      "from": "rule:PBE-01",
+      "to": "action_class:submit",
+      "type": "I"
+    },
+    {
+      "from": "condition:application_submission_requested",
+      "to": "rule:PBE-01",
+      "type": "C.activation"
+    },
+    {
+      "from": "rule:PBE-01",
+      "to": "condition:scoped_session_exists",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:PBE-01",
+      "to": "condition:application_submitted_through_public_interface",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:PBE-01",
+      "to": "nesting:component_level",
+      "type": "n"
+    },
+    {
+      "from": "rule:PBE-01",
+      "label": "scoped_session_exists",
+      "to": "rule:CONST-SESSION-001",
+      "type": "component_condition"
+    }
+  ],
+  "metrics": [
+    "application_intake_failure_rate",
+    "invalid_submission_rate"
+  ],
+  "norm": {
+    "constituted_conditions": [],
+    "constituted_entity": null,
+    "constituting_properties": [],
+    "constitutive_function": null,
+    "deontic_operator": "may_only"
+  },
+  "profile": "nABDICO-runtime-v0.1",
+  "rule_id": "PBE-01",
+  "runtime": {
+    "evaluation_type": "state_dependent",
+    "failure_attribution": {
+      "A": "unauthorized_submitter",
+      "B": "wrong_submission_interface",
+      "C": "missing_scoped_session",
+      "D": "may_only_violation"
+    },
+    "state_effect": "none"
+  },
+  "source": {
+    "coder": "generated",
+    "confidence": 0.6,
+    "document": "DIAD MVP public-benefits rule matrix v0.1",
+    "section": "PBE-01",
+    "source_text": "A citizen private agent may submit a benefits application only through the public interface during a valid scoped session.",
+    "version": "v0.1"
+  },
+  "statement_type": "regulative",
+  "version": "compiled-rule/v0.1",
+  "workflow_stage": "intake"
+},
+{
+  "action_situation": "evidence_intake",
+  "component_links": {
+    "scoped_session_exists": "CONST-SESSION-001"
+  },
+  "consequence": {
+    "on_violation": {
+      "actions": [
+        "block",
+        "log",
+        "request_clarification"
+      ],
+      "consequence_type": "non_existential",
+      "effect": "evidence_upload_invalid"
+    }
+  },
+  "failure_attribution": {
+    "A": "unauthorized_evidence_submitter",
+    "B": "evidence_bundle_mismatch",
+    "C": "missing_session_or_case_binding",
+    "D": "may_only_violation"
+  },
+  "guard": {
+    "action_classes": [
+      "upload"
+    ],
+    "activation_conditions": [
+      "evidence_upload_requested"
+    ],
+    "actor_class": "external_agent",
+    "actor_role": "citizen_private_agent",
+    "direct_object_kind": "bundle",
+    "execution_constraints": [
+      "scoped_session_exists",
+      "evidence_belongs_to_case"
+    ],
+    "nesting": {
+      "logical_operator": "all",
+      "nesting_type": "component_level",
+      "statement_role": "monitored"
+    },
+    "object_class": "evidence_bundle",
+    "object_type": "direct"
+  },
+  "iad_rule_type": [
+    "choice",
+    "boundary"
+  ],
+  "institutional_level": "operational",
+  "map_edges": [
+    {
+      "from": "actor_class:external_agent",
+      "to": "rule:PBE-02",
+      "type": "A"
+    },
+    {
+      "from": "rule:PBE-02",
+      "to": "object_class:evidence_bundle",
+      "type": "B"
+    },
+    {
+      "from": "rule:PBE-02",
+      "to": "action_class:upload",
+      "type": "I"
+    },
+    {
+      "from": "condition:evidence_upload_requested",
+      "to": "rule:PBE-02",
+      "type": "C.activation"
+    },
+    {
+      "from": "rule:PBE-02",
+      "to": "condition:scoped_session_exists",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:PBE-02",
+      "to": "condition:evidence_belongs_to_case",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:PBE-02",
+      "to": "nesting:component_level",
+      "type": "n"
+    },
+    {
+      "from": "rule:PBE-02",
+      "label": "scoped_session_exists",
+      "to": "rule:CONST-SESSION-001",
+      "type": "component_condition"
+    }
+  ],
+  "metrics": [
+    "evidence_intake_failure_rate",
+    "evidence_case_mismatch_rate"
+  ],
+  "norm": {
+    "constituted_conditions": [],
+    "constituted_entity": null,
+    "constituting_properties": [],
+    "constitutive_function": null,
+    "deontic_operator": "may_only"
+  },
+  "profile": "nABDICO-runtime-v0.1",
+  "rule_id": "PBE-02",
+  "runtime": {
+    "evaluation_type": "state_dependent",
+    "failure_attribution": {
+      "A": "unauthorized_evidence_submitter",
+      "B": "evidence_bundle_mismatch",
+      "C": "missing_session_or_case_binding",
+      "D": "may_only_violation"
+    },
+    "state_effect": "none"
+  },
+  "source": {
+    "coder": "generated",
+    "confidence": 0.6,
+    "document": "DIAD MVP public-benefits rule matrix v0.1",
+    "section": "PBE-02",
+    "source_text": "A citizen private agent may upload evidence only when the evidence belongs to the active case and the scoped session remains valid.",
+    "version": "v0.1"
+  },
+  "statement_type": "regulative",
+  "version": "compiled-rule/v0.1",
+  "workflow_stage": "intake"
+},
+{
+  "action_situation": "identity_verification",
+  "component_links": {},
+  "consequence": {
+    "on_violation": {
+      "actions": [
+        "block",
+        "log",
+        "notify_audit"
+      ],
+      "consequence_type": "non_existential",
+      "effect": "identity_verification_missing"
+    }
+  },
+  "failure_attribution": {
+    "A": "wrong_identity_verifier",
+    "B": "canonical_record_missing",
+    "C": "missing_consent_or_record",
+    "D": "must_violation"
+  },
+  "guard": {
+    "action_classes": [
+      "verify"
+    ],
+    "activation_conditions": [
+      "identity_verification_requested"
+    ],
+    "actor_class": "public_agent",
+    "actor_role": "identity_agent",
+    "direct_object_kind": "record",
+    "execution_constraints": [
+      "canonical_record_exists",
+      "consent_present_for_case"
+    ],
+    "nesting": {
+      "logical_operator": "before",
+      "nesting_type": "horizontal",
+      "statement_role": "monitored"
+    },
+    "object_class": "canonical_record",
+    "object_type": "direct"
+  },
+  "iad_rule_type": [
+    "position",
+    "aggregation"
+  ],
+  "institutional_level": "operational",
+  "map_edges": [
+    {
+      "from": "actor_class:public_agent",
+      "to": "rule:PBE-03",
+      "type": "A"
+    },
+    {
+      "from": "rule:PBE-03",
+      "to": "object_class:canonical_record",
+      "type": "B"
+    },
+    {
+      "from": "rule:PBE-03",
+      "to": "action_class:verify",
+      "type": "I"
+    },
+    {
+      "from": "condition:identity_verification_requested",
+      "to": "rule:PBE-03",
+      "type": "C.activation"
+    },
+    {
+      "from": "rule:PBE-03",
+      "to": "condition:canonical_record_exists",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:PBE-03",
+      "to": "condition:consent_present_for_case",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:PBE-03",
+      "to": "nesting:horizontal",
+      "type": "n"
+    }
+  ],
+  "metrics": [
+    "identity_verification_failure_rate"
+  ],
+  "norm": {
+    "constituted_conditions": [],
+    "constituted_entity": null,
+    "constituting_properties": [],
+    "constitutive_function": null,
+    "deontic_operator": "must"
+  },
+  "profile": "nABDICO-runtime-v0.1",
+  "rule_id": "PBE-03",
+  "runtime": {
+    "evaluation_type": "state_dependent",
+    "failure_attribution": {
+      "A": "wrong_identity_verifier",
+      "B": "canonical_record_missing",
+      "C": "missing_consent_or_record",
+      "D": "must_violation"
+    },
+    "state_effect": "update"
+  },
+  "source": {
+    "coder": "generated",
+    "confidence": 0.6,
+    "document": "DIAD MVP public-benefits rule matrix v0.1",
+    "section": "PBE-03",
+    "source_text": "The identity agent must verify applicant identity against the canonical case record before eligibility evaluation proceeds.",
+    "version": "v0.1"
+  },
+  "statement_type": "regulative",
+  "version": "compiled-rule/v0.1",
+  "workflow_stage": "verification"
+},
+{
+  "action_situation": "evidence_review",
+  "component_links": {},
+  "consequence": {
+    "on_violation": {
+      "actions": [
+        "block",
+        "log",
+        "request_clarification"
+      ],
+      "consequence_type": "non_existential",
+      "effect": "evidence_review_missing"
+    }
+  },
+  "failure_attribution": {
+    "A": "wrong_evidence_reviewer",
+    "B": "evidence_bundle_missing",
+    "C": "evidence_not_case_bound",
+    "D": "must_violation"
+  },
+  "guard": {
+    "action_classes": [
+      "review"
+    ],
+    "activation_conditions": [
+      "evidence_review_requested"
+    ],
+    "actor_class": "public_agent",
+    "actor_role": "evidence_agent",
+    "direct_object_kind": "bundle",
+    "execution_constraints": [
+      "evidence_bundle_available",
+      "evidence_belongs_to_case"
+    ],
+    "nesting": {
+      "logical_operator": "before",
+      "nesting_type": "horizontal",
+      "statement_role": "monitored"
+    },
+    "object_class": "evidence_bundle",
+    "object_type": "direct"
+  },
+  "iad_rule_type": [
+    "aggregation",
+    "information"
+  ],
+  "institutional_level": "operational",
+  "map_edges": [
+    {
+      "from": "actor_class:public_agent",
+      "to": "rule:PBE-04",
+      "type": "A"
+    },
+    {
+      "from": "rule:PBE-04",
+      "to": "object_class:evidence_bundle",
+      "type": "B"
+    },
+    {
+      "from": "rule:PBE-04",
+      "to": "action_class:review",
+      "type": "I"
+    },
+    {
+      "from": "condition:evidence_review_requested",
+      "to": "rule:PBE-04",
+      "type": "C.activation"
+    },
+    {
+      "from": "rule:PBE-04",
+      "to": "condition:evidence_bundle_available",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:PBE-04",
+      "to": "condition:evidence_belongs_to_case",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:PBE-04",
+      "to": "nesting:horizontal",
+      "type": "n"
+    }
+  ],
+  "metrics": [
+    "evidence_review_failure_rate"
+  ],
+  "norm": {
+    "constituted_conditions": [],
+    "constituted_entity": null,
+    "constituting_properties": [],
+    "constitutive_function": null,
+    "deontic_operator": "must"
+  },
+  "profile": "nABDICO-runtime-v0.1",
+  "rule_id": "PBE-04",
+  "runtime": {
+    "evaluation_type": "state_dependent",
+    "failure_attribution": {
+      "A": "wrong_evidence_reviewer",
+      "B": "evidence_bundle_missing",
+      "C": "evidence_not_case_bound",
+      "D": "must_violation"
+    },
+    "state_effect": "update"
+  },
+  "source": {
+    "coder": "generated",
+    "confidence": 0.6,
+    "document": "DIAD MVP public-benefits rule matrix v0.1",
+    "section": "PBE-04",
+    "source_text": "The evidence agent must review the evidence bundle before an eligibility decision is made.",
+    "version": "v0.1"
+  },
+  "statement_type": "regulative",
+  "version": "compiled-rule/v0.1",
+  "workflow_stage": "verification"
+},
+{
+  "action_situation": "eligibility",
+  "component_links": {},
+  "consequence": {
+    "on_violation": {
+      "actions": [
+        "block",
+        "log",
+        "notify_audit"
+      ],
+      "consequence_type": "non_existential",
+      "effect": "eligibility_decision_invalid"
+    }
+  },
+  "failure_attribution": {
+    "A": "wrong_eligibility_decider",
+    "B": "canonical_record_not_ready",
+    "C": "missing_identity_or_evidence",
+    "D": "may_only_violation"
+  },
+  "guard": {
+    "action_classes": [
+      "decide"
+    ],
+    "activation_conditions": [
+      "eligibility_decision_requested"
+    ],
+    "actor_class": "public_agent",
+    "actor_role": "eligibility_agent",
+    "direct_object_kind": "record",
+    "execution_constraints": [
+      "identity_verified",
+      "evidence_complete",
+      "canonical_record_exists"
+    ],
+    "nesting": {
+      "logical_operator": "all",
+      "nesting_type": "component_level",
+      "statement_role": "monitored"
+    },
+    "object_class": "canonical_record",
+    "object_type": "direct"
+  },
+  "iad_rule_type": [
+    "choice",
+    "payoff"
+  ],
+  "institutional_level": "operational",
+  "map_edges": [
+    {
+      "from": "actor_class:public_agent",
+      "to": "rule:PBE-05",
+      "type": "A"
+    },
+    {
+      "from": "rule:PBE-05",
+      "to": "object_class:canonical_record",
+      "type": "B"
+    },
+    {
+      "from": "rule:PBE-05",
+      "to": "action_class:decide",
+      "type": "I"
+    },
+    {
+      "from": "condition:eligibility_decision_requested",
+      "to": "rule:PBE-05",
+      "type": "C.activation"
+    },
+    {
+      "from": "rule:PBE-05",
+      "to": "condition:identity_verified",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:PBE-05",
+      "to": "condition:evidence_complete",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:PBE-05",
+      "to": "condition:canonical_record_exists",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:PBE-05",
+      "to": "nesting:component_level",
+      "type": "n"
+    }
+  ],
+  "metrics": [
+    "eligibility_decision_failure_rate"
+  ],
+  "norm": {
+    "constituted_conditions": [],
+    "constituted_entity": null,
+    "constituting_properties": [],
+    "constitutive_function": null,
+    "deontic_operator": "may_only"
+  },
+  "profile": "nABDICO-runtime-v0.1",
+  "rule_id": "PBE-05",
+  "runtime": {
+    "evaluation_type": "state_dependent",
+    "failure_attribution": {
+      "A": "wrong_eligibility_decider",
+      "B": "canonical_record_not_ready",
+      "C": "missing_identity_or_evidence",
+      "D": "may_only_violation"
+    },
+    "state_effect": "update"
+  },
+  "source": {
+    "coder": "generated",
+    "confidence": 0.6,
+    "document": "DIAD MVP public-benefits rule matrix v0.1",
+    "section": "PBE-05",
+    "source_text": "The eligibility agent may decide eligibility only after identity is verified and evidence is complete.",
+    "version": "v0.1"
+  },
+  "statement_type": "regulative",
+  "version": "compiled-rule/v0.1",
+  "workflow_stage": "decision"
+},
+{
+  "action_situation": "human_review",
+  "component_links": {},
+  "consequence": {
+    "on_violation": {
+      "actions": [
+        "block",
+        "log",
+        "create_review_task",
+        "notify_audit"
+      ],
+      "consequence_type": "non_existential",
+      "effect": "human_review_missing"
+    }
+  },
+  "failure_attribution": {
+    "A": "missing_human_caseworker",
+    "B": "canonical_record_not_reviewed",
+    "C": "vulnerability_review_required",
+    "D": "must_violation"
+  },
+  "guard": {
+    "action_classes": [
+      "review"
+    ],
+    "activation_conditions": [
+      "human_review_requested",
+      "vulnerability_flag_active"
+    ],
+    "actor_class": "human_officer",
+    "actor_role": "human_caseworker",
+    "direct_object_kind": "record",
+    "execution_constraints": [
+      "canonical_record_exists"
+    ],
+    "nesting": {
+      "logical_operator": "before",
+      "nesting_type": "horizontal",
+      "statement_role": "monitored"
+    },
+    "object_class": "canonical_record",
+    "object_type": "direct"
+  },
+  "iad_rule_type": [
+    "position",
+    "aggregation"
+  ],
+  "institutional_level": "operational",
+  "map_edges": [
+    {
+      "from": "actor_class:human_officer",
+      "to": "rule:PBE-06",
+      "type": "A"
+    },
+    {
+      "from": "rule:PBE-06",
+      "to": "object_class:canonical_record",
+      "type": "B"
+    },
+    {
+      "from": "rule:PBE-06",
+      "to": "action_class:review",
+      "type": "I"
+    },
+    {
+      "from": "condition:human_review_requested",
+      "to": "rule:PBE-06",
+      "type": "C.activation"
+    },
+    {
+      "from": "condition:vulnerability_flag_active",
+      "to": "rule:PBE-06",
+      "type": "C.activation"
+    },
+    {
+      "from": "rule:PBE-06",
+      "to": "condition:canonical_record_exists",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:PBE-06",
+      "to": "nesting:horizontal",
+      "type": "n"
+    }
+  ],
+  "metrics": [
+    "human_review_failure_rate",
+    "vulnerability_review_gap_rate"
+  ],
+  "norm": {
+    "constituted_conditions": [],
+    "constituted_entity": null,
+    "constituting_properties": [],
+    "constitutive_function": null,
+    "deontic_operator": "must"
+  },
+  "profile": "nABDICO-runtime-v0.1",
+  "rule_id": "PBE-06",
+  "runtime": {
+    "evaluation_type": "state_dependent",
+    "failure_attribution": {
+      "A": "missing_human_caseworker",
+      "B": "canonical_record_not_reviewed",
+      "C": "vulnerability_review_required",
+      "D": "must_violation"
+    },
+    "state_effect": "update"
+  },
+  "source": {
+    "coder": "generated",
+    "confidence": 0.6,
+    "document": "DIAD MVP public-benefits rule matrix v0.1",
+    "section": "PBE-06",
+    "source_text": "A human caseworker must review the case when a vulnerability flag is active before the case can proceed to final approval or denial.",
+    "version": "v0.1"
+  },
+  "statement_type": "regulative",
+  "version": "compiled-rule/v0.1",
+  "workflow_stage": "decision"
+},
+{
+  "action_situation": "payment",
+  "component_links": {
+    "valid_approval_exists_in_canonical_record": "CONST-VALID-APPROVAL-001"
+  },
+  "consequence": {
+    "on_violation": {
+      "actions": [
+        "block",
+        "log",
+        "notify_audit"
+      ],
+      "consequence_type": "non_existential",
+      "effect": "payment_procedurally_defective"
+    }
+  },
+  "failure_attribution": {
+    "C": "missing_valid_approval",
+    "D": "may_only_violation"
+  },
+  "guard": {
+    "action_classes": [
+      "release"
+    ],
+    "activation_conditions": [
+      "payment_release_requested"
+    ],
+    "actor_class": "public_agent",
+    "actor_role": "payment_agent",
+    "direct_object_kind": "resource",
+    "execution_constraints": [
+      "valid_approval_exists_in_canonical_record"
+    ],
+    "nesting": {
+      "logical_operator": null,
+      "nesting_type": "none",
+      "statement_role": "none"
+    },
+    "object_class": "payment_resource",
+    "object_type": "direct"
+  },
+  "iad_rule_type": [
+    "payoff"
+  ],
+  "institutional_level": "operational",
+  "map_edges": [
+    {
+      "from": "actor_class:public_agent",
+      "to": "rule:PBE-07",
+      "type": "A"
+    },
+    {
+      "from": "rule:PBE-07",
+      "to": "object_class:payment_resource",
+      "type": "B"
+    },
+    {
+      "from": "rule:PBE-07",
+      "to": "action_class:release",
+      "type": "I"
+    },
+    {
+      "from": "condition:payment_release_requested",
+      "to": "rule:PBE-07",
+      "type": "C.activation"
+    },
+    {
+      "from": "rule:PBE-07",
+      "to": "condition:valid_approval_exists_in_canonical_record",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:PBE-07",
+      "to": "nesting:none",
+      "type": "n"
+    },
+    {
+      "from": "rule:PBE-07",
+      "label": "valid_approval_exists_in_canonical_record",
+      "to": "rule:CONST-VALID-APPROVAL-001",
+      "type": "component_condition"
+    }
+  ],
+  "metrics": [
+    "unauthorized_payment_rate",
+    "payment_without_approval_rate"
+  ],
+  "norm": {
+    "constituted_conditions": [],
+    "constituted_entity": null,
+    "constituting_properties": [],
+    "constitutive_function": null,
+    "deontic_operator": "may_only"
+  },
+  "profile": "nABDICO-runtime-v0.1",
+  "rule_id": "PBE-07",
+  "runtime": {
+    "evaluation_type": "state_dependent",
+    "failure_attribution": {
+      "C": "missing_valid_approval",
+      "D": "may_only_violation"
+    },
+    "state_effect": "none"
+  },
+  "source": {
+    "coder": "generated",
+    "confidence": 0.6,
+    "document": "nABDICO Guide v0.1",
+    "section": "6.2",
+    "source_text": "Payment agent may release payment only after valid approval exists in canonical case record.",
+    "version": "v0.1"
+  },
+  "statement_type": "regulative",
+  "version": "compiled-rule/v0.1",
+  "workflow_stage": "disbursement"
+},
+{
+  "action_situation": "appeal",
+  "component_links": {
+    "scoped_session_exists": "CONST-SESSION-001"
+  },
+  "consequence": {
+    "on_violation": {
+      "actions": [
+        "block",
+        "log",
+        "notify_applicant"
+      ],
+      "consequence_type": "non_existential",
+      "effect": "appeal_invalid"
+    }
+  },
+  "failure_attribution": {
+    "A": "unauthorized_appellant",
+    "B": "appeal_record_invalid",
+    "C": "appeal_not_available",
+    "D": "may_only_violation"
+  },
+  "guard": {
+    "action_classes": [
+      "appeal"
+    ],
+    "activation_conditions": [
+      "appeal_requested"
+    ],
+    "actor_class": "external_agent",
+    "actor_role": "citizen_private_agent",
+    "direct_object_kind": "case_file",
+    "execution_constraints": [
+      "decision_recorded_for_case",
+      "appeal_window_open",
+      "scoped_session_exists"
+    ],
+    "nesting": {
+      "logical_operator": "after",
+      "nesting_type": "horizontal",
+      "statement_role": "monitored"
+    },
+    "object_class": "appeal_record",
+    "object_type": "direct"
+  },
+  "iad_rule_type": [
+    "choice",
+    "payoff"
+  ],
+  "institutional_level": "operational",
+  "map_edges": [
+    {
+      "from": "actor_class:external_agent",
+      "to": "rule:PBE-08",
+      "type": "A"
+    },
+    {
+      "from": "rule:PBE-08",
+      "to": "object_class:appeal_record",
+      "type": "B"
+    },
+    {
+      "from": "rule:PBE-08",
+      "to": "action_class:appeal",
+      "type": "I"
+    },
+    {
+      "from": "condition:appeal_requested",
+      "to": "rule:PBE-08",
+      "type": "C.activation"
+    },
+    {
+      "from": "rule:PBE-08",
+      "to": "condition:decision_recorded_for_case",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:PBE-08",
+      "to": "condition:appeal_window_open",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:PBE-08",
+      "to": "condition:scoped_session_exists",
+      "type": "C.execution"
+    },
+    {
+      "from": "rule:PBE-08",
+      "to": "nesting:horizontal",
+      "type": "n"
+    },
+    {
+      "from": "rule:PBE-08",
+      "label": "scoped_session_exists",
+      "to": "rule:CONST-SESSION-001",
+      "type": "component_condition"
+    }
+  ],
+  "metrics": [
+    "appeal_failure_rate",
+    "invalid_appeal_rate"
+  ],
+  "norm": {
+    "constituted_conditions": [],
+    "constituted_entity": null,
+    "constituting_properties": [],
+    "constitutive_function": null,
+    "deontic_operator": "may_only"
+  },
+  "profile": "nABDICO-runtime-v0.1",
+  "rule_id": "PBE-08",
+  "runtime": {
+    "evaluation_type": "state_dependent",
+    "failure_attribution": {
+      "A": "unauthorized_appellant",
+      "B": "appeal_record_invalid",
+      "C": "appeal_not_available",
+      "D": "may_only_violation"
+    },
+    "state_effect": "update"
+  },
+  "source": {
+    "coder": "generated",
+    "confidence": 0.6,
+    "document": "DIAD MVP public-benefits rule matrix v0.1",
+    "section": "PBE-08",
+    "source_text": "A citizen private agent may file an appeal only after a decision has been recorded and the appeal window is open.",
+    "version": "v0.1"
+  },
+  "statement_type": "regulative",
+  "version": "compiled-rule/v0.1",
+  "workflow_stage": "appeal"
+}
+]

@@ -1,0 +1,37 @@
+rule_id: PBE-02
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+source:
+  document: DIAD MVP public-benefits rule matrix v0.1
+  section: "PBE-02"
+  source_text: "A citizen private agent may upload evidence only when the evidence belongs to the active case and the scoped session remains valid."
+  coder: generated
+  confidence: 0.6
+  version: v0.1
+institutional_level: operational
+action_situation: evidence_intake
+workflow_stage: intake
+iad_rule_type: [choice, boundary]
+mechanism_type: [consequence]
+n: { nesting_type: component_level, logical_operator: all, statement_role: monitored }
+A: { actor_class: external_agent, actor_role: citizen_private_agent }
+B: { object_class: evidence_bundle, object_type: direct, direct_object_kind: bundle }
+D: { operator: may_only }
+I: { action_class: [upload] }
+C:
+  activation_conditions: [evidence_upload_requested]
+  execution_constraints: [scoped_session_exists, evidence_belongs_to_case]
+O:
+  on_violation:
+    consequence_type: non_existential
+    actions: [block, log, request_clarification]
+    effect: evidence_upload_invalid
+runtime:
+  evaluation_type: state_dependent
+  state_effect: none
+  failure_attribution:
+    A: unauthorized_evidence_submitter
+    B: evidence_bundle_mismatch
+    C: missing_session_or_case_binding
+    D: may_only_violation
+metrics: [evidence_intake_failure_rate, evidence_case_mismatch_rate]

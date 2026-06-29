@@ -1,0 +1,1 @@
+direct_object_kinds: [interface, registry, record, bundle, resource, trace, case_file, tool]

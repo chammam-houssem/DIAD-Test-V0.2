@@ -1,0 +1,59 @@
+"""Command-line interface for Phase 1A nABDICO validation and compilation."""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from nabdico.compiler import check_sandbox, compile_sandbox
+from nabdico.exceptions import NabdicoError
+
+
+def _cmd_check(args: argparse.Namespace) -> int:
+    reports = check_sandbox(Path(args.sandbox))
+    failures = 0
+    for report in reports:
+        if report.ok:
+            print(f"OK    {report.rule_id}")
+        else:
+            failures += 1
+            print(f"FAIL  {report.rule_id}")
+            for error in report.errors:
+                print(f"      error: {error}")
+    print(f"\n{len(reports)} rules checked, {failures} failures")
+    return 1 if failures else 0
+
+
+def _cmd_compile(args: argparse.Namespace) -> int:
+    try:
+        compiled = [rule.stable_dict() for rule in compile_sandbox(Path(args.sandbox))]
+    except NabdicoError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps(compiled, indent=2, sort_keys=True))
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="nabdico")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    check = subparsers.add_parser("check", help="validate all rule YAML files in a sandbox")
+    check.add_argument("sandbox")
+    check.set_defaults(func=_cmd_check)
+
+    compile_cmd = subparsers.add_parser("compile", help="compile all sandbox rules to stable IR JSON")
+    compile_cmd.add_argument("sandbox")
+    compile_cmd.set_defaults(func=_cmd_compile)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

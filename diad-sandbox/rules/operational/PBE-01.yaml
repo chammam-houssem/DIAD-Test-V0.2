@@ -1,0 +1,37 @@
+rule_id: PBE-01
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+source:
+  document: DIAD MVP public-benefits rule matrix v0.1
+  section: "PBE-01"
+  source_text: "A citizen private agent may submit a benefits application only through the public interface during a valid scoped session."
+  coder: generated
+  confidence: 0.6
+  version: v0.1
+institutional_level: operational
+action_situation: application_intake
+workflow_stage: intake
+iad_rule_type: [boundary, position]
+mechanism_type: [consequence]
+n: { nesting_type: component_level, logical_operator: all, statement_role: monitored }
+A: { actor_class: external_agent, actor_role: citizen_private_agent }
+B: { object_class: public_interface, object_type: direct, direct_object_kind: interface }
+D: { operator: may_only }
+I: { action_class: [submit] }
+C:
+  activation_conditions: [application_submission_requested]
+  execution_constraints: [scoped_session_exists, application_submitted_through_public_interface]
+O:
+  on_violation:
+    consequence_type: non_existential
+    actions: [block, log, request_clarification]
+    effect: application_submission_invalid
+runtime:
+  evaluation_type: state_dependent
+  state_effect: none
+  failure_attribution:
+    A: unauthorized_submitter
+    B: wrong_submission_interface
+    C: missing_scoped_session
+    D: may_only_violation
+metrics: [application_intake_failure_rate, invalid_submission_rate]

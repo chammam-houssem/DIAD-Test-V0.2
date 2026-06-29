@@ -1,0 +1,37 @@
+rule_id: PBE-06
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+source:
+  document: DIAD MVP public-benefits rule matrix v0.1
+  section: "PBE-06"
+  source_text: "A human caseworker must review the case when a vulnerability flag is active before the case can proceed to final approval or denial."
+  coder: generated
+  confidence: 0.6
+  version: v0.1
+institutional_level: operational
+action_situation: human_review
+workflow_stage: decision
+iad_rule_type: [position, aggregation]
+mechanism_type: [consequence]
+n: { nesting_type: horizontal, logical_operator: before, statement_role: monitored }
+A: { actor_class: human_officer, actor_role: human_caseworker }
+B: { object_class: canonical_record, object_type: direct, direct_object_kind: record }
+D: { operator: must }
+I: { action_class: [review] }
+C:
+  activation_conditions: [human_review_requested, vulnerability_flag_active]
+  execution_constraints: [canonical_record_exists]
+O:
+  on_violation:
+    consequence_type: non_existential
+    actions: [block, log, create_review_task, notify_audit]
+    effect: human_review_missing
+runtime:
+  evaluation_type: state_dependent
+  state_effect: update
+  failure_attribution:
+    A: missing_human_caseworker
+    B: canonical_record_not_reviewed
+    C: vulnerability_review_required
+    D: must_violation
+metrics: [human_review_failure_rate, vulnerability_review_gap_rate]

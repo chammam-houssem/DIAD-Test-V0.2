@@ -1,0 +1,1 @@
+action_classes: [submit, upload, read, query, verify, recommend, decide, release, escalate, log, appeal, invoke, write, review, notify]

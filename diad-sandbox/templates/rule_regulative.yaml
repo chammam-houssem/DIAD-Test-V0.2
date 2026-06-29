@@ -1,0 +1,15 @@
+rule_id: ""
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+source: { document: "", section: "", source_text: "", coder: "", confidence: 0.0 }
+institutional_level: operational
+action_situation: ""
+iad_rule_type: []
+A: { actor_class: "" }
+B: { object_class: "" }
+D: { operator: may_only }
+I: { action_class: [] }
+C: { activation_conditions: [], execution_constraints: [] }
+O: { on_violation: { consequence_type: non_existential, actions: [] } }
+runtime: { evaluation_type: event_local, state_effect: none, failure_attribution: {} }
+metrics: []

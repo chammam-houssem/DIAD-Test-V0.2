@@ -1,0 +1,35 @@
+rule_id: PBE-07
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+source:
+  document: nABDICO Guide v0.1
+  section: "6.2"
+  source_text: "Payment agent may release payment only after valid approval exists in canonical case record."
+  coder: generated
+  confidence: 0.6
+  version: v0.1
+institutional_level: operational
+action_situation: payment
+workflow_stage: disbursement
+iad_rule_type: [payoff]
+mechanism_type: [consequence]
+n: { nesting_type: none, logical_operator: null, statement_role: none }
+A: { actor_class: public_agent, actor_role: payment_agent }
+B: { object_class: payment_resource, object_type: direct, direct_object_kind: resource, properties: { canonical_status: relevant } }
+D: { operator: may_only }
+I: { action_class: [release] }
+C:
+  activation_conditions: [payment_release_requested]
+  execution_constraints: [valid_approval_exists_in_canonical_record]
+O:
+  on_violation:
+    consequence_type: non_existential
+    actions: [block, log, notify_audit]
+    effect: payment_procedurally_defective
+runtime:
+  evaluation_type: state_dependent
+  state_effect: none
+  failure_attribution:
+    C: missing_valid_approval
+    D: may_only_violation
+metrics: [unauthorized_payment_rate, payment_without_approval_rate]

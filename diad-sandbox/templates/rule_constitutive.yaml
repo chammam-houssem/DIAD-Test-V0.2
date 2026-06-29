@@ -1,0 +1,13 @@
+rule_id: ""
+statement_type: constitutive
+profile: nABDICO-runtime-v0.1
+source: { document: "", section: "", source_text: "", coder: "", confidence: 0.0 }
+institutional_level: constitutional
+action_situation: ""
+iad_rule_type: []
+constituted_entity: { entity_type: "" }
+constitutive_function: ""
+constituting_properties: []
+C: { activation_conditions: [], execution_constraints: [] }
+O: { on_nonfulfillment: { consequence_type: existential, effect: "" } }
+runtime: { evaluation_type: state_dependent, state_effect: invalidate }
