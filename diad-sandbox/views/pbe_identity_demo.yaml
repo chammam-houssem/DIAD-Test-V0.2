@@ -1,0 +1,17 @@
+view_id: pbe_identity_demo
+name: Public Benefits - Identity Flow
+description: Focused view showing application intake, scoped session, identity verification, and eligibility decision.
+rule_ids:
+  - PBE-01
+  - CONST-SESSION-001
+  - PBE-03
+  - PBE-05
+show_edges:
+  - A
+  - B
+  - I
+  - C.activation
+  - C.execution
+  - component_condition
+  - n
+layout_mode: component_network

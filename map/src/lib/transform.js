@@ -31,6 +31,7 @@ export const EDGE_KIND = {
   "C.activation": "C.activation",
   "C.execution": "C.execution",
   component_condition: "component_condition",
+  event_activation: "event_activation",
   n: "n",
 };
 

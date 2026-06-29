@@ -17,6 +17,7 @@ export const EDGE_STYLE = {
   "C.activation": { stroke: "#f59e0b", strokeWidth: 2, strokeDasharray: "6 4" }, // orange dashed
   "C.execution": { stroke: "#f59e0b", strokeWidth: 2 }, // orange solid
   component_condition: { stroke: "#ef4444", strokeWidth: 2 }, // red (labelled)
+  event_activation: { stroke: "#0ea5e9", strokeWidth: 2, strokeDasharray: "4 3" }, // sky dashed (labelled)
   n: { stroke: "#9ca3af", strokeWidth: 1 }, // grey thin
 };
 

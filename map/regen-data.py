@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Regenerate map/src/data/rules.json as UTF-8.
+"""Regenerate map/src/data/rules.json (and view.json) as UTF-8.
 
 Use this instead of:
 
@@ -10,24 +10,43 @@ loader cannot parse — the app shows a blank page and `npm run build` fails wit
 "Failed to parse JSON file". This script captures the compiler output and writes
 it as clean UTF-8, regardless of shell.
 
-Run it from anywhere:
+Full library (all compiled rules):
 
     python map/regen-data.py        # from the repo root
     python regen-data.py            # from inside map/
     npm run regen-data              # from inside map/
+
+A selected mapper view (a subset of rule IDs from a view manifest):
+
+    python map/regen-data.py --view diad-sandbox/views/simple_identity_activation_demo.yaml
+    python map/regen-data.py --view diad-sandbox/views/pbe_identity_demo.yaml
+
+The compiler always runs over the whole sandbox; --view only filters the
+compiled output down to the manifest's rule_ids. Generated map_edges and
+component_links are preserved exactly — nothing is hand-authored here.
 """
+import argparse
 import json
 import os
 import subprocess
 import sys
 from pathlib import Path
 
+import yaml
+
 MAP_DIR = Path(__file__).resolve().parent
 REPO_ROOT = MAP_DIR.parent
 OUT = MAP_DIR / "src" / "data" / "rules.json"
+VIEW_OUT = MAP_DIR / "src" / "data" / "view.json"
 
 
-def main() -> int:
+def _write_utf8(path: Path, data) -> None:
+    # Deterministic UTF-8, LF only, no BOM — what Vite's JSON loader expects.
+    text = json.dumps(data, indent=2, sort_keys=True) + "\n"
+    path.write_bytes(text.replace("\r\n", "\n").replace("\r", "\n").encode("utf-8"))
+
+
+def _compile_sandbox() -> list:
     # Force the child process to emit UTF-8 so decoding is unambiguous.
     env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
     result = subprocess.run(
@@ -38,19 +57,78 @@ def main() -> int:
     )
     if result.returncode != 0:
         sys.stderr.write(result.stderr.decode("utf-8", errors="replace"))
-        return result.returncode
-
-    text = result.stdout.decode("utf-8")
-
+        raise SystemExit(result.returncode)
     # Fail loudly if the compiler ever emits something that isn't valid JSON,
     # so we never write a broken data file the UI imports.
-    rules = json.loads(text)
+    return json.loads(result.stdout.decode("utf-8"))
 
-    # Normalize to LF and write bytes directly: no BOM, no newline translation,
-    # deterministic UTF-8 on every platform.
-    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
-    OUT.write_bytes(normalized.encode("utf-8"))
-    print(f"Wrote {OUT} ({len(rules)} rules, UTF-8)")
+
+def _resolve(view_arg: str) -> Path:
+    path = Path(view_arg)
+    if path.exists():
+        return path
+    candidate = REPO_ROOT / view_arg
+    if candidate.exists():
+        return candidate
+    sys.stderr.write(f"error: view manifest not found: {view_arg}\n")
+    raise SystemExit(1)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Regenerate mapper data from compiled nABDICO rules.")
+    parser.add_argument(
+        "--view",
+        default=None,
+        help="path to a view manifest YAML (selects a subset of rule_ids)",
+    )
+    args = parser.parse_args()
+
+    rules = _compile_sandbox()
+
+    if args.view is None:
+        _write_utf8(OUT, rules)
+        _write_utf8(
+            VIEW_OUT,
+            {
+                "view_id": None,
+                "name": "Full Rule Library",
+                "description": "All compiled nABDICO rules in diad-sandbox.",
+                "rule_ids": [rule["rule_id"] for rule in rules],
+            },
+        )
+        print(f"Wrote {OUT} ({len(rules)} rules, full library, UTF-8)")
+        return 0
+
+    view_path = _resolve(args.view)
+    view = yaml.safe_load(view_path.read_text(encoding="utf-8")) or {}
+    wanted = list(view.get("rule_ids") or [])
+    if not wanted:
+        sys.stderr.write(f"error: view '{view_path}' lists no rule_ids\n")
+        return 1
+
+    by_id = {rule["rule_id"]: rule for rule in rules}
+    missing = [rule_id for rule_id in wanted if rule_id not in by_id]
+    if missing:
+        sys.stderr.write(
+            f"error: view '{view.get('view_id', view_path.name)}' references unknown rule ids: "
+            f"{', '.join(missing)}\n"
+        )
+        return 1
+
+    selected = [by_id[rule_id] for rule_id in wanted]
+    _write_utf8(OUT, selected)
+    _write_utf8(
+        VIEW_OUT,
+        {
+            "view_id": view.get("view_id"),
+            "name": view.get("name"),
+            "description": view.get("description"),
+            "rule_ids": wanted,
+            "show_edges": view.get("show_edges"),
+            "layout_mode": view.get("layout_mode"),
+        },
+    )
+    print(f"Wrote {OUT} ({len(selected)} rules) for view '{view.get('view_id', view_path.name)}'")
     return 0
 
 

@@ -73,10 +73,38 @@ def _links_for_rule(rule: RuleAst, index: dict[str, str]) -> dict[str, str]:
     return {condition: index[condition] for condition in conditions if condition in index}
 
 
+def _event_index(rules: list[RuleAst]) -> dict[str, str]:
+    """Map each activation condition to the rule it activates (first wins)."""
+    index: dict[str, str] = {}
+    for rule in rules:
+        for condition in rule.c.activation_conditions:
+            index.setdefault(condition, rule.rule_id)
+    return index
+
+
+def _event_links_for_rule(rule: RuleAst, index: dict[str, str]) -> list[dict[str, str]]:
+    """Link an `emit_<x>` on-compliance consequence to a rule activated by `<x>`."""
+    on_compliance = (rule.o or {}).get("on_compliance") or {}
+    actions = on_compliance.get("actions") or []
+    links: list[dict[str, str]] = []
+    for action in actions:
+        if not isinstance(action, str) or not action.startswith("emit_"):
+            continue
+        produced = action[len("emit_") :]
+        target = index.get(produced)
+        if target and target != rule.rule_id:
+            links.append({"to": target, "label": produced})
+    return links
+
+
 def compile_sandbox(sandbox_root: Path) -> list[CompiledRule]:
     rules = [rule for _, rule in _validated_rules(sandbox_root)]
     index = _component_index(rules)
-    compiled = [lower_rule(rule, _links_for_rule(rule, index)) for rule in rules]
+    events = _event_index(rules)
+    compiled = [
+        lower_rule(rule, _links_for_rule(rule, index), _event_links_for_rule(rule, events))
+        for rule in rules
+    ]
     return sorted(compiled, key=lambda rule: rule.rule_id)
 
 

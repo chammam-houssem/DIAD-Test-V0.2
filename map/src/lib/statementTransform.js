@@ -75,12 +75,20 @@ export function statementTransform(rules) {
   // Cross-rule constitutive links (component_condition). The edge leaves the
   // source rule from the handle of the matching execution constraint (so it
   // appears to flow out of that condition, as in the reference screenshot).
+  // Cross-rule edge styling per kind: constitutive links (green) and generated
+  // emit → activation event-chain links (sky blue dashed).
+  const CROSS = {
+    component_condition: { stroke: "#22c55e", fill: "#15803d", bg: "#f0fdf4", dash: undefined },
+    event_activation: { stroke: "#0ea5e9", fill: "#0369a1", bg: "#f0f9ff", dash: "4 3" },
+  };
+
   const edges = [];
   const seen = new Set();
   for (const rule of rules) {
     for (const e of rule.map_edges || []) {
-      if (e.type !== "component_condition") continue;
-      const id = `${e.from}->${e.to}`;
+      const style = CROSS[e.type];
+      if (!style) continue;
+      const id = `${e.from}->${e.to}:${e.type}`;
       if (seen.has(id)) continue;
       seen.add(id);
       edges.push({
@@ -89,10 +97,10 @@ export function statementTransform(rules) {
         target: e.to,
         type: "smoothstep",
         label: e.label || undefined,
-        labelStyle: { fontSize: 10, fill: "#15803d" },
-        labelBgStyle: { fill: "#f0fdf4" },
-        style: { stroke: "#22c55e", strokeWidth: 2 },
-        markerEnd: { type: "arrowclosed", color: "#22c55e" },
+        labelStyle: { fontSize: 10, fill: style.fill },
+        labelBgStyle: { fill: style.bg },
+        style: { stroke: style.stroke, strokeWidth: 2, strokeDasharray: style.dash },
+        markerEnd: { type: "arrowclosed", color: style.stroke },
       });
     }
   }

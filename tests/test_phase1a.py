@@ -44,7 +44,7 @@ def mutate_rule(sandbox: Path, rule_name: str, mutator) -> None:
 
 def test_full_rule_corpus_validates_and_compile_deterministically():
     reports = check_sandbox(SANDBOX)
-    assert len(reports) == 11
+    assert len(reports) == 14
     assert all(report.ok for report in reports)
 
     first = compile_sandbox(SANDBOX)
@@ -53,6 +53,9 @@ def test_full_rule_corpus_validates_and_compile_deterministically():
         "CONST-BOUNDARY-001",
         "CONST-SESSION-001",
         "CONST-VALID-APPROVAL-001",
+        "DEMO-ACTIVATE-APPLICATION-001",
+        "DEMO-APPROVE-BENEFIT-001",
+        "DEMO-VERIFY-IDENTITY-001",
         "PBE-01",
         "PBE-02",
         "PBE-03",
@@ -133,7 +136,7 @@ def test_cli_check_and_compile():
         check=False,
     )
     assert check.returncode == 0, check.stdout + check.stderr
-    assert "11 rules checked, 0 failures" in check.stdout
+    assert "14 rules checked, 0 failures" in check.stdout
 
     compile_run = subprocess.run(
         [sys.executable, "-m", "nabdico.cli", "compile", str(SANDBOX)],
@@ -144,7 +147,7 @@ def test_cli_check_and_compile():
     )
     assert compile_run.returncode == 0, compile_run.stdout + compile_run.stderr
     compiled = json.loads(compile_run.stdout)
-    assert len(compiled) == 11
+    assert len(compiled) == 14
     assert CORE_RULE_IDS <= {rule["rule_id"] for rule in compiled}
 
 

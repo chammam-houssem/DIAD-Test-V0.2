@@ -10,6 +10,7 @@ const ITEMS = [
   ["C.activation", "Condition → rule (activation)"],
   ["C.execution", "rule → Condition (execution)"],
   ["component_condition", "rule → rule (constitutive)"],
+  ["event_activation", "rule → rule (emit → activation)"],
   ["n", "rule → nesting hub"],
 ];
 

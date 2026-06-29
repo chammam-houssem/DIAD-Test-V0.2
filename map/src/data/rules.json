@@ -306,6 +306,369 @@
     "workflow_stage": "approval"
   },
   {
+    "action_situation": "application_activation",
+    "component_links": {},
+    "consequence": {
+      "on_compliance": {
+        "actions": [
+          "emit_application_activated"
+        ]
+      },
+      "on_violation": {
+        "actions": [
+          "emit_application_activation_failed",
+          "log_violation"
+        ],
+        "consequence_type": "non_existential"
+      }
+    },
+    "failure_attribution": {
+      "A": "wrong_activation_agent",
+      "C": "identity_not_verified",
+      "D": "may_only_violation"
+    },
+    "guard": {
+      "action_classes": [
+        "activate_application"
+      ],
+      "activation_conditions": [
+        "identity_verified"
+      ],
+      "actor_class": "public_agent",
+      "actor_role": "verification_agent",
+      "direct_object_kind": "record",
+      "execution_constraints": [
+        "application_status_submitted"
+      ],
+      "nesting": {
+        "logical_operator": "all",
+        "nesting_type": "component_level",
+        "statement_role": "monitored"
+      },
+      "object_class": "application_record",
+      "object_type": "direct"
+    },
+    "iad_rule_type": [
+      "choice",
+      "position"
+    ],
+    "institutional_level": "operational",
+    "map_edges": [
+      {
+        "from": "actor_class:public_agent",
+        "to": "rule:DEMO-ACTIVATE-APPLICATION-001",
+        "type": "A"
+      },
+      {
+        "from": "rule:DEMO-ACTIVATE-APPLICATION-001",
+        "to": "object_class:application_record",
+        "type": "B"
+      },
+      {
+        "from": "rule:DEMO-ACTIVATE-APPLICATION-001",
+        "to": "action_class:activate_application",
+        "type": "I"
+      },
+      {
+        "from": "condition:identity_verified",
+        "to": "rule:DEMO-ACTIVATE-APPLICATION-001",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:DEMO-ACTIVATE-APPLICATION-001",
+        "to": "condition:application_status_submitted",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:DEMO-ACTIVATE-APPLICATION-001",
+        "to": "nesting:component_level",
+        "type": "n"
+      },
+      {
+        "from": "rule:DEMO-ACTIVATE-APPLICATION-001",
+        "label": "application_activated",
+        "to": "rule:DEMO-APPROVE-BENEFIT-001",
+        "type": "event_activation"
+      }
+    ],
+    "metrics": [
+      "demo_application_activation_failure_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [],
+      "constituted_entity": null,
+      "constituting_properties": [],
+      "constitutive_function": null,
+      "deontic_operator": "may_only"
+    },
+    "profile": "nABDICO-runtime-v0.1",
+    "rule_id": "DEMO-ACTIVATE-APPLICATION-001",
+    "runtime": {
+      "evaluation_type": "state_dependent",
+      "failure_attribution": {
+        "A": "wrong_activation_agent",
+        "C": "identity_not_verified",
+        "D": "may_only_violation"
+      },
+      "state_effect": "none"
+    },
+    "source": {
+      "coder": "generated",
+      "confidence": 0.5,
+      "document": "DIAD mapper demo - simple identity activation",
+      "section": "DEMO.2",
+      "source_text": "Verification Agent may activate the application record only after identity has been verified. On compliance, emit ApplicationActivated.",
+      "version": "v0.1"
+    },
+    "statement_type": "regulative",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "activation"
+  },
+  {
+    "action_situation": "benefit_approval",
+    "component_links": {},
+    "consequence": {
+      "on_compliance": {
+        "actions": [
+          "emit_housing_benefit_approved"
+        ]
+      },
+      "on_violation": {
+        "actions": [
+          "emit_benefit_approval_rejected",
+          "log_violation"
+        ],
+        "consequence_type": "non_existential"
+      }
+    },
+    "failure_attribution": {
+      "A": "wrong_approval_agent",
+      "C": "approval_preconditions_missing",
+      "D": "may_only_violation"
+    },
+    "guard": {
+      "action_classes": [
+        "approve_benefit"
+      ],
+      "activation_conditions": [
+        "application_activated"
+      ],
+      "actor_class": "public_agent",
+      "actor_role": "case_agent",
+      "direct_object_kind": "record",
+      "execution_constraints": [
+        "income_verified",
+        "identity_verified",
+        "fraud_score_below_threshold"
+      ],
+      "nesting": {
+        "logical_operator": "all",
+        "nesting_type": "component_level",
+        "statement_role": "monitored"
+      },
+      "object_class": "application_record",
+      "object_type": "direct"
+    },
+    "iad_rule_type": [
+      "choice",
+      "payoff"
+    ],
+    "institutional_level": "operational",
+    "map_edges": [
+      {
+        "from": "actor_class:public_agent",
+        "to": "rule:DEMO-APPROVE-BENEFIT-001",
+        "type": "A"
+      },
+      {
+        "from": "rule:DEMO-APPROVE-BENEFIT-001",
+        "to": "object_class:application_record",
+        "type": "B"
+      },
+      {
+        "from": "rule:DEMO-APPROVE-BENEFIT-001",
+        "to": "action_class:approve_benefit",
+        "type": "I"
+      },
+      {
+        "from": "condition:application_activated",
+        "to": "rule:DEMO-APPROVE-BENEFIT-001",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:DEMO-APPROVE-BENEFIT-001",
+        "to": "condition:income_verified",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:DEMO-APPROVE-BENEFIT-001",
+        "to": "condition:identity_verified",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:DEMO-APPROVE-BENEFIT-001",
+        "to": "condition:fraud_score_below_threshold",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:DEMO-APPROVE-BENEFIT-001",
+        "to": "nesting:component_level",
+        "type": "n"
+      }
+    ],
+    "metrics": [
+      "demo_benefit_approval_failure_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [],
+      "constituted_entity": null,
+      "constituting_properties": [],
+      "constitutive_function": null,
+      "deontic_operator": "may_only"
+    },
+    "profile": "nABDICO-runtime-v0.1",
+    "rule_id": "DEMO-APPROVE-BENEFIT-001",
+    "runtime": {
+      "evaluation_type": "state_dependent",
+      "failure_attribution": {
+        "A": "wrong_approval_agent",
+        "C": "approval_preconditions_missing",
+        "D": "may_only_violation"
+      },
+      "state_effect": "none"
+    },
+    "source": {
+      "coder": "generated",
+      "confidence": 0.5,
+      "document": "DIAD mapper demo - simple identity activation",
+      "section": "DEMO.3",
+      "source_text": "Case Agent may approve a housing benefit application after the application has been activated, provided income is verified, identity is verified, and the fraud score is below threshold. On compliance, emit HousingBenefitApproved.",
+      "version": "v0.1"
+    },
+    "statement_type": "regulative",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "approval"
+  },
+  {
+    "action_situation": "identity_verification",
+    "component_links": {},
+    "consequence": {
+      "on_compliance": {
+        "actions": [
+          "emit_identity_verified"
+        ]
+      },
+      "on_violation": {
+        "actions": [
+          "emit_identity_verification_failed",
+          "log_violation"
+        ],
+        "consequence_type": "non_existential"
+      }
+    },
+    "failure_attribution": {
+      "A": "wrong_identity_verifier",
+      "C": "application_record_missing",
+      "D": "must_violation"
+    },
+    "guard": {
+      "action_classes": [
+        "verify_identity"
+      ],
+      "activation_conditions": [
+        "identity_verification_requested"
+      ],
+      "actor_class": "public_agent",
+      "actor_role": "verification_agent",
+      "direct_object_kind": "record",
+      "execution_constraints": [
+        "application_record_exists"
+      ],
+      "nesting": {
+        "logical_operator": "all",
+        "nesting_type": "component_level",
+        "statement_role": "monitored"
+      },
+      "object_class": "application_record",
+      "object_type": "direct"
+    },
+    "iad_rule_type": [
+      "position",
+      "aggregation"
+    ],
+    "institutional_level": "operational",
+    "map_edges": [
+      {
+        "from": "actor_class:public_agent",
+        "to": "rule:DEMO-VERIFY-IDENTITY-001",
+        "type": "A"
+      },
+      {
+        "from": "rule:DEMO-VERIFY-IDENTITY-001",
+        "to": "object_class:application_record",
+        "type": "B"
+      },
+      {
+        "from": "rule:DEMO-VERIFY-IDENTITY-001",
+        "to": "action_class:verify_identity",
+        "type": "I"
+      },
+      {
+        "from": "condition:identity_verification_requested",
+        "to": "rule:DEMO-VERIFY-IDENTITY-001",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:DEMO-VERIFY-IDENTITY-001",
+        "to": "condition:application_record_exists",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:DEMO-VERIFY-IDENTITY-001",
+        "to": "nesting:component_level",
+        "type": "n"
+      },
+      {
+        "from": "rule:DEMO-VERIFY-IDENTITY-001",
+        "label": "identity_verified",
+        "to": "rule:DEMO-ACTIVATE-APPLICATION-001",
+        "type": "event_activation"
+      }
+    ],
+    "metrics": [
+      "demo_identity_verification_failure_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [],
+      "constituted_entity": null,
+      "constituting_properties": [],
+      "constitutive_function": null,
+      "deontic_operator": "must"
+    },
+    "profile": "nABDICO-runtime-v0.1",
+    "rule_id": "DEMO-VERIFY-IDENTITY-001",
+    "runtime": {
+      "evaluation_type": "state_dependent",
+      "failure_attribution": {
+        "A": "wrong_identity_verifier",
+        "C": "application_record_missing",
+        "D": "must_violation"
+      },
+      "state_effect": "none"
+    },
+    "source": {
+      "coder": "generated",
+      "confidence": 0.5,
+      "document": "DIAD mapper demo - simple identity activation",
+      "section": "DEMO.1",
+      "source_text": "Verification Agent must verify identity for an application record. On compliance, emit IdentityVerified.",
+      "version": "v0.1"
+    },
+    "statement_type": "regulative",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "verification"
+  },
+  {
     "action_situation": "application_intake",
     "component_links": {
       "scoped_session_exists": "CONST-SESSION-001"

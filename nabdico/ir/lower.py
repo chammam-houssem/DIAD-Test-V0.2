@@ -4,8 +4,13 @@ from nabdico.frontend.model import RuleAst
 from nabdico.ir.model import CompiledRule
 
 
-def lower_rule(rule: RuleAst, component_links: dict[str, str] | None = None) -> CompiledRule:
+def lower_rule(
+    rule: RuleAst,
+    component_links: dict[str, str] | None = None,
+    event_links: list[dict[str, str]] | None = None,
+) -> CompiledRule:
     links = component_links or {}
+    events = event_links or []
     map_edges: list[dict[str, str]] = []
     if rule.a.actor_class:
         map_edges.append({"from": f"actor_class:{rule.a.actor_class}", "to": f"rule:{rule.rule_id}", "type": "A"})
@@ -22,6 +27,11 @@ def lower_rule(rule: RuleAst, component_links: dict[str, str] | None = None) -> 
         map_edges.append({"from": f"rule:{rule.rule_id}", "to": f"nesting:{nesting_type}", "type": "n"})
     for condition, target_rule in sorted(links.items()):
         map_edges.append({"from": f"rule:{rule.rule_id}", "to": f"rule:{target_rule}", "type": "component_condition", "label": condition})
+    # Generated event-chain edges: an `emit_<x>` consequence on compliance that
+    # matches another rule's activation condition `<x>`. These are mapper-only
+    # hints (symbolic until trace evaluation exists), never authored by hand.
+    for link in events:
+        map_edges.append({"from": f"rule:{rule.rule_id}", "to": f"rule:{link['to']}", "type": "event_activation", "label": link["label"]})
 
     return CompiledRule(
         rule_id=rule.rule_id,

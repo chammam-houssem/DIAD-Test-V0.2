@@ -1,1 +1,1 @@
-object_classes: [public_interface, protected_registry, canonical_record, evidence_bundle, payment_resource, audit_trace, appeal_record, protected_internal_resource]
+object_classes: [public_interface, protected_registry, canonical_record, evidence_bundle, payment_resource, audit_trace, appeal_record, protected_internal_resource, application_record]

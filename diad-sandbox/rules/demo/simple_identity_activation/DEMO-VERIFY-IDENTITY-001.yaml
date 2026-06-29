@@ -1,0 +1,37 @@
+rule_id: DEMO-VERIFY-IDENTITY-001
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+source:
+  document: DIAD mapper demo - simple identity activation
+  section: "DEMO.1"
+  source_text: "Verification Agent must verify identity for an application record. On compliance, emit IdentityVerified."
+  coder: generated
+  confidence: 0.5
+  version: v0.1
+institutional_level: operational
+action_situation: identity_verification
+workflow_stage: verification
+iad_rule_type: [position, aggregation]
+mechanism_type: [consequence]
+n: { nesting_type: component_level, logical_operator: all, statement_role: monitored }
+A: { actor_class: public_agent, actor_role: verification_agent }
+B: { object_class: application_record, object_type: direct, direct_object_kind: record }
+D: { operator: must }
+I: { action_class: [verify_identity] }
+C:
+  activation_conditions: [identity_verification_requested]
+  execution_constraints: [application_record_exists]
+O:
+  on_compliance:
+    actions: [emit_identity_verified]
+  on_violation:
+    consequence_type: non_existential
+    actions: [emit_identity_verification_failed, log_violation]
+runtime:
+  evaluation_type: state_dependent
+  state_effect: none
+  failure_attribution:
+    A: wrong_identity_verifier
+    C: application_record_missing
+    D: must_violation
+metrics: [demo_identity_verification_failure_rate]

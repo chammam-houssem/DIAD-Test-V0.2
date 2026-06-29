@@ -1,0 +1,16 @@
+view_id: simple_identity_activation_demo
+name: Simple Identity Activation Demo
+description: Three-rule demo showing event chaining between identity verification, application activation, and benefit approval.
+rule_ids:
+  - DEMO-VERIFY-IDENTITY-001
+  - DEMO-ACTIVATE-APPLICATION-001
+  - DEMO-APPROVE-BENEFIT-001
+show_edges:
+  - A
+  - B
+  - I
+  - C.activation
+  - C.execution
+  - component_condition
+  - n
+layout_mode: component_network

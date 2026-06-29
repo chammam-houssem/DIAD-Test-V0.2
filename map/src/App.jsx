@@ -6,6 +6,7 @@
 // (for the network view) the selected rule (useState — no state library).
 import { useMemo, useState } from "react";
 import rules from "./data/rules.json";
+import viewMeta from "./data/view.json";
 import { transform } from "./lib/transform.js";
 import RuleList from "./components/RuleList.jsx";
 import RuleGraph from "./components/RuleGraph.jsx";
@@ -18,14 +19,22 @@ const VIEWS = [
 ];
 
 export default function App() {
-  const [view, setView] = useState("network");
+  const [view, setView] = useState("network"); // active viewer tab
   const [selectedRuleId, setSelectedRuleId] = useState(null);
   const { nodes, edges } = useMemo(() => transform(rules), []);
 
   return (
     <div className="app">
       <header className="topbar">
-        <div className="topbar__title">DIAD Rule Map</div>
+        <div className="topbar__title">
+          DIAD Rule Map
+          {viewMeta?.name && (
+            <span className="topbar__view"> · {viewMeta.name}</span>
+          )}
+          {viewMeta?.description && (
+            <span className="topbar__view-desc">{viewMeta.description}</span>
+          )}
+        </div>
         <nav className="tabs">
           {VIEWS.map((v) => (
             <button
