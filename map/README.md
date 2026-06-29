@@ -3,21 +3,34 @@
 A standalone, read-only visualization of the compiled DIAD / nABDICO rules as a
 component network (React + [React Flow](https://reactflow.dev)). No backend, no API.
 
-## Workflow (two commands)
+## Workflow
 
-From the **repo root**, regenerate the data the UI reads:
+Regenerate the data the UI reads, then start the UI:
 
-```bash
-python -m nabdico.cli compile diad-sandbox > map/src/data/rules.json
+```powershell
+cd map
+npm install
+npm run regen-data   # writes src/data/rules.json as UTF-8 (see note below)
+npm run dev
 ```
 
-Then start the UI:
+(`bash` / `zsh` / PowerShell 7+ users can chain with `&&`; PowerShell 5.1 cannot,
+so run the lines separately.) Open the printed local URL (usually
+http://localhost:5173).
 
-```bash
-cd map && npm install && npm run dev
+### ⚠️ Do not use `>` to generate the data on Windows PowerShell 5.1
+
+This looks correct but **breaks the app**:
+
+```powershell
+python -m nabdico.cli compile diad-sandbox > map/src/data/rules.json   # BAD on PS 5.1
 ```
 
-Open the printed local URL (usually http://localhost:5173).
+PowerShell 5.1's `>` redirect writes **UTF-16**, which Vite's JSON loader cannot
+parse — you get a blank page and `npm run build` fails with "Failed to parse JSON
+file". Use `npm run regen-data` (or `python map/regen-data.py`) instead; it always
+writes clean UTF-8. PowerShell 7+ writes UTF-8 by default, so the `>` form is fine
+there.
 
 ## What you see
 

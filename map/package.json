@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Read-only React Flow visualizer for compiled DIAD/nABDICO rules (Phase 2).",
   "scripts": {
+    "regen-data": "python regen-data.py",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"

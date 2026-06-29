@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "diad-map",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "map", "run", "dev"],
+      "port": 5173,
+      "autoPort": true
+    }
+  ]
+}
