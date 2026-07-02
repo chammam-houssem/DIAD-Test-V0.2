@@ -1,0 +1,41 @@
+rule_id: DOC-INTAKE-001
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+source:
+  document: DIAD mapper demo - document disclosure pipeline
+  section: "DOC.1"
+  source_text: "The records clerk must register an incoming records request file into the case docket within the defined case scope. On compliance, emit RecordsRequestRegistered."
+  coder: generated
+  confidence: 0.5
+  version: v0.1
+institutional_level: operational
+action_situation: records_intake
+workflow_stage: intake
+iad_rule_type: [position, boundary]
+mechanism_type: [compliance]
+n: { nesting_type: horizontal, logical_operator: all, statement_role: monitored }
+A: { actor_class: public_agent, actor_role: records_clerk }
+B:
+  object_class: records_request_file
+  object_type: direct
+  direct_object_kind: file
+  properties: { canonical_status: in_progress, personal_data: true, domain: public_records }
+D: { operator: must }
+I: { action_class: [register] }
+C:
+  activation_conditions: [records_request_received]
+  execution_constraints: [case_scope_defined]
+O:
+  on_compliance:
+    actions: [emit_records_request_registered]
+  on_violation:
+    consequence_type: non_existential
+    actions: [log, create_review_task]
+runtime:
+  evaluation_type: event_local
+  state_effect: update
+  failure_attribution:
+    A: wrong_intake_agent
+    C: case_scope_missing
+    D: must_violation
+metrics: [records_intake_failure_rate]

@@ -60,7 +60,10 @@ export default function StatementNode({ data }) {
         {objects.length > 0 && (
           <div className="ig-group ig-group--objects">
             {objects.map((o) => (
-              <span key={o.id} className="ig-chip ig-chip--object">
+              <span
+                key={o.id}
+                className={`ig-chip ig-chip--object${o.wip ? " ig-chip--wip" : ""}`}
+              >
                 {o.label}
               </span>
             ))}

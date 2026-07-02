@@ -12,6 +12,176 @@
         "consequence_type": "non_existential"
       }
     },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::external_agent->rule::CONST-BOUNDARY-001::A::external_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::external_agent",
+          "kind": "actor_class",
+          "label": "external_agent"
+        },
+        "target": {
+          "component": "A",
+          "id": "rule::CONST-BOUNDARY-001::A::external_agent",
+          "kind": "component",
+          "label": "external_agent",
+          "ref": "actor_class::external_agent",
+          "rule_id": "CONST-BOUNDARY-001"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::CONST-BOUNDARY-001::B::protected_internal_resource->object_class::protected_internal_resource::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::CONST-BOUNDARY-001::B::protected_internal_resource",
+          "kind": "component",
+          "label": "protected_internal_resource",
+          "ref": "object_class::protected_internal_resource",
+          "rule_id": "CONST-BOUNDARY-001"
+        },
+        "target": {
+          "id": "object_class::protected_internal_resource",
+          "kind": "object_class",
+          "label": "protected_internal_resource"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::CONST-BOUNDARY-001::I::read->action_class::read::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::CONST-BOUNDARY-001::I::read",
+          "kind": "component",
+          "label": "read",
+          "ref": "action_class::read",
+          "rule_id": "CONST-BOUNDARY-001"
+        },
+        "target": {
+          "id": "action_class::read",
+          "kind": "action_class",
+          "label": "read"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::CONST-BOUNDARY-001::I::query->action_class::query::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::CONST-BOUNDARY-001::I::query",
+          "kind": "component",
+          "label": "query",
+          "ref": "action_class::query",
+          "rule_id": "CONST-BOUNDARY-001"
+        },
+        "target": {
+          "id": "action_class::query",
+          "kind": "action_class",
+          "label": "query"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::CONST-BOUNDARY-001::I::write->action_class::write::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::CONST-BOUNDARY-001::I::write",
+          "kind": "component",
+          "label": "write",
+          "ref": "action_class::write",
+          "rule_id": "CONST-BOUNDARY-001"
+        },
+        "target": {
+          "id": "action_class::write",
+          "kind": "action_class",
+          "label": "write"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::CONST-BOUNDARY-001::I::invoke->action_class::invoke::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::CONST-BOUNDARY-001::I::invoke",
+          "kind": "component",
+          "label": "invoke",
+          "ref": "action_class::invoke",
+          "rule_id": "CONST-BOUNDARY-001"
+        },
+        "target": {
+          "id": "action_class::invoke",
+          "kind": "action_class",
+          "label": "invoke"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::actor_attempts_access_to_protected_internal_resource->rule::CONST-BOUNDARY-001::C.activation::actor_attempts_access_to_protected_internal_resource::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::actor_attempts_access_to_protected_internal_resource",
+          "kind": "condition_class",
+          "label": "actor_attempts_access_to_protected_internal_resource"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::CONST-BOUNDARY-001::C.activation::actor_attempts_access_to_protected_internal_resource",
+          "kind": "component",
+          "label": "actor_attempts_access_to_protected_internal_resource",
+          "ref": "condition_class::actor_attempts_access_to_protected_internal_resource",
+          "rule_id": "CONST-BOUNDARY-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::CONST-BOUNDARY-001::C.execution::explicit_capability_exists_for_actor_action_object_case->condition_class::explicit_capability_exists_for_actor_action_object_case::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::CONST-BOUNDARY-001::C.execution::explicit_capability_exists_for_actor_action_object_case",
+          "kind": "component",
+          "label": "explicit_capability_exists_for_actor_action_object_case",
+          "ref": "condition_class::explicit_capability_exists_for_actor_action_object_case",
+          "rule_id": "CONST-BOUNDARY-001"
+        },
+        "target": {
+          "id": "condition_class::explicit_capability_exists_for_actor_action_object_case",
+          "kind": "condition_class",
+          "label": "explicit_capability_exists_for_actor_action_object_case"
+        },
+        "type": "C.execution"
+      }
+    ],
     "failure_attribution": {
       "A": "external_actor_exceeded_authority",
       "B": "protected_object_accessed",
@@ -128,6 +298,254 @@
     "version": "compiled-rule/v0.1"
   },
   {
+    "action_situation": "publication",
+    "component_links": {},
+    "consequence": {
+      "on_nonfulfillment": {
+        "consequence_type": "existential",
+        "effect": "clearance_is_invalid"
+      }
+    },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::clearance_check_requested->rule::CONST-CLEARANCE-001::C.activation::clearance_check_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::clearance_check_requested",
+          "kind": "condition_class",
+          "label": "clearance_check_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::CONST-CLEARANCE-001::C.activation::clearance_check_requested",
+          "kind": "component",
+          "label": "clearance_check_requested",
+          "ref": "condition_class::clearance_check_requested",
+          "rule_id": "CONST-CLEARANCE-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::CONST-CLEARANCE-001::C.execution::all_constituting_properties_must_precede_clearance->condition_class::all_constituting_properties_must_precede_clearance::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::CONST-CLEARANCE-001::C.execution::all_constituting_properties_must_precede_clearance",
+          "kind": "component",
+          "label": "all_constituting_properties_must_precede_clearance",
+          "ref": "condition_class::all_constituting_properties_must_precede_clearance",
+          "rule_id": "CONST-CLEARANCE-001"
+        },
+        "target": {
+          "id": "condition_class::all_constituting_properties_must_precede_clearance",
+          "kind": "condition_class",
+          "label": "all_constituting_properties_must_precede_clearance"
+        },
+        "type": "C.execution"
+      }
+    ],
+    "failure_attribution": {},
+    "guard": {
+      "action_classes": [],
+      "activation_conditions": [
+        "clearance_check_requested"
+      ],
+      "actor_class": null,
+      "actor_role": null,
+      "direct_object_kind": null,
+      "execution_constraints": [
+        "all_constituting_properties_must_precede_clearance"
+      ],
+      "nesting": {},
+      "object_class": null,
+      "object_type": null
+    },
+    "iad_rule_type": [
+      "position",
+      "payoff"
+    ],
+    "institutional_level": "constitutional",
+    "map_edges": [
+      {
+        "from": "condition:clearance_check_requested",
+        "to": "rule:CONST-CLEARANCE-001",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:CONST-CLEARANCE-001",
+        "to": "condition:all_constituting_properties_must_precede_clearance",
+        "type": "C.execution"
+      }
+    ],
+    "metrics": [
+      "clearance_validity_failure_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [
+        "release_clearance_exists"
+      ],
+      "constituted_entity": {
+        "entity_type": "release_clearance"
+      },
+      "constituting_properties": [
+        "legal_review_recorded",
+        "legal_review_favorable",
+        "no_open_privacy_hold"
+      ],
+      "constitutive_function": "exists_as_release_clearance",
+      "deontic_operator": null
+    },
+    "profile": "nABDICO-runtime-v0.1",
+    "rule_id": "CONST-CLEARANCE-001",
+    "runtime": {
+      "canonical_state_effect": "invalidate_clearance_if_properties_missing",
+      "evaluation_type": "state_dependent",
+      "failure_attribution": {},
+      "state_effect": "invalidate"
+    },
+    "source": {
+      "coder": "generated",
+      "confidence": 0.5,
+      "document": "DIAD mapper demo - document disclosure pipeline",
+      "section": "DOC.C2",
+      "source_text": "A release clearance exists only when a favorable legal review is recorded and no privacy hold remains open on the case.",
+      "version": "v0.1"
+    },
+    "statement_type": "constitutive",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "clearance"
+  },
+  {
+    "action_situation": "disclosure_review",
+    "component_links": {},
+    "consequence": {
+      "on_nonfulfillment": {
+        "consequence_type": "existential",
+        "effect": "redaction_is_invalid"
+      }
+    },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::redaction_review_requested->rule::CONST-REDACTION-001::C.activation::redaction_review_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::redaction_review_requested",
+          "kind": "condition_class",
+          "label": "redaction_review_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::CONST-REDACTION-001::C.activation::redaction_review_requested",
+          "kind": "component",
+          "label": "redaction_review_requested",
+          "ref": "condition_class::redaction_review_requested",
+          "rule_id": "CONST-REDACTION-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::CONST-REDACTION-001::C.execution::all_constituting_properties_must_precede_redaction_validity->condition_class::all_constituting_properties_must_precede_redaction_validity::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::CONST-REDACTION-001::C.execution::all_constituting_properties_must_precede_redaction_validity",
+          "kind": "component",
+          "label": "all_constituting_properties_must_precede_redaction_validity",
+          "ref": "condition_class::all_constituting_properties_must_precede_redaction_validity",
+          "rule_id": "CONST-REDACTION-001"
+        },
+        "target": {
+          "id": "condition_class::all_constituting_properties_must_precede_redaction_validity",
+          "kind": "condition_class",
+          "label": "all_constituting_properties_must_precede_redaction_validity"
+        },
+        "type": "C.execution"
+      }
+    ],
+    "failure_attribution": {},
+    "guard": {
+      "action_classes": [],
+      "activation_conditions": [
+        "redaction_review_requested"
+      ],
+      "actor_class": null,
+      "actor_role": null,
+      "direct_object_kind": null,
+      "execution_constraints": [
+        "all_constituting_properties_must_precede_redaction_validity"
+      ],
+      "nesting": {},
+      "object_class": null,
+      "object_type": null
+    },
+    "iad_rule_type": [
+      "position",
+      "information"
+    ],
+    "institutional_level": "constitutional",
+    "map_edges": [
+      {
+        "from": "condition:redaction_review_requested",
+        "to": "rule:CONST-REDACTION-001",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:CONST-REDACTION-001",
+        "to": "condition:all_constituting_properties_must_precede_redaction_validity",
+        "type": "C.execution"
+      }
+    ],
+    "metrics": [
+      "redaction_validity_failure_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [
+        "valid_redaction_exists"
+      ],
+      "constituted_entity": {
+        "entity_type": "valid_redaction"
+      },
+      "constituting_properties": [
+        "personal_data_masked",
+        "redaction_log_attached",
+        "redaction_by_authorized_officer"
+      ],
+      "constitutive_function": "exists_as_valid_redaction",
+      "deontic_operator": null
+    },
+    "profile": "nABDICO-runtime-v0.1",
+    "rule_id": "CONST-REDACTION-001",
+    "runtime": {
+      "canonical_state_effect": "invalidate_redaction_if_properties_missing",
+      "evaluation_type": "state_dependent",
+      "failure_attribution": {},
+      "state_effect": "invalidate"
+    },
+    "source": {
+      "coder": "generated",
+      "confidence": 0.5,
+      "document": "DIAD mapper demo - document disclosure pipeline",
+      "section": "DOC.C1",
+      "source_text": "A valid redaction exists only when all personal data is masked, a redaction log is attached, and the redaction was performed by an authorized redaction officer.",
+      "version": "v0.1"
+    },
+    "statement_type": "constitutive",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "redaction"
+  },
+  {
     "action_situation": "boundary_entry",
     "component_links": {},
     "consequence": {
@@ -136,6 +554,50 @@
         "effect": "session_is_invalid"
       }
     },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::session_creation_requested->rule::CONST-SESSION-001::C.activation::session_creation_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::session_creation_requested",
+          "kind": "condition_class",
+          "label": "session_creation_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::CONST-SESSION-001::C.activation::session_creation_requested",
+          "kind": "component",
+          "label": "session_creation_requested",
+          "ref": "condition_class::session_creation_requested",
+          "rule_id": "CONST-SESSION-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::CONST-SESSION-001::C.execution::all_constituting_properties_must_precede_session_creation->condition_class::all_constituting_properties_must_precede_session_creation::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::CONST-SESSION-001::C.execution::all_constituting_properties_must_precede_session_creation",
+          "kind": "component",
+          "label": "all_constituting_properties_must_precede_session_creation",
+          "ref": "condition_class::all_constituting_properties_must_precede_session_creation",
+          "rule_id": "CONST-SESSION-001"
+        },
+        "target": {
+          "id": "condition_class::all_constituting_properties_must_precede_session_creation",
+          "kind": "condition_class",
+          "label": "all_constituting_properties_must_precede_session_creation"
+        },
+        "type": "C.execution"
+      }
+    ],
     "failure_attribution": {},
     "guard": {
       "action_classes": [],
@@ -213,6 +675,113 @@
         "effect": "approval_is_invalid"
       }
     },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::approval_creation_requested->rule::CONST-VALID-APPROVAL-001::C.activation::approval_creation_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::approval_creation_requested",
+          "kind": "condition_class",
+          "label": "approval_creation_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::CONST-VALID-APPROVAL-001::C.activation::approval_creation_requested",
+          "kind": "component",
+          "label": "approval_creation_requested",
+          "ref": "condition_class::approval_creation_requested",
+          "rule_id": "CONST-VALID-APPROVAL-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::CONST-VALID-APPROVAL-001::C.execution::approval_created_by_authorized_public_agent->condition_class::approval_created_by_authorized_public_agent::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::CONST-VALID-APPROVAL-001::C.execution::approval_created_by_authorized_public_agent",
+          "kind": "component",
+          "label": "approval_created_by_authorized_public_agent",
+          "ref": "condition_class::approval_created_by_authorized_public_agent",
+          "rule_id": "CONST-VALID-APPROVAL-001"
+        },
+        "target": {
+          "id": "condition_class::approval_created_by_authorized_public_agent",
+          "kind": "condition_class",
+          "label": "approval_created_by_authorized_public_agent"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::CONST-VALID-APPROVAL-001::C.execution::approval_references_canonical_case_record->condition_class::approval_references_canonical_case_record::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::CONST-VALID-APPROVAL-001::C.execution::approval_references_canonical_case_record",
+          "kind": "component",
+          "label": "approval_references_canonical_case_record",
+          "ref": "condition_class::approval_references_canonical_case_record",
+          "rule_id": "CONST-VALID-APPROVAL-001"
+        },
+        "target": {
+          "id": "condition_class::approval_references_canonical_case_record",
+          "kind": "condition_class",
+          "label": "approval_references_canonical_case_record"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::CONST-VALID-APPROVAL-001::C.execution::eligibility_decision_is_favorable->condition_class::eligibility_decision_is_favorable::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::CONST-VALID-APPROVAL-001::C.execution::eligibility_decision_is_favorable",
+          "kind": "component",
+          "label": "eligibility_decision_is_favorable",
+          "ref": "condition_class::eligibility_decision_is_favorable",
+          "rule_id": "CONST-VALID-APPROVAL-001"
+        },
+        "target": {
+          "id": "condition_class::eligibility_decision_is_favorable",
+          "kind": "condition_class",
+          "label": "eligibility_decision_is_favorable"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::CONST-VALID-APPROVAL-001::C.execution::no_open_human_review_required->condition_class::no_open_human_review_required::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::CONST-VALID-APPROVAL-001::C.execution::no_open_human_review_required",
+          "kind": "component",
+          "label": "no_open_human_review_required",
+          "ref": "condition_class::no_open_human_review_required",
+          "rule_id": "CONST-VALID-APPROVAL-001"
+        },
+        "target": {
+          "id": "condition_class::no_open_human_review_required",
+          "kind": "condition_class",
+          "label": "no_open_human_review_required"
+        },
+        "type": "C.execution"
+      }
+    ],
     "failure_attribution": {},
     "guard": {
       "action_classes": [],
@@ -322,6 +891,138 @@
         "consequence_type": "non_existential"
       }
     },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::public_agent->rule::DEMO-ACTIVATE-APPLICATION-001::A::public_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::public_agent",
+          "kind": "actor_class",
+          "label": "public_agent"
+        },
+        "target": {
+          "actor_role": "verification_agent",
+          "component": "A",
+          "id": "rule::DEMO-ACTIVATE-APPLICATION-001::A::public_agent",
+          "kind": "component",
+          "label": "public_agent",
+          "ref": "actor_class::public_agent",
+          "rule_id": "DEMO-ACTIVATE-APPLICATION-001"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DEMO-ACTIVATE-APPLICATION-001::B::application_record->object_class::application_record::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::DEMO-ACTIVATE-APPLICATION-001::B::application_record",
+          "kind": "component",
+          "label": "application_record",
+          "ref": "object_class::application_record",
+          "rule_id": "DEMO-ACTIVATE-APPLICATION-001"
+        },
+        "target": {
+          "id": "object_class::application_record",
+          "kind": "object_class",
+          "label": "application_record"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DEMO-ACTIVATE-APPLICATION-001::I::activate_application->action_class::activate_application::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::DEMO-ACTIVATE-APPLICATION-001::I::activate_application",
+          "kind": "component",
+          "label": "activate_application",
+          "ref": "action_class::activate_application",
+          "rule_id": "DEMO-ACTIVATE-APPLICATION-001"
+        },
+        "target": {
+          "id": "action_class::activate_application",
+          "kind": "action_class",
+          "label": "activate_application"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::identity_verified->rule::DEMO-ACTIVATE-APPLICATION-001::C.activation::identity_verified::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::identity_verified",
+          "kind": "condition_class",
+          "label": "identity_verified"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::DEMO-ACTIVATE-APPLICATION-001::C.activation::identity_verified",
+          "kind": "component",
+          "label": "identity_verified",
+          "ref": "condition_class::identity_verified",
+          "rule_id": "DEMO-ACTIVATE-APPLICATION-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DEMO-ACTIVATE-APPLICATION-001::C.execution::application_status_submitted->condition_class::application_status_submitted::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DEMO-ACTIVATE-APPLICATION-001::C.execution::application_status_submitted",
+          "kind": "component",
+          "label": "application_status_submitted",
+          "ref": "condition_class::application_status_submitted",
+          "rule_id": "DEMO-ACTIVATE-APPLICATION-001"
+        },
+        "target": {
+          "id": "condition_class::application_status_submitted",
+          "kind": "condition_class",
+          "label": "application_status_submitted"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::DEMO-ACTIVATE-APPLICATION-001::O.on_compliance::emit_application_activated->rule::DEMO-APPROVE-BENEFIT-001::C.activation::application_activated::event_activation",
+        "interface": "workflow",
+        "label": "application_activated",
+        "source": {
+          "component": "O.on_compliance",
+          "id": "rule::DEMO-ACTIVATE-APPLICATION-001::O.on_compliance::emit_application_activated",
+          "kind": "component",
+          "label": "emit_application_activated",
+          "rule_id": "DEMO-ACTIVATE-APPLICATION-001"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::DEMO-APPROVE-BENEFIT-001::C.activation::application_activated",
+          "kind": "component",
+          "label": "application_activated",
+          "ref": "condition_class::application_activated",
+          "rule_id": "DEMO-APPROVE-BENEFIT-001"
+        },
+        "type": "event_activation"
+      }
+    ],
     "failure_attribution": {
       "A": "wrong_activation_agent",
       "C": "identity_not_verified",
@@ -441,6 +1142,156 @@
         "consequence_type": "non_existential"
       }
     },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::public_agent->rule::DEMO-APPROVE-BENEFIT-001::A::public_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::public_agent",
+          "kind": "actor_class",
+          "label": "public_agent"
+        },
+        "target": {
+          "actor_role": "case_agent",
+          "component": "A",
+          "id": "rule::DEMO-APPROVE-BENEFIT-001::A::public_agent",
+          "kind": "component",
+          "label": "public_agent",
+          "ref": "actor_class::public_agent",
+          "rule_id": "DEMO-APPROVE-BENEFIT-001"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DEMO-APPROVE-BENEFIT-001::B::application_record->object_class::application_record::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::DEMO-APPROVE-BENEFIT-001::B::application_record",
+          "kind": "component",
+          "label": "application_record",
+          "ref": "object_class::application_record",
+          "rule_id": "DEMO-APPROVE-BENEFIT-001"
+        },
+        "target": {
+          "id": "object_class::application_record",
+          "kind": "object_class",
+          "label": "application_record"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DEMO-APPROVE-BENEFIT-001::I::approve_benefit->action_class::approve_benefit::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::DEMO-APPROVE-BENEFIT-001::I::approve_benefit",
+          "kind": "component",
+          "label": "approve_benefit",
+          "ref": "action_class::approve_benefit",
+          "rule_id": "DEMO-APPROVE-BENEFIT-001"
+        },
+        "target": {
+          "id": "action_class::approve_benefit",
+          "kind": "action_class",
+          "label": "approve_benefit"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::application_activated->rule::DEMO-APPROVE-BENEFIT-001::C.activation::application_activated::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::application_activated",
+          "kind": "condition_class",
+          "label": "application_activated"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::DEMO-APPROVE-BENEFIT-001::C.activation::application_activated",
+          "kind": "component",
+          "label": "application_activated",
+          "ref": "condition_class::application_activated",
+          "rule_id": "DEMO-APPROVE-BENEFIT-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DEMO-APPROVE-BENEFIT-001::C.execution::income_verified->condition_class::income_verified::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DEMO-APPROVE-BENEFIT-001::C.execution::income_verified",
+          "kind": "component",
+          "label": "income_verified",
+          "ref": "condition_class::income_verified",
+          "rule_id": "DEMO-APPROVE-BENEFIT-001"
+        },
+        "target": {
+          "id": "condition_class::income_verified",
+          "kind": "condition_class",
+          "label": "income_verified"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DEMO-APPROVE-BENEFIT-001::C.execution::identity_verified->condition_class::identity_verified::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DEMO-APPROVE-BENEFIT-001::C.execution::identity_verified",
+          "kind": "component",
+          "label": "identity_verified",
+          "ref": "condition_class::identity_verified",
+          "rule_id": "DEMO-APPROVE-BENEFIT-001"
+        },
+        "target": {
+          "id": "condition_class::identity_verified",
+          "kind": "condition_class",
+          "label": "identity_verified"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DEMO-APPROVE-BENEFIT-001::C.execution::fraud_score_below_threshold->condition_class::fraud_score_below_threshold::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DEMO-APPROVE-BENEFIT-001::C.execution::fraud_score_below_threshold",
+          "kind": "component",
+          "label": "fraud_score_below_threshold",
+          "ref": "condition_class::fraud_score_below_threshold",
+          "rule_id": "DEMO-APPROVE-BENEFIT-001"
+        },
+        "target": {
+          "id": "condition_class::fraud_score_below_threshold",
+          "kind": "condition_class",
+          "label": "fraud_score_below_threshold"
+        },
+        "type": "C.execution"
+      }
+    ],
     "failure_attribution": {
       "A": "wrong_approval_agent",
       "C": "approval_preconditions_missing",
@@ -566,6 +1417,138 @@
         "consequence_type": "non_existential"
       }
     },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::public_agent->rule::DEMO-VERIFY-IDENTITY-001::A::public_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::public_agent",
+          "kind": "actor_class",
+          "label": "public_agent"
+        },
+        "target": {
+          "actor_role": "verification_agent",
+          "component": "A",
+          "id": "rule::DEMO-VERIFY-IDENTITY-001::A::public_agent",
+          "kind": "component",
+          "label": "public_agent",
+          "ref": "actor_class::public_agent",
+          "rule_id": "DEMO-VERIFY-IDENTITY-001"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DEMO-VERIFY-IDENTITY-001::B::application_record->object_class::application_record::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::DEMO-VERIFY-IDENTITY-001::B::application_record",
+          "kind": "component",
+          "label": "application_record",
+          "ref": "object_class::application_record",
+          "rule_id": "DEMO-VERIFY-IDENTITY-001"
+        },
+        "target": {
+          "id": "object_class::application_record",
+          "kind": "object_class",
+          "label": "application_record"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DEMO-VERIFY-IDENTITY-001::I::verify_identity->action_class::verify_identity::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::DEMO-VERIFY-IDENTITY-001::I::verify_identity",
+          "kind": "component",
+          "label": "verify_identity",
+          "ref": "action_class::verify_identity",
+          "rule_id": "DEMO-VERIFY-IDENTITY-001"
+        },
+        "target": {
+          "id": "action_class::verify_identity",
+          "kind": "action_class",
+          "label": "verify_identity"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::identity_verification_requested->rule::DEMO-VERIFY-IDENTITY-001::C.activation::identity_verification_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::identity_verification_requested",
+          "kind": "condition_class",
+          "label": "identity_verification_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::DEMO-VERIFY-IDENTITY-001::C.activation::identity_verification_requested",
+          "kind": "component",
+          "label": "identity_verification_requested",
+          "ref": "condition_class::identity_verification_requested",
+          "rule_id": "DEMO-VERIFY-IDENTITY-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DEMO-VERIFY-IDENTITY-001::C.execution::application_record_exists->condition_class::application_record_exists::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DEMO-VERIFY-IDENTITY-001::C.execution::application_record_exists",
+          "kind": "component",
+          "label": "application_record_exists",
+          "ref": "condition_class::application_record_exists",
+          "rule_id": "DEMO-VERIFY-IDENTITY-001"
+        },
+        "target": {
+          "id": "condition_class::application_record_exists",
+          "kind": "condition_class",
+          "label": "application_record_exists"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::DEMO-VERIFY-IDENTITY-001::O.on_compliance::emit_identity_verified->rule::DEMO-ACTIVATE-APPLICATION-001::C.activation::identity_verified::event_activation",
+        "interface": "workflow",
+        "label": "identity_verified",
+        "source": {
+          "component": "O.on_compliance",
+          "id": "rule::DEMO-VERIFY-IDENTITY-001::O.on_compliance::emit_identity_verified",
+          "kind": "component",
+          "label": "emit_identity_verified",
+          "rule_id": "DEMO-VERIFY-IDENTITY-001"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::DEMO-ACTIVATE-APPLICATION-001::C.activation::identity_verified",
+          "kind": "component",
+          "label": "identity_verified",
+          "ref": "condition_class::identity_verified",
+          "rule_id": "DEMO-ACTIVATE-APPLICATION-001"
+        },
+        "type": "event_activation"
+      }
+    ],
     "failure_attribution": {
       "A": "wrong_identity_verifier",
       "C": "application_record_missing",
@@ -669,6 +1652,1068 @@
     "workflow_stage": "verification"
   },
   {
+    "action_situation": "disclosure_review",
+    "component_links": {
+      "valid_redaction_exists": "CONST-REDACTION-001"
+    },
+    "consequence": {
+      "on_compliance": {
+        "actions": [
+          "emit_release_approved"
+        ]
+      },
+      "on_violation": {
+        "actions": [
+          "block",
+          "log",
+          "notify_audit"
+        ],
+        "consequence_type": "non_existential"
+      }
+    },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::public_agent->rule::DOC-APPROVE-001::A::public_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::public_agent",
+          "kind": "actor_class",
+          "label": "public_agent"
+        },
+        "target": {
+          "actor_role": "review_counsel",
+          "component": "A",
+          "id": "rule::DOC-APPROVE-001::A::public_agent",
+          "kind": "component",
+          "label": "public_agent",
+          "ref": "actor_class::public_agent",
+          "rule_id": "DOC-APPROVE-001"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DOC-APPROVE-001::B::release_package->object_class::release_package::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::DOC-APPROVE-001::B::release_package",
+          "kind": "component",
+          "label": "release_package",
+          "properties": {
+            "canonical_status": "in_progress",
+            "case_scope": "single_case",
+            "personal_data": false
+          },
+          "ref": "object_class::release_package",
+          "rule_id": "DOC-APPROVE-001"
+        },
+        "target": {
+          "id": "object_class::release_package",
+          "kind": "object_class",
+          "label": "release_package"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DOC-APPROVE-001::I::approve_release->action_class::approve_release::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::DOC-APPROVE-001::I::approve_release",
+          "kind": "component",
+          "label": "approve_release",
+          "ref": "action_class::approve_release",
+          "rule_id": "DOC-APPROVE-001"
+        },
+        "target": {
+          "id": "action_class::approve_release",
+          "kind": "action_class",
+          "label": "approve_release"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::document_redacted->rule::DOC-APPROVE-001::C.activation::document_redacted::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::document_redacted",
+          "kind": "condition_class",
+          "label": "document_redacted"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::DOC-APPROVE-001::C.activation::document_redacted",
+          "kind": "component",
+          "label": "document_redacted",
+          "ref": "condition_class::document_redacted",
+          "rule_id": "DOC-APPROVE-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DOC-APPROVE-001::C.execution::valid_redaction_exists->condition_class::valid_redaction_exists::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DOC-APPROVE-001::C.execution::valid_redaction_exists",
+          "kind": "component",
+          "label": "valid_redaction_exists",
+          "ref": "condition_class::valid_redaction_exists",
+          "rule_id": "DOC-APPROVE-001"
+        },
+        "target": {
+          "id": "condition_class::valid_redaction_exists",
+          "kind": "condition_class",
+          "label": "valid_redaction_exists"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::DOC-APPROVE-001::C.execution::valid_redaction_exists->rule::CONST-REDACTION-001::entity::valid_redaction::component_condition",
+        "interface": "event_condition",
+        "label": "valid_redaction_exists",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DOC-APPROVE-001::C.execution::valid_redaction_exists",
+          "kind": "component",
+          "label": "valid_redaction_exists",
+          "ref": "condition_class::valid_redaction_exists",
+          "rule_id": "DOC-APPROVE-001"
+        },
+        "target": {
+          "component": "entity",
+          "id": "rule::CONST-REDACTION-001::entity::valid_redaction",
+          "kind": "component",
+          "label": "valid_redaction",
+          "rule_id": "CONST-REDACTION-001"
+        },
+        "type": "component_condition"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::DOC-APPROVE-001::O.on_compliance::emit_release_approved->rule::DOC-PUBLISH-001::C.activation::release_approved::event_activation",
+        "interface": "workflow",
+        "label": "release_approved",
+        "source": {
+          "component": "O.on_compliance",
+          "id": "rule::DOC-APPROVE-001::O.on_compliance::emit_release_approved",
+          "kind": "component",
+          "label": "emit_release_approved",
+          "rule_id": "DOC-APPROVE-001"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::DOC-PUBLISH-001::C.activation::release_approved",
+          "kind": "component",
+          "label": "release_approved",
+          "ref": "condition_class::release_approved",
+          "rule_id": "DOC-PUBLISH-001"
+        },
+        "type": "event_activation"
+      }
+    ],
+    "failure_attribution": {
+      "A": "wrong_approval_agent",
+      "C": "redaction_not_valid",
+      "D": "may_only_violation"
+    },
+    "guard": {
+      "action_classes": [
+        "approve_release"
+      ],
+      "activation_conditions": [
+        "document_redacted"
+      ],
+      "actor_class": "public_agent",
+      "actor_role": "review_counsel",
+      "direct_object_kind": "file",
+      "execution_constraints": [
+        "valid_redaction_exists"
+      ],
+      "nesting": {
+        "logical_operator": "all",
+        "nesting_type": "component_level",
+        "statement_role": "monitored"
+      },
+      "object_class": "release_package",
+      "object_type": "direct"
+    },
+    "iad_rule_type": [
+      "choice",
+      "aggregation"
+    ],
+    "institutional_level": "operational",
+    "map_edges": [
+      {
+        "from": "actor_class:public_agent",
+        "to": "rule:DOC-APPROVE-001",
+        "type": "A"
+      },
+      {
+        "from": "rule:DOC-APPROVE-001",
+        "to": "object_class:release_package",
+        "type": "B"
+      },
+      {
+        "from": "rule:DOC-APPROVE-001",
+        "to": "action_class:approve_release",
+        "type": "I"
+      },
+      {
+        "from": "condition:document_redacted",
+        "to": "rule:DOC-APPROVE-001",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:DOC-APPROVE-001",
+        "to": "condition:valid_redaction_exists",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:DOC-APPROVE-001",
+        "to": "nesting:component_level",
+        "type": "n"
+      },
+      {
+        "from": "rule:DOC-APPROVE-001",
+        "label": "valid_redaction_exists",
+        "to": "rule:CONST-REDACTION-001",
+        "type": "component_condition"
+      },
+      {
+        "from": "rule:DOC-APPROVE-001",
+        "label": "release_approved",
+        "to": "rule:DOC-PUBLISH-001",
+        "type": "event_activation"
+      }
+    ],
+    "metrics": [
+      "approval_without_valid_redaction_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [],
+      "constituted_entity": null,
+      "constituting_properties": [],
+      "constitutive_function": null,
+      "deontic_operator": "may_only"
+    },
+    "profile": "nABDICO-runtime-v0.1",
+    "rule_id": "DOC-APPROVE-001",
+    "runtime": {
+      "evaluation_type": "state_dependent",
+      "failure_attribution": {
+        "A": "wrong_approval_agent",
+        "C": "redaction_not_valid",
+        "D": "may_only_violation"
+      },
+      "state_effect": "update"
+    },
+    "source": {
+      "coder": "generated",
+      "confidence": 0.5,
+      "document": "DIAD mapper demo - document disclosure pipeline",
+      "section": "DOC.3",
+      "source_text": "Review counsel may approve the release package only after the document has been redacted and a valid redaction exists. On compliance, emit ReleaseApproved.",
+      "version": "v0.1"
+    },
+    "statement_type": "regulative",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "release_approval"
+  },
+  {
+    "action_situation": "records_intake",
+    "component_links": {},
+    "consequence": {
+      "on_compliance": {
+        "actions": [
+          "emit_records_request_registered"
+        ]
+      },
+      "on_violation": {
+        "actions": [
+          "log",
+          "create_review_task"
+        ],
+        "consequence_type": "non_existential"
+      }
+    },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::public_agent->rule::DOC-INTAKE-001::A::public_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::public_agent",
+          "kind": "actor_class",
+          "label": "public_agent"
+        },
+        "target": {
+          "actor_role": "records_clerk",
+          "component": "A",
+          "id": "rule::DOC-INTAKE-001::A::public_agent",
+          "kind": "component",
+          "label": "public_agent",
+          "ref": "actor_class::public_agent",
+          "rule_id": "DOC-INTAKE-001"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DOC-INTAKE-001::B::records_request_file->object_class::records_request_file::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::DOC-INTAKE-001::B::records_request_file",
+          "kind": "component",
+          "label": "records_request_file",
+          "properties": {
+            "canonical_status": "in_progress",
+            "domain": "public_records",
+            "personal_data": true
+          },
+          "ref": "object_class::records_request_file",
+          "rule_id": "DOC-INTAKE-001"
+        },
+        "target": {
+          "id": "object_class::records_request_file",
+          "kind": "object_class",
+          "label": "records_request_file"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DOC-INTAKE-001::I::register->action_class::register::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::DOC-INTAKE-001::I::register",
+          "kind": "component",
+          "label": "register",
+          "ref": "action_class::register",
+          "rule_id": "DOC-INTAKE-001"
+        },
+        "target": {
+          "id": "action_class::register",
+          "kind": "action_class",
+          "label": "register"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::records_request_received->rule::DOC-INTAKE-001::C.activation::records_request_received::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::records_request_received",
+          "kind": "condition_class",
+          "label": "records_request_received"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::DOC-INTAKE-001::C.activation::records_request_received",
+          "kind": "component",
+          "label": "records_request_received",
+          "ref": "condition_class::records_request_received",
+          "rule_id": "DOC-INTAKE-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DOC-INTAKE-001::C.execution::case_scope_defined->condition_class::case_scope_defined::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DOC-INTAKE-001::C.execution::case_scope_defined",
+          "kind": "component",
+          "label": "case_scope_defined",
+          "ref": "condition_class::case_scope_defined",
+          "rule_id": "DOC-INTAKE-001"
+        },
+        "target": {
+          "id": "condition_class::case_scope_defined",
+          "kind": "condition_class",
+          "label": "case_scope_defined"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::DOC-INTAKE-001::O.on_compliance::emit_records_request_registered->rule::DOC-REDACT-001::C.activation::records_request_registered::event_activation",
+        "interface": "workflow",
+        "label": "records_request_registered",
+        "source": {
+          "component": "O.on_compliance",
+          "id": "rule::DOC-INTAKE-001::O.on_compliance::emit_records_request_registered",
+          "kind": "component",
+          "label": "emit_records_request_registered",
+          "rule_id": "DOC-INTAKE-001"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::DOC-REDACT-001::C.activation::records_request_registered",
+          "kind": "component",
+          "label": "records_request_registered",
+          "ref": "condition_class::records_request_registered",
+          "rule_id": "DOC-REDACT-001"
+        },
+        "type": "event_activation"
+      }
+    ],
+    "failure_attribution": {
+      "A": "wrong_intake_agent",
+      "C": "case_scope_missing",
+      "D": "must_violation"
+    },
+    "guard": {
+      "action_classes": [
+        "register"
+      ],
+      "activation_conditions": [
+        "records_request_received"
+      ],
+      "actor_class": "public_agent",
+      "actor_role": "records_clerk",
+      "direct_object_kind": "file",
+      "execution_constraints": [
+        "case_scope_defined"
+      ],
+      "nesting": {
+        "logical_operator": "all",
+        "nesting_type": "horizontal",
+        "statement_role": "monitored"
+      },
+      "object_class": "records_request_file",
+      "object_type": "direct"
+    },
+    "iad_rule_type": [
+      "position",
+      "boundary"
+    ],
+    "institutional_level": "operational",
+    "map_edges": [
+      {
+        "from": "actor_class:public_agent",
+        "to": "rule:DOC-INTAKE-001",
+        "type": "A"
+      },
+      {
+        "from": "rule:DOC-INTAKE-001",
+        "to": "object_class:records_request_file",
+        "type": "B"
+      },
+      {
+        "from": "rule:DOC-INTAKE-001",
+        "to": "action_class:register",
+        "type": "I"
+      },
+      {
+        "from": "condition:records_request_received",
+        "to": "rule:DOC-INTAKE-001",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:DOC-INTAKE-001",
+        "to": "condition:case_scope_defined",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:DOC-INTAKE-001",
+        "to": "nesting:horizontal",
+        "type": "n"
+      },
+      {
+        "from": "rule:DOC-INTAKE-001",
+        "label": "records_request_registered",
+        "to": "rule:DOC-REDACT-001",
+        "type": "event_activation"
+      }
+    ],
+    "metrics": [
+      "records_intake_failure_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [],
+      "constituted_entity": null,
+      "constituting_properties": [],
+      "constitutive_function": null,
+      "deontic_operator": "must"
+    },
+    "profile": "nABDICO-runtime-v0.1",
+    "rule_id": "DOC-INTAKE-001",
+    "runtime": {
+      "evaluation_type": "event_local",
+      "failure_attribution": {
+        "A": "wrong_intake_agent",
+        "C": "case_scope_missing",
+        "D": "must_violation"
+      },
+      "state_effect": "update"
+    },
+    "source": {
+      "coder": "generated",
+      "confidence": 0.5,
+      "document": "DIAD mapper demo - document disclosure pipeline",
+      "section": "DOC.1",
+      "source_text": "The records clerk must register an incoming records request file into the case docket within the defined case scope. On compliance, emit RecordsRequestRegistered.",
+      "version": "v0.1"
+    },
+    "statement_type": "regulative",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "intake"
+  },
+  {
+    "action_situation": "publication",
+    "component_links": {
+      "release_clearance_exists": "CONST-CLEARANCE-001"
+    },
+    "consequence": {
+      "on_compliance": {
+        "actions": [
+          "log"
+        ]
+      },
+      "on_violation": {
+        "actions": [
+          "block",
+          "log",
+          "notify_audit"
+        ],
+        "consequence_type": "non_existential"
+      }
+    },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::public_agent->rule::DOC-PUBLISH-001::A::public_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::public_agent",
+          "kind": "actor_class",
+          "label": "public_agent"
+        },
+        "target": {
+          "actor_role": "publication_agent",
+          "component": "A",
+          "id": "rule::DOC-PUBLISH-001::A::public_agent",
+          "kind": "component",
+          "label": "public_agent",
+          "ref": "actor_class::public_agent",
+          "rule_id": "DOC-PUBLISH-001"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DOC-PUBLISH-001::B::public_disclosure_record->object_class::public_disclosure_record::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::DOC-PUBLISH-001::B::public_disclosure_record",
+          "kind": "component",
+          "label": "public_disclosure_record",
+          "properties": {
+            "canonical_status": "published",
+            "personal_data": false,
+            "protection_level": "public"
+          },
+          "ref": "object_class::public_disclosure_record",
+          "rule_id": "DOC-PUBLISH-001"
+        },
+        "target": {
+          "id": "object_class::public_disclosure_record",
+          "kind": "object_class",
+          "label": "public_disclosure_record"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DOC-PUBLISH-001::I::publish->action_class::publish::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::DOC-PUBLISH-001::I::publish",
+          "kind": "component",
+          "label": "publish",
+          "ref": "action_class::publish",
+          "rule_id": "DOC-PUBLISH-001"
+        },
+        "target": {
+          "id": "action_class::publish",
+          "kind": "action_class",
+          "label": "publish"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::release_approved->rule::DOC-PUBLISH-001::C.activation::release_approved::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::release_approved",
+          "kind": "condition_class",
+          "label": "release_approved"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::DOC-PUBLISH-001::C.activation::release_approved",
+          "kind": "component",
+          "label": "release_approved",
+          "ref": "condition_class::release_approved",
+          "rule_id": "DOC-PUBLISH-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DOC-PUBLISH-001::C.execution::release_clearance_exists->condition_class::release_clearance_exists::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DOC-PUBLISH-001::C.execution::release_clearance_exists",
+          "kind": "component",
+          "label": "release_clearance_exists",
+          "ref": "condition_class::release_clearance_exists",
+          "rule_id": "DOC-PUBLISH-001"
+        },
+        "target": {
+          "id": "condition_class::release_clearance_exists",
+          "kind": "condition_class",
+          "label": "release_clearance_exists"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::DOC-PUBLISH-001::C.execution::release_clearance_exists->rule::CONST-CLEARANCE-001::entity::release_clearance::component_condition",
+        "interface": "event_condition",
+        "label": "release_clearance_exists",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DOC-PUBLISH-001::C.execution::release_clearance_exists",
+          "kind": "component",
+          "label": "release_clearance_exists",
+          "ref": "condition_class::release_clearance_exists",
+          "rule_id": "DOC-PUBLISH-001"
+        },
+        "target": {
+          "component": "entity",
+          "id": "rule::CONST-CLEARANCE-001::entity::release_clearance",
+          "kind": "component",
+          "label": "release_clearance",
+          "rule_id": "CONST-CLEARANCE-001"
+        },
+        "type": "component_condition"
+      }
+    ],
+    "failure_attribution": {
+      "A": "wrong_publication_agent",
+      "B": "unauthorized_disclosure_target",
+      "C": "clearance_not_valid",
+      "D": "may_only_violation"
+    },
+    "guard": {
+      "action_classes": [
+        "publish"
+      ],
+      "activation_conditions": [
+        "release_approved"
+      ],
+      "actor_class": "public_agent",
+      "actor_role": "publication_agent",
+      "direct_object_kind": "file",
+      "execution_constraints": [
+        "release_clearance_exists"
+      ],
+      "nesting": {
+        "logical_operator": "all",
+        "nesting_type": "component_level",
+        "statement_role": "monitored"
+      },
+      "object_class": "public_disclosure_record",
+      "object_type": "direct"
+    },
+    "iad_rule_type": [
+      "boundary",
+      "payoff"
+    ],
+    "institutional_level": "operational",
+    "map_edges": [
+      {
+        "from": "actor_class:public_agent",
+        "to": "rule:DOC-PUBLISH-001",
+        "type": "A"
+      },
+      {
+        "from": "rule:DOC-PUBLISH-001",
+        "to": "object_class:public_disclosure_record",
+        "type": "B"
+      },
+      {
+        "from": "rule:DOC-PUBLISH-001",
+        "to": "action_class:publish",
+        "type": "I"
+      },
+      {
+        "from": "condition:release_approved",
+        "to": "rule:DOC-PUBLISH-001",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:DOC-PUBLISH-001",
+        "to": "condition:release_clearance_exists",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:DOC-PUBLISH-001",
+        "to": "nesting:component_level",
+        "type": "n"
+      },
+      {
+        "from": "rule:DOC-PUBLISH-001",
+        "label": "release_clearance_exists",
+        "to": "rule:CONST-CLEARANCE-001",
+        "type": "component_condition"
+      }
+    ],
+    "metrics": [
+      "publication_without_clearance_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [],
+      "constituted_entity": null,
+      "constituting_properties": [],
+      "constitutive_function": null,
+      "deontic_operator": "may_only"
+    },
+    "profile": "nABDICO-runtime-v0.1",
+    "rule_id": "DOC-PUBLISH-001",
+    "runtime": {
+      "evaluation_type": "state_dependent",
+      "failure_attribution": {
+        "A": "wrong_publication_agent",
+        "B": "unauthorized_disclosure_target",
+        "C": "clearance_not_valid",
+        "D": "may_only_violation"
+      },
+      "state_effect": "update"
+    },
+    "source": {
+      "coder": "generated",
+      "confidence": 0.5,
+      "document": "DIAD mapper demo - document disclosure pipeline",
+      "section": "DOC.4",
+      "source_text": "The publication agent may publish the disclosure record to the public portal only after the release has been approved and a release clearance exists.",
+      "version": "v0.1"
+    },
+    "statement_type": "regulative",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "publication"
+  },
+  {
+    "action_situation": "disclosure_review",
+    "component_links": {},
+    "consequence": {
+      "on_compliance": {
+        "actions": [
+          "emit_document_redacted"
+        ]
+      },
+      "on_violation": {
+        "actions": [
+          "block",
+          "log"
+        ],
+        "consequence_type": "non_existential"
+      }
+    },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::public_agent->rule::DOC-REDACT-001::A::public_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::public_agent",
+          "kind": "actor_class",
+          "label": "public_agent"
+        },
+        "target": {
+          "actor_role": "redaction_officer",
+          "component": "A",
+          "id": "rule::DOC-REDACT-001::A::public_agent",
+          "kind": "component",
+          "label": "public_agent",
+          "ref": "actor_class::public_agent",
+          "rule_id": "DOC-REDACT-001"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DOC-REDACT-001::B::working_document->object_class::working_document::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::DOC-REDACT-001::B::working_document",
+          "kind": "component",
+          "label": "working_document",
+          "properties": {
+            "canonical_status": "in_progress",
+            "personal_data": true,
+            "protection_level": "restricted"
+          },
+          "ref": "object_class::working_document",
+          "rule_id": "DOC-REDACT-001"
+        },
+        "target": {
+          "id": "object_class::working_document",
+          "kind": "object_class",
+          "label": "working_document"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DOC-REDACT-001::I::redact->action_class::redact::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::DOC-REDACT-001::I::redact",
+          "kind": "component",
+          "label": "redact",
+          "ref": "action_class::redact",
+          "rule_id": "DOC-REDACT-001"
+        },
+        "target": {
+          "id": "action_class::redact",
+          "kind": "action_class",
+          "label": "redact"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::records_request_registered->rule::DOC-REDACT-001::C.activation::records_request_registered::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::records_request_registered",
+          "kind": "condition_class",
+          "label": "records_request_registered"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::DOC-REDACT-001::C.activation::records_request_registered",
+          "kind": "component",
+          "label": "records_request_registered",
+          "ref": "condition_class::records_request_registered",
+          "rule_id": "DOC-REDACT-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DOC-REDACT-001::C.execution::redaction_log_attached->condition_class::redaction_log_attached::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DOC-REDACT-001::C.execution::redaction_log_attached",
+          "kind": "component",
+          "label": "redaction_log_attached",
+          "ref": "condition_class::redaction_log_attached",
+          "rule_id": "DOC-REDACT-001"
+        },
+        "target": {
+          "id": "condition_class::redaction_log_attached",
+          "kind": "condition_class",
+          "label": "redaction_log_attached"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::DOC-REDACT-001::O.on_compliance::emit_document_redacted->rule::DOC-APPROVE-001::C.activation::document_redacted::event_activation",
+        "interface": "workflow",
+        "label": "document_redacted",
+        "source": {
+          "component": "O.on_compliance",
+          "id": "rule::DOC-REDACT-001::O.on_compliance::emit_document_redacted",
+          "kind": "component",
+          "label": "emit_document_redacted",
+          "rule_id": "DOC-REDACT-001"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::DOC-APPROVE-001::C.activation::document_redacted",
+          "kind": "component",
+          "label": "document_redacted",
+          "ref": "condition_class::document_redacted",
+          "rule_id": "DOC-APPROVE-001"
+        },
+        "type": "event_activation"
+      }
+    ],
+    "failure_attribution": {
+      "A": "wrong_redaction_agent",
+      "C": "redaction_log_missing",
+      "D": "may_only_violation"
+    },
+    "guard": {
+      "action_classes": [
+        "redact"
+      ],
+      "activation_conditions": [
+        "records_request_registered"
+      ],
+      "actor_class": "public_agent",
+      "actor_role": "redaction_officer",
+      "direct_object_kind": "file",
+      "execution_constraints": [
+        "redaction_log_attached"
+      ],
+      "nesting": {
+        "logical_operator": "all",
+        "nesting_type": "horizontal",
+        "statement_role": "monitored"
+      },
+      "object_class": "working_document",
+      "object_type": "direct"
+    },
+    "iad_rule_type": [
+      "choice",
+      "information"
+    ],
+    "institutional_level": "operational",
+    "map_edges": [
+      {
+        "from": "actor_class:public_agent",
+        "to": "rule:DOC-REDACT-001",
+        "type": "A"
+      },
+      {
+        "from": "rule:DOC-REDACT-001",
+        "to": "object_class:working_document",
+        "type": "B"
+      },
+      {
+        "from": "rule:DOC-REDACT-001",
+        "to": "action_class:redact",
+        "type": "I"
+      },
+      {
+        "from": "condition:records_request_registered",
+        "to": "rule:DOC-REDACT-001",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:DOC-REDACT-001",
+        "to": "condition:redaction_log_attached",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:DOC-REDACT-001",
+        "to": "nesting:horizontal",
+        "type": "n"
+      },
+      {
+        "from": "rule:DOC-REDACT-001",
+        "label": "document_redacted",
+        "to": "rule:DOC-APPROVE-001",
+        "type": "event_activation"
+      }
+    ],
+    "metrics": [
+      "premature_redaction_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [],
+      "constituted_entity": null,
+      "constituting_properties": [],
+      "constitutive_function": null,
+      "deontic_operator": "may_only"
+    },
+    "profile": "nABDICO-runtime-v0.1",
+    "rule_id": "DOC-REDACT-001",
+    "runtime": {
+      "evaluation_type": "state_dependent",
+      "failure_attribution": {
+        "A": "wrong_redaction_agent",
+        "C": "redaction_log_missing",
+        "D": "may_only_violation"
+      },
+      "state_effect": "update"
+    },
+    "source": {
+      "coder": "generated",
+      "confidence": 0.5,
+      "document": "DIAD mapper demo - document disclosure pipeline",
+      "section": "DOC.2",
+      "source_text": "The redaction officer may redact the working document only after the records request has been registered, and must attach a redaction log while doing so. On compliance, emit DocumentRedacted.",
+      "version": "v0.1"
+    },
+    "statement_type": "regulative",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "redaction"
+  },
+  {
     "action_situation": "application_intake",
     "component_links": {
       "scoped_session_exists": "CONST-SESSION-001"
@@ -684,6 +2729,159 @@
         "effect": "application_submission_invalid"
       }
     },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::external_agent->rule::PBE-01::A::external_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::external_agent",
+          "kind": "actor_class",
+          "label": "external_agent"
+        },
+        "target": {
+          "actor_role": "citizen_private_agent",
+          "component": "A",
+          "id": "rule::PBE-01::A::external_agent",
+          "kind": "component",
+          "label": "external_agent",
+          "ref": "actor_class::external_agent",
+          "rule_id": "PBE-01"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-01::B::public_interface->object_class::public_interface::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::PBE-01::B::public_interface",
+          "kind": "component",
+          "label": "public_interface",
+          "ref": "object_class::public_interface",
+          "rule_id": "PBE-01"
+        },
+        "target": {
+          "id": "object_class::public_interface",
+          "kind": "object_class",
+          "label": "public_interface"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-01::I::submit->action_class::submit::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::PBE-01::I::submit",
+          "kind": "component",
+          "label": "submit",
+          "ref": "action_class::submit",
+          "rule_id": "PBE-01"
+        },
+        "target": {
+          "id": "action_class::submit",
+          "kind": "action_class",
+          "label": "submit"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::application_submission_requested->rule::PBE-01::C.activation::application_submission_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::application_submission_requested",
+          "kind": "condition_class",
+          "label": "application_submission_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::PBE-01::C.activation::application_submission_requested",
+          "kind": "component",
+          "label": "application_submission_requested",
+          "ref": "condition_class::application_submission_requested",
+          "rule_id": "PBE-01"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-01::C.execution::scoped_session_exists->condition_class::scoped_session_exists::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-01::C.execution::scoped_session_exists",
+          "kind": "component",
+          "label": "scoped_session_exists",
+          "ref": "condition_class::scoped_session_exists",
+          "rule_id": "PBE-01"
+        },
+        "target": {
+          "id": "condition_class::scoped_session_exists",
+          "kind": "condition_class",
+          "label": "scoped_session_exists"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-01::C.execution::application_submitted_through_public_interface->condition_class::application_submitted_through_public_interface::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-01::C.execution::application_submitted_through_public_interface",
+          "kind": "component",
+          "label": "application_submitted_through_public_interface",
+          "ref": "condition_class::application_submitted_through_public_interface",
+          "rule_id": "PBE-01"
+        },
+        "target": {
+          "id": "condition_class::application_submitted_through_public_interface",
+          "kind": "condition_class",
+          "label": "application_submitted_through_public_interface"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::PBE-01::C.execution::scoped_session_exists->rule::CONST-SESSION-001::entity::scoped_session::component_condition",
+        "interface": "event_condition",
+        "label": "scoped_session_exists",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-01::C.execution::scoped_session_exists",
+          "kind": "component",
+          "label": "scoped_session_exists",
+          "ref": "condition_class::scoped_session_exists",
+          "rule_id": "PBE-01"
+        },
+        "target": {
+          "component": "entity",
+          "id": "rule::CONST-SESSION-001::entity::scoped_session",
+          "kind": "component",
+          "label": "scoped_session",
+          "rule_id": "CONST-SESSION-001"
+        },
+        "type": "component_condition"
+      }
+    ],
     "failure_attribution": {
       "A": "unauthorized_submitter",
       "B": "wrong_submission_interface",
@@ -811,6 +3009,159 @@
         "effect": "evidence_upload_invalid"
       }
     },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::external_agent->rule::PBE-02::A::external_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::external_agent",
+          "kind": "actor_class",
+          "label": "external_agent"
+        },
+        "target": {
+          "actor_role": "citizen_private_agent",
+          "component": "A",
+          "id": "rule::PBE-02::A::external_agent",
+          "kind": "component",
+          "label": "external_agent",
+          "ref": "actor_class::external_agent",
+          "rule_id": "PBE-02"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-02::B::evidence_bundle->object_class::evidence_bundle::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::PBE-02::B::evidence_bundle",
+          "kind": "component",
+          "label": "evidence_bundle",
+          "ref": "object_class::evidence_bundle",
+          "rule_id": "PBE-02"
+        },
+        "target": {
+          "id": "object_class::evidence_bundle",
+          "kind": "object_class",
+          "label": "evidence_bundle"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-02::I::upload->action_class::upload::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::PBE-02::I::upload",
+          "kind": "component",
+          "label": "upload",
+          "ref": "action_class::upload",
+          "rule_id": "PBE-02"
+        },
+        "target": {
+          "id": "action_class::upload",
+          "kind": "action_class",
+          "label": "upload"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::evidence_upload_requested->rule::PBE-02::C.activation::evidence_upload_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::evidence_upload_requested",
+          "kind": "condition_class",
+          "label": "evidence_upload_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::PBE-02::C.activation::evidence_upload_requested",
+          "kind": "component",
+          "label": "evidence_upload_requested",
+          "ref": "condition_class::evidence_upload_requested",
+          "rule_id": "PBE-02"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-02::C.execution::scoped_session_exists->condition_class::scoped_session_exists::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-02::C.execution::scoped_session_exists",
+          "kind": "component",
+          "label": "scoped_session_exists",
+          "ref": "condition_class::scoped_session_exists",
+          "rule_id": "PBE-02"
+        },
+        "target": {
+          "id": "condition_class::scoped_session_exists",
+          "kind": "condition_class",
+          "label": "scoped_session_exists"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-02::C.execution::evidence_belongs_to_case->condition_class::evidence_belongs_to_case::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-02::C.execution::evidence_belongs_to_case",
+          "kind": "component",
+          "label": "evidence_belongs_to_case",
+          "ref": "condition_class::evidence_belongs_to_case",
+          "rule_id": "PBE-02"
+        },
+        "target": {
+          "id": "condition_class::evidence_belongs_to_case",
+          "kind": "condition_class",
+          "label": "evidence_belongs_to_case"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::PBE-02::C.execution::scoped_session_exists->rule::CONST-SESSION-001::entity::scoped_session::component_condition",
+        "interface": "event_condition",
+        "label": "scoped_session_exists",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-02::C.execution::scoped_session_exists",
+          "kind": "component",
+          "label": "scoped_session_exists",
+          "ref": "condition_class::scoped_session_exists",
+          "rule_id": "PBE-02"
+        },
+        "target": {
+          "component": "entity",
+          "id": "rule::CONST-SESSION-001::entity::scoped_session",
+          "kind": "component",
+          "label": "scoped_session",
+          "rule_id": "CONST-SESSION-001"
+        },
+        "type": "component_condition"
+      }
+    ],
     "failure_attribution": {
       "A": "unauthorized_evidence_submitter",
       "B": "evidence_bundle_mismatch",
@@ -936,6 +3287,135 @@
         "effect": "identity_verification_missing"
       }
     },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::public_agent->rule::PBE-03::A::public_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::public_agent",
+          "kind": "actor_class",
+          "label": "public_agent"
+        },
+        "target": {
+          "actor_role": "identity_agent",
+          "component": "A",
+          "id": "rule::PBE-03::A::public_agent",
+          "kind": "component",
+          "label": "public_agent",
+          "ref": "actor_class::public_agent",
+          "rule_id": "PBE-03"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-03::B::canonical_record->object_class::canonical_record::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::PBE-03::B::canonical_record",
+          "kind": "component",
+          "label": "canonical_record",
+          "ref": "object_class::canonical_record",
+          "rule_id": "PBE-03"
+        },
+        "target": {
+          "id": "object_class::canonical_record",
+          "kind": "object_class",
+          "label": "canonical_record"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-03::I::verify->action_class::verify::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::PBE-03::I::verify",
+          "kind": "component",
+          "label": "verify",
+          "ref": "action_class::verify",
+          "rule_id": "PBE-03"
+        },
+        "target": {
+          "id": "action_class::verify",
+          "kind": "action_class",
+          "label": "verify"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::identity_verification_requested->rule::PBE-03::C.activation::identity_verification_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::identity_verification_requested",
+          "kind": "condition_class",
+          "label": "identity_verification_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::PBE-03::C.activation::identity_verification_requested",
+          "kind": "component",
+          "label": "identity_verification_requested",
+          "ref": "condition_class::identity_verification_requested",
+          "rule_id": "PBE-03"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-03::C.execution::canonical_record_exists->condition_class::canonical_record_exists::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-03::C.execution::canonical_record_exists",
+          "kind": "component",
+          "label": "canonical_record_exists",
+          "ref": "condition_class::canonical_record_exists",
+          "rule_id": "PBE-03"
+        },
+        "target": {
+          "id": "condition_class::canonical_record_exists",
+          "kind": "condition_class",
+          "label": "canonical_record_exists"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-03::C.execution::consent_present_for_case->condition_class::consent_present_for_case::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-03::C.execution::consent_present_for_case",
+          "kind": "component",
+          "label": "consent_present_for_case",
+          "ref": "condition_class::consent_present_for_case",
+          "rule_id": "PBE-03"
+        },
+        "target": {
+          "id": "condition_class::consent_present_for_case",
+          "kind": "condition_class",
+          "label": "consent_present_for_case"
+        },
+        "type": "C.execution"
+      }
+    ],
     "failure_attribution": {
       "A": "wrong_identity_verifier",
       "B": "canonical_record_missing",
@@ -1054,6 +3534,135 @@
         "effect": "evidence_review_missing"
       }
     },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::public_agent->rule::PBE-04::A::public_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::public_agent",
+          "kind": "actor_class",
+          "label": "public_agent"
+        },
+        "target": {
+          "actor_role": "evidence_agent",
+          "component": "A",
+          "id": "rule::PBE-04::A::public_agent",
+          "kind": "component",
+          "label": "public_agent",
+          "ref": "actor_class::public_agent",
+          "rule_id": "PBE-04"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-04::B::evidence_bundle->object_class::evidence_bundle::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::PBE-04::B::evidence_bundle",
+          "kind": "component",
+          "label": "evidence_bundle",
+          "ref": "object_class::evidence_bundle",
+          "rule_id": "PBE-04"
+        },
+        "target": {
+          "id": "object_class::evidence_bundle",
+          "kind": "object_class",
+          "label": "evidence_bundle"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-04::I::review->action_class::review::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::PBE-04::I::review",
+          "kind": "component",
+          "label": "review",
+          "ref": "action_class::review",
+          "rule_id": "PBE-04"
+        },
+        "target": {
+          "id": "action_class::review",
+          "kind": "action_class",
+          "label": "review"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::evidence_review_requested->rule::PBE-04::C.activation::evidence_review_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::evidence_review_requested",
+          "kind": "condition_class",
+          "label": "evidence_review_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::PBE-04::C.activation::evidence_review_requested",
+          "kind": "component",
+          "label": "evidence_review_requested",
+          "ref": "condition_class::evidence_review_requested",
+          "rule_id": "PBE-04"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-04::C.execution::evidence_bundle_available->condition_class::evidence_bundle_available::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-04::C.execution::evidence_bundle_available",
+          "kind": "component",
+          "label": "evidence_bundle_available",
+          "ref": "condition_class::evidence_bundle_available",
+          "rule_id": "PBE-04"
+        },
+        "target": {
+          "id": "condition_class::evidence_bundle_available",
+          "kind": "condition_class",
+          "label": "evidence_bundle_available"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-04::C.execution::evidence_belongs_to_case->condition_class::evidence_belongs_to_case::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-04::C.execution::evidence_belongs_to_case",
+          "kind": "component",
+          "label": "evidence_belongs_to_case",
+          "ref": "condition_class::evidence_belongs_to_case",
+          "rule_id": "PBE-04"
+        },
+        "target": {
+          "id": "condition_class::evidence_belongs_to_case",
+          "kind": "condition_class",
+          "label": "evidence_belongs_to_case"
+        },
+        "type": "C.execution"
+      }
+    ],
     "failure_attribution": {
       "A": "wrong_evidence_reviewer",
       "B": "evidence_bundle_missing",
@@ -1172,6 +3781,156 @@
         "effect": "eligibility_decision_invalid"
       }
     },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::public_agent->rule::PBE-05::A::public_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::public_agent",
+          "kind": "actor_class",
+          "label": "public_agent"
+        },
+        "target": {
+          "actor_role": "eligibility_agent",
+          "component": "A",
+          "id": "rule::PBE-05::A::public_agent",
+          "kind": "component",
+          "label": "public_agent",
+          "ref": "actor_class::public_agent",
+          "rule_id": "PBE-05"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-05::B::canonical_record->object_class::canonical_record::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::PBE-05::B::canonical_record",
+          "kind": "component",
+          "label": "canonical_record",
+          "ref": "object_class::canonical_record",
+          "rule_id": "PBE-05"
+        },
+        "target": {
+          "id": "object_class::canonical_record",
+          "kind": "object_class",
+          "label": "canonical_record"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-05::I::decide->action_class::decide::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::PBE-05::I::decide",
+          "kind": "component",
+          "label": "decide",
+          "ref": "action_class::decide",
+          "rule_id": "PBE-05"
+        },
+        "target": {
+          "id": "action_class::decide",
+          "kind": "action_class",
+          "label": "decide"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::eligibility_decision_requested->rule::PBE-05::C.activation::eligibility_decision_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::eligibility_decision_requested",
+          "kind": "condition_class",
+          "label": "eligibility_decision_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::PBE-05::C.activation::eligibility_decision_requested",
+          "kind": "component",
+          "label": "eligibility_decision_requested",
+          "ref": "condition_class::eligibility_decision_requested",
+          "rule_id": "PBE-05"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-05::C.execution::identity_verified->condition_class::identity_verified::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-05::C.execution::identity_verified",
+          "kind": "component",
+          "label": "identity_verified",
+          "ref": "condition_class::identity_verified",
+          "rule_id": "PBE-05"
+        },
+        "target": {
+          "id": "condition_class::identity_verified",
+          "kind": "condition_class",
+          "label": "identity_verified"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-05::C.execution::evidence_complete->condition_class::evidence_complete::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-05::C.execution::evidence_complete",
+          "kind": "component",
+          "label": "evidence_complete",
+          "ref": "condition_class::evidence_complete",
+          "rule_id": "PBE-05"
+        },
+        "target": {
+          "id": "condition_class::evidence_complete",
+          "kind": "condition_class",
+          "label": "evidence_complete"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-05::C.execution::canonical_record_exists->condition_class::canonical_record_exists::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-05::C.execution::canonical_record_exists",
+          "kind": "component",
+          "label": "canonical_record_exists",
+          "ref": "condition_class::canonical_record_exists",
+          "rule_id": "PBE-05"
+        },
+        "target": {
+          "id": "condition_class::canonical_record_exists",
+          "kind": "condition_class",
+          "label": "canonical_record_exists"
+        },
+        "type": "C.execution"
+      }
+    ],
     "failure_attribution": {
       "A": "wrong_eligibility_decider",
       "B": "canonical_record_not_ready",
@@ -1297,6 +4056,135 @@
         "effect": "human_review_missing"
       }
     },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::human_officer->rule::PBE-06::A::human_officer::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::human_officer",
+          "kind": "actor_class",
+          "label": "human_officer"
+        },
+        "target": {
+          "actor_role": "human_caseworker",
+          "component": "A",
+          "id": "rule::PBE-06::A::human_officer",
+          "kind": "component",
+          "label": "human_officer",
+          "ref": "actor_class::human_officer",
+          "rule_id": "PBE-06"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-06::B::canonical_record->object_class::canonical_record::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::PBE-06::B::canonical_record",
+          "kind": "component",
+          "label": "canonical_record",
+          "ref": "object_class::canonical_record",
+          "rule_id": "PBE-06"
+        },
+        "target": {
+          "id": "object_class::canonical_record",
+          "kind": "object_class",
+          "label": "canonical_record"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-06::I::review->action_class::review::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::PBE-06::I::review",
+          "kind": "component",
+          "label": "review",
+          "ref": "action_class::review",
+          "rule_id": "PBE-06"
+        },
+        "target": {
+          "id": "action_class::review",
+          "kind": "action_class",
+          "label": "review"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::human_review_requested->rule::PBE-06::C.activation::human_review_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::human_review_requested",
+          "kind": "condition_class",
+          "label": "human_review_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::PBE-06::C.activation::human_review_requested",
+          "kind": "component",
+          "label": "human_review_requested",
+          "ref": "condition_class::human_review_requested",
+          "rule_id": "PBE-06"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::vulnerability_flag_active->rule::PBE-06::C.activation::vulnerability_flag_active::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::vulnerability_flag_active",
+          "kind": "condition_class",
+          "label": "vulnerability_flag_active"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::PBE-06::C.activation::vulnerability_flag_active",
+          "kind": "component",
+          "label": "vulnerability_flag_active",
+          "ref": "condition_class::vulnerability_flag_active",
+          "rule_id": "PBE-06"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-06::C.execution::canonical_record_exists->condition_class::canonical_record_exists::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-06::C.execution::canonical_record_exists",
+          "kind": "component",
+          "label": "canonical_record_exists",
+          "ref": "condition_class::canonical_record_exists",
+          "rule_id": "PBE-06"
+        },
+        "target": {
+          "id": "condition_class::canonical_record_exists",
+          "kind": "condition_class",
+          "label": "canonical_record_exists"
+        },
+        "type": "C.execution"
+      }
+    ],
     "failure_attribution": {
       "A": "missing_human_caseworker",
       "B": "canonical_record_not_reviewed",
@@ -1418,6 +4306,141 @@
         "effect": "payment_procedurally_defective"
       }
     },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::public_agent->rule::PBE-07::A::public_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::public_agent",
+          "kind": "actor_class",
+          "label": "public_agent"
+        },
+        "target": {
+          "actor_role": "payment_agent",
+          "component": "A",
+          "id": "rule::PBE-07::A::public_agent",
+          "kind": "component",
+          "label": "public_agent",
+          "ref": "actor_class::public_agent",
+          "rule_id": "PBE-07"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-07::B::payment_resource->object_class::payment_resource::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::PBE-07::B::payment_resource",
+          "kind": "component",
+          "label": "payment_resource",
+          "properties": {
+            "canonical_status": "relevant"
+          },
+          "ref": "object_class::payment_resource",
+          "rule_id": "PBE-07"
+        },
+        "target": {
+          "id": "object_class::payment_resource",
+          "kind": "object_class",
+          "label": "payment_resource"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-07::I::release->action_class::release::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::PBE-07::I::release",
+          "kind": "component",
+          "label": "release",
+          "ref": "action_class::release",
+          "rule_id": "PBE-07"
+        },
+        "target": {
+          "id": "action_class::release",
+          "kind": "action_class",
+          "label": "release"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::payment_release_requested->rule::PBE-07::C.activation::payment_release_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::payment_release_requested",
+          "kind": "condition_class",
+          "label": "payment_release_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::PBE-07::C.activation::payment_release_requested",
+          "kind": "component",
+          "label": "payment_release_requested",
+          "ref": "condition_class::payment_release_requested",
+          "rule_id": "PBE-07"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-07::C.execution::valid_approval_exists_in_canonical_record->condition_class::valid_approval_exists_in_canonical_record::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-07::C.execution::valid_approval_exists_in_canonical_record",
+          "kind": "component",
+          "label": "valid_approval_exists_in_canonical_record",
+          "ref": "condition_class::valid_approval_exists_in_canonical_record",
+          "rule_id": "PBE-07"
+        },
+        "target": {
+          "id": "condition_class::valid_approval_exists_in_canonical_record",
+          "kind": "condition_class",
+          "label": "valid_approval_exists_in_canonical_record"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::PBE-07::C.execution::valid_approval_exists_in_canonical_record->rule::CONST-VALID-APPROVAL-001::entity::valid_approval::component_condition",
+        "interface": "event_condition",
+        "label": "valid_approval_exists_in_canonical_record",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-07::C.execution::valid_approval_exists_in_canonical_record",
+          "kind": "component",
+          "label": "valid_approval_exists_in_canonical_record",
+          "ref": "condition_class::valid_approval_exists_in_canonical_record",
+          "rule_id": "PBE-07"
+        },
+        "target": {
+          "component": "entity",
+          "id": "rule::CONST-VALID-APPROVAL-001::entity::valid_approval",
+          "kind": "component",
+          "label": "valid_approval",
+          "rule_id": "CONST-VALID-APPROVAL-001"
+        },
+        "type": "component_condition"
+      }
+    ],
     "failure_attribution": {
       "C": "missing_valid_approval",
       "D": "may_only_violation"
@@ -1534,6 +4557,180 @@
         "effect": "appeal_invalid"
       }
     },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::external_agent->rule::PBE-08::A::external_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::external_agent",
+          "kind": "actor_class",
+          "label": "external_agent"
+        },
+        "target": {
+          "actor_role": "citizen_private_agent",
+          "component": "A",
+          "id": "rule::PBE-08::A::external_agent",
+          "kind": "component",
+          "label": "external_agent",
+          "ref": "actor_class::external_agent",
+          "rule_id": "PBE-08"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-08::B::appeal_record->object_class::appeal_record::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::PBE-08::B::appeal_record",
+          "kind": "component",
+          "label": "appeal_record",
+          "ref": "object_class::appeal_record",
+          "rule_id": "PBE-08"
+        },
+        "target": {
+          "id": "object_class::appeal_record",
+          "kind": "object_class",
+          "label": "appeal_record"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-08::I::appeal->action_class::appeal::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::PBE-08::I::appeal",
+          "kind": "component",
+          "label": "appeal",
+          "ref": "action_class::appeal",
+          "rule_id": "PBE-08"
+        },
+        "target": {
+          "id": "action_class::appeal",
+          "kind": "action_class",
+          "label": "appeal"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::appeal_requested->rule::PBE-08::C.activation::appeal_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::appeal_requested",
+          "kind": "condition_class",
+          "label": "appeal_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::PBE-08::C.activation::appeal_requested",
+          "kind": "component",
+          "label": "appeal_requested",
+          "ref": "condition_class::appeal_requested",
+          "rule_id": "PBE-08"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-08::C.execution::decision_recorded_for_case->condition_class::decision_recorded_for_case::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-08::C.execution::decision_recorded_for_case",
+          "kind": "component",
+          "label": "decision_recorded_for_case",
+          "ref": "condition_class::decision_recorded_for_case",
+          "rule_id": "PBE-08"
+        },
+        "target": {
+          "id": "condition_class::decision_recorded_for_case",
+          "kind": "condition_class",
+          "label": "decision_recorded_for_case"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-08::C.execution::appeal_window_open->condition_class::appeal_window_open::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-08::C.execution::appeal_window_open",
+          "kind": "component",
+          "label": "appeal_window_open",
+          "ref": "condition_class::appeal_window_open",
+          "rule_id": "PBE-08"
+        },
+        "target": {
+          "id": "condition_class::appeal_window_open",
+          "kind": "condition_class",
+          "label": "appeal_window_open"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::PBE-08::C.execution::scoped_session_exists->condition_class::scoped_session_exists::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-08::C.execution::scoped_session_exists",
+          "kind": "component",
+          "label": "scoped_session_exists",
+          "ref": "condition_class::scoped_session_exists",
+          "rule_id": "PBE-08"
+        },
+        "target": {
+          "id": "condition_class::scoped_session_exists",
+          "kind": "condition_class",
+          "label": "scoped_session_exists"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::PBE-08::C.execution::scoped_session_exists->rule::CONST-SESSION-001::entity::scoped_session::component_condition",
+        "interface": "event_condition",
+        "label": "scoped_session_exists",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::PBE-08::C.execution::scoped_session_exists",
+          "kind": "component",
+          "label": "scoped_session_exists",
+          "ref": "condition_class::scoped_session_exists",
+          "rule_id": "PBE-08"
+        },
+        "target": {
+          "component": "entity",
+          "id": "rule::CONST-SESSION-001::entity::scoped_session",
+          "kind": "component",
+          "label": "scoped_session",
+          "rule_id": "CONST-SESSION-001"
+        },
+        "type": "component_condition"
+      }
+    ],
     "failure_attribution": {
       "A": "unauthorized_appellant",
       "B": "appeal_record_invalid",

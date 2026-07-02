@@ -1,0 +1,34 @@
+rule_id: CONST-REDACTION-001
+statement_type: constitutive
+profile: nABDICO-runtime-v0.1
+source:
+  document: DIAD mapper demo - document disclosure pipeline
+  section: "DOC.C1"
+  source_text: "A valid redaction exists only when all personal data is masked, a redaction log is attached, and the redaction was performed by an authorized redaction officer."
+  coder: generated
+  confidence: 0.5
+  version: v0.1
+institutional_level: constitutional
+action_situation: disclosure_review
+workflow_stage: redaction
+iad_rule_type: [position, information]
+constituted_entity: { entity_type: valid_redaction }
+constitutive_function: exists_as_valid_redaction
+constituting_properties:
+  - personal_data_masked
+  - redaction_log_attached
+  - redaction_by_authorized_officer
+constituted_conditions:
+  - valid_redaction_exists
+C:
+  activation_conditions: [redaction_review_requested]
+  execution_constraints: [all_constituting_properties_must_precede_redaction_validity]
+O:
+  on_nonfulfillment:
+    consequence_type: existential
+    effect: redaction_is_invalid
+runtime:
+  evaluation_type: state_dependent
+  state_effect: invalidate
+  canonical_state_effect: invalidate_redaction_if_properties_missing
+metrics: [redaction_validity_failure_rate]

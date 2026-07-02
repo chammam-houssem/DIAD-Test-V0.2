@@ -9,6 +9,7 @@ import { Handle, Position } from "@xyflow/react";
 export const NODE_COLOR = {
   actor_class: "#a855f7", // purple
   object_class: "#3b82f6", // blue
+  object_wip: "#ef4444", // red — file currently being worked on
   action_class: "#14b8a6", // teal
   condition: "#f59e0b", // orange
   rule: "#0f172a", // slate (the pivot)
@@ -24,9 +25,12 @@ function Ports() {
   );
 }
 
-function Chip({ data, color, kind, shape }) {
+function Chip({ data, color, kind, shape, wip }) {
   return (
-    <div className={`node node--chip node--${shape}`} style={{ borderColor: color }}>
+    <div
+      className={`node node--chip node--${shape}${wip ? " node--wip" : ""}`}
+      style={{ borderColor: color }}
+    >
       <span className="node__kind" style={{ color }}>
         {kind}
       </span>
@@ -40,7 +44,18 @@ function ActorNode({ data }) {
   return <Chip data={data} color={NODE_COLOR.actor_class} kind="Actor (A)" shape="pill" />;
 }
 function ObjectNode({ data }) {
-  return <Chip data={data} color={NODE_COLOR.object_class} kind="Object (B)" shape="box" />;
+  // Files the system is currently working on (compiled B endpoint property
+  // canonical_status: in_progress) render red.
+  const wip = Boolean(data.wip);
+  return (
+    <Chip
+      data={data}
+      color={wip ? NODE_COLOR.object_wip : NODE_COLOR.object_class}
+      kind={wip ? "Object (B) · in progress" : "Object (B)"}
+      shape="box"
+      wip={wip}
+    />
+  );
 }
 function ActionNode({ data }) {
   return <Chip data={data} color={NODE_COLOR.action_class} kind="Aim (I)" shape="box" />;

@@ -1,0 +1,41 @@
+rule_id: DOC-REDACT-001
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+source:
+  document: DIAD mapper demo - document disclosure pipeline
+  section: "DOC.2"
+  source_text: "The redaction officer may redact the working document only after the records request has been registered, and must attach a redaction log while doing so. On compliance, emit DocumentRedacted."
+  coder: generated
+  confidence: 0.5
+  version: v0.1
+institutional_level: operational
+action_situation: disclosure_review
+workflow_stage: redaction
+iad_rule_type: [choice, information]
+mechanism_type: [compliance]
+n: { nesting_type: horizontal, logical_operator: all, statement_role: monitored }
+A: { actor_class: public_agent, actor_role: redaction_officer }
+B:
+  object_class: working_document
+  object_type: direct
+  direct_object_kind: file
+  properties: { canonical_status: in_progress, personal_data: true, protection_level: restricted }
+D: { operator: may_only }
+I: { action_class: [redact] }
+C:
+  activation_conditions: [records_request_registered]
+  execution_constraints: [redaction_log_attached]
+O:
+  on_compliance:
+    actions: [emit_document_redacted]
+  on_violation:
+    consequence_type: non_existential
+    actions: [block, log]
+runtime:
+  evaluation_type: state_dependent
+  state_effect: update
+  failure_attribution:
+    A: wrong_redaction_agent
+    C: redaction_log_missing
+    D: may_only_violation
+metrics: [premature_redaction_rate]

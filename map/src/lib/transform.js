@@ -57,10 +57,27 @@ function nestingLabelFor(rule) {
  * @param {Array} rules  parsed rules.json
  * @param {Map<string,{x:number,y:number}>} [prevPositions] optional prior positions by node id
  */
+// Object-class node ids whose compiled B endpoint marks the file as being
+// worked on (properties.canonical_status === "in_progress"). Read from the
+// compiler's expanded_edges endpoint metadata — never guessed from labels.
+export function workInProgressObjectIds(rules) {
+  const ids = new Set();
+  for (const r of rules) {
+    for (const e of r.expanded_edges || []) {
+      if (e.type !== "B") continue;
+      if (e.source?.properties?.canonical_status === "in_progress") {
+        ids.add(`object_class:${e.source.label}`);
+      }
+    }
+  }
+  return ids;
+}
+
 export function transform(rules, prevPositions) {
   // Index rule metadata by their node id ("rule:<id>") for node enrichment.
   const ruleById = new Map();
   for (const r of rules) ruleById.set(`rule:${r.rule_id}`, r);
+  const wipObjects = workInProgressObjectIds(rules);
 
   // 1. Collect unique node ids and classify condition role from edge direction.
   const seen = new Map(); // id -> { prefix, name, role }
@@ -110,6 +127,9 @@ export function transform(rules, prevPositions) {
         (prevPositions && prevPositions.get(node.id)) || fallback;
 
       const data = { label: prettify(node.name), prefix: node.prefix };
+      if (node.prefix === "object_class" && wipObjects.has(node.id)) {
+        data.wip = true;
+      }
       if (node.prefix === "rule") {
         const rule = ruleById.get(node.id);
         if (rule) {

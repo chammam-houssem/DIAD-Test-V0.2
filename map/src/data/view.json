@@ -1,12 +1,14 @@
 {
-  "description": "Focused view showing application intake, scoped session, identity verification, and eligibility decision.",
+  "description": "A records request file moves through redaction, approval, and publication; files being worked on render red.",
   "layout_mode": "component_network",
-  "name": "Public Benefits - Identity Flow",
+  "name": "Document Disclosure Pipeline",
   "rule_ids": [
-    "PBE-01",
-    "CONST-SESSION-001",
-    "PBE-03",
-    "PBE-05"
+    "DOC-INTAKE-001",
+    "DOC-REDACT-001",
+    "CONST-REDACTION-001",
+    "DOC-APPROVE-001",
+    "CONST-CLEARANCE-001",
+    "DOC-PUBLISH-001"
   ],
   "show_edges": [
     "A",
@@ -15,7 +17,8 @@
     "C.activation",
     "C.execution",
     "component_condition",
+    "event_activation",
     "n"
   ],
-  "view_id": "pbe_identity_demo"
+  "view_id": "document_disclosure_demo"
 }

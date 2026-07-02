@@ -22,6 +22,9 @@ class CompiledRule(BaseModel):
     consequence: dict[str, Any] = Field(default_factory=dict)
     component_links: dict[str, str] = Field(default_factory=dict)
     map_edges: list[dict[str, str]] = Field(default_factory=list)
+    # Endpoint-enriched edges with stable component ids ("rule::<id>::<component>::<label>").
+    # Additive companion to map_edges; consumers that only know map_edges are unaffected.
+    expanded_edges: list[dict[str, Any]] = Field(default_factory=list)
     runtime: dict[str, Any] = Field(default_factory=dict)
     failure_attribution: dict[str, str] = Field(default_factory=dict)
     metrics: list[str] = Field(default_factory=list)

@@ -5,8 +5,9 @@ import json
 import sys
 from pathlib import Path
 
-from nabdico.compiler import check_sandbox, compile_sandbox
+from nabdico.compiler import check_sandbox, compile_sandbox, compile_sandbox_detailed
 from nabdico.exceptions import NabdicoError
+from nabdico.ir.graph import build_component_graph
 
 
 def _cmd_check(args: argparse.Namespace) -> int:
@@ -34,6 +35,17 @@ def _cmd_compile(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_graph(args: argparse.Namespace) -> int:
+    try:
+        compilation = compile_sandbox_detailed(Path(args.sandbox))
+    except NabdicoError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    graph = build_component_graph(compilation)
+    print(graph.stable_json(), end="")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="nabdico")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -45,6 +57,12 @@ def build_parser() -> argparse.ArgumentParser:
     compile_cmd = subparsers.add_parser("compile", help="compile all sandbox rules to stable IR JSON")
     compile_cmd.add_argument("sandbox")
     compile_cmd.set_defaults(func=_cmd_compile)
+
+    graph_cmd = subparsers.add_parser(
+        "graph", help="compile all sandbox rules and emit the global component graph JSON"
+    )
+    graph_cmd.add_argument("sandbox")
+    graph_cmd.set_defaults(func=_cmd_graph)
 
     return parser
 

@@ -16,9 +16,22 @@ function pretty(id) {
   return name.replace(/_/g, " ");
 }
 
+// Object labels the compiler marks as being worked on (B endpoint property
+// canonical_status: in_progress) — read from expanded_edges, never guessed.
+function wipObjectLabels(rule) {
+  const labels = new Set();
+  for (const e of rule.expanded_edges || []) {
+    if (e.type === "B" && e.source?.properties?.canonical_status === "in_progress") {
+      labels.add(e.source.label);
+    }
+  }
+  return labels;
+}
+
 // Pull the grammar components for one rule out of its map_edges.
 function componentsOf(rule) {
   const edges = rule.map_edges || [];
+  const wip = wipObjectLabels(rule);
   const ruleId = `rule:${rule.rule_id}`;
   const activation = [];
   const execution = [];
@@ -37,7 +50,11 @@ function componentsOf(rule) {
   return {
     actor: actor ? { id: actor, label: pretty(actor) } : null,
     aims: aims.map((id) => ({ id, label: pretty(id) })),
-    objects: objects.map((id) => ({ id, label: pretty(id) })),
+    objects: objects.map((id) => ({
+      id,
+      label: pretty(id),
+      wip: wip.has(id.slice(id.indexOf(":") + 1)),
+    })),
     activation: activation.map((id) => ({ id, label: pretty(id) })),
     execution: execution.map((id) => ({ id, label: pretty(id) })),
   };

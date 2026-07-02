@@ -38,6 +38,7 @@ MAP_DIR = Path(__file__).resolve().parent
 REPO_ROOT = MAP_DIR.parent
 OUT = MAP_DIR / "src" / "data" / "rules.json"
 VIEW_OUT = MAP_DIR / "src" / "data" / "view.json"
+GRAPH_OUT = MAP_DIR / "src" / "data" / "graph.json"
 
 
 def _write_utf8(path: Path, data) -> None:
@@ -63,6 +64,46 @@ def _compile_sandbox() -> list:
     return json.loads(result.stdout.decode("utf-8"))
 
 
+def _compile_graph() -> dict:
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
+    result = subprocess.run(
+        [sys.executable, "-m", "nabdico.cli", "graph", "diad-sandbox"],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        env=env,
+    )
+    if result.returncode != 0:
+        sys.stderr.write(result.stderr.decode("utf-8", errors="replace"))
+        raise SystemExit(result.returncode)
+    return json.loads(result.stdout.decode("utf-8"))
+
+
+def _filter_graph(graph: dict, wanted: set) -> dict:
+    """Restrict the global component graph to the view's rules.
+
+    Keeps statement/component nodes owned by the view's rules, edges whose
+    rule-owned endpoints all belong to the view, and only the global
+    vocabulary nodes those edges still reference.
+    """
+    edges = [
+        edge
+        for edge in graph.get("edges", [])
+        if all(
+            endpoint.get("rule_id") in wanted
+            for endpoint in (edge["source"], edge["target"])
+            if endpoint.get("rule_id")
+        )
+    ]
+    referenced = {endpoint["id"] for edge in edges for endpoint in (edge["source"], edge["target"])}
+    nodes = [
+        node
+        for node in graph.get("nodes", [])
+        if (node.get("rule_id") in wanted) or (not node.get("rule_id") and node["id"] in referenced)
+    ]
+    gaps = [gap for gap in graph.get("gaps", []) if gap.get("rule_id") in wanted]
+    return {**graph, "nodes": nodes, "edges": edges, "gaps": gaps}
+
+
 def _resolve(view_arg: str) -> Path:
     path = Path(view_arg)
     if path.exists():
@@ -84,9 +125,11 @@ def main() -> int:
     args = parser.parse_args()
 
     rules = _compile_sandbox()
+    graph = _compile_graph()
 
     if args.view is None:
         _write_utf8(OUT, rules)
+        _write_utf8(GRAPH_OUT, graph)
         _write_utf8(
             VIEW_OUT,
             {
@@ -97,6 +140,7 @@ def main() -> int:
             },
         )
         print(f"Wrote {OUT} ({len(rules)} rules, full library, UTF-8)")
+        print(f"Wrote {GRAPH_OUT} ({len(graph['nodes'])} nodes, {len(graph['edges'])} edges)")
         return 0
 
     view_path = _resolve(args.view)
@@ -117,6 +161,8 @@ def main() -> int:
 
     selected = [by_id[rule_id] for rule_id in wanted]
     _write_utf8(OUT, selected)
+    filtered_graph = _filter_graph(graph, set(wanted))
+    _write_utf8(GRAPH_OUT, filtered_graph)
     _write_utf8(
         VIEW_OUT,
         {
@@ -129,6 +175,10 @@ def main() -> int:
         },
     )
     print(f"Wrote {OUT} ({len(selected)} rules) for view '{view.get('view_id', view_path.name)}'")
+    print(
+        f"Wrote {GRAPH_OUT} ({len(filtered_graph['nodes'])} nodes, "
+        f"{len(filtered_graph['edges'])} edges, filtered)"
+    )
     return 0
 
 

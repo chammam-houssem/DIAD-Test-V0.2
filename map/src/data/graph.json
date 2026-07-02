@@ -1,0 +1,1199 @@
+{
+  "edges": [
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "actor_class::public_agent->rule::DOC-APPROVE-001::A::public_agent::A",
+      "interface": "resource",
+      "source": {
+        "id": "actor_class::public_agent",
+        "kind": "actor_class",
+        "label": "public_agent"
+      },
+      "target": {
+        "actor_role": "review_counsel",
+        "component": "A",
+        "id": "rule::DOC-APPROVE-001::A::public_agent",
+        "kind": "component",
+        "label": "public_agent",
+        "ref": "actor_class::public_agent",
+        "rule_id": "DOC-APPROVE-001"
+      },
+      "type": "A"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "actor_class::public_agent->rule::DOC-INTAKE-001::A::public_agent::A",
+      "interface": "resource",
+      "source": {
+        "id": "actor_class::public_agent",
+        "kind": "actor_class",
+        "label": "public_agent"
+      },
+      "target": {
+        "actor_role": "records_clerk",
+        "component": "A",
+        "id": "rule::DOC-INTAKE-001::A::public_agent",
+        "kind": "component",
+        "label": "public_agent",
+        "ref": "actor_class::public_agent",
+        "rule_id": "DOC-INTAKE-001"
+      },
+      "type": "A"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "actor_class::public_agent->rule::DOC-PUBLISH-001::A::public_agent::A",
+      "interface": "resource",
+      "source": {
+        "id": "actor_class::public_agent",
+        "kind": "actor_class",
+        "label": "public_agent"
+      },
+      "target": {
+        "actor_role": "publication_agent",
+        "component": "A",
+        "id": "rule::DOC-PUBLISH-001::A::public_agent",
+        "kind": "component",
+        "label": "public_agent",
+        "ref": "actor_class::public_agent",
+        "rule_id": "DOC-PUBLISH-001"
+      },
+      "type": "A"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "actor_class::public_agent->rule::DOC-REDACT-001::A::public_agent::A",
+      "interface": "resource",
+      "source": {
+        "id": "actor_class::public_agent",
+        "kind": "actor_class",
+        "label": "public_agent"
+      },
+      "target": {
+        "actor_role": "redaction_officer",
+        "component": "A",
+        "id": "rule::DOC-REDACT-001::A::public_agent",
+        "kind": "component",
+        "label": "public_agent",
+        "ref": "actor_class::public_agent",
+        "rule_id": "DOC-REDACT-001"
+      },
+      "type": "A"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "condition_class::clearance_check_requested->rule::CONST-CLEARANCE-001::C.activation::clearance_check_requested::C.activation",
+      "interface": "event_condition",
+      "source": {
+        "id": "condition_class::clearance_check_requested",
+        "kind": "condition_class",
+        "label": "clearance_check_requested"
+      },
+      "target": {
+        "component": "C.activation",
+        "id": "rule::CONST-CLEARANCE-001::C.activation::clearance_check_requested",
+        "kind": "component",
+        "label": "clearance_check_requested",
+        "ref": "condition_class::clearance_check_requested",
+        "rule_id": "CONST-CLEARANCE-001"
+      },
+      "type": "C.activation"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "condition_class::document_redacted->rule::DOC-APPROVE-001::C.activation::document_redacted::C.activation",
+      "interface": "event_condition",
+      "source": {
+        "id": "condition_class::document_redacted",
+        "kind": "condition_class",
+        "label": "document_redacted"
+      },
+      "target": {
+        "component": "C.activation",
+        "id": "rule::DOC-APPROVE-001::C.activation::document_redacted",
+        "kind": "component",
+        "label": "document_redacted",
+        "ref": "condition_class::document_redacted",
+        "rule_id": "DOC-APPROVE-001"
+      },
+      "type": "C.activation"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "condition_class::records_request_received->rule::DOC-INTAKE-001::C.activation::records_request_received::C.activation",
+      "interface": "event_condition",
+      "source": {
+        "id": "condition_class::records_request_received",
+        "kind": "condition_class",
+        "label": "records_request_received"
+      },
+      "target": {
+        "component": "C.activation",
+        "id": "rule::DOC-INTAKE-001::C.activation::records_request_received",
+        "kind": "component",
+        "label": "records_request_received",
+        "ref": "condition_class::records_request_received",
+        "rule_id": "DOC-INTAKE-001"
+      },
+      "type": "C.activation"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "condition_class::records_request_registered->rule::DOC-REDACT-001::C.activation::records_request_registered::C.activation",
+      "interface": "event_condition",
+      "source": {
+        "id": "condition_class::records_request_registered",
+        "kind": "condition_class",
+        "label": "records_request_registered"
+      },
+      "target": {
+        "component": "C.activation",
+        "id": "rule::DOC-REDACT-001::C.activation::records_request_registered",
+        "kind": "component",
+        "label": "records_request_registered",
+        "ref": "condition_class::records_request_registered",
+        "rule_id": "DOC-REDACT-001"
+      },
+      "type": "C.activation"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "condition_class::redaction_review_requested->rule::CONST-REDACTION-001::C.activation::redaction_review_requested::C.activation",
+      "interface": "event_condition",
+      "source": {
+        "id": "condition_class::redaction_review_requested",
+        "kind": "condition_class",
+        "label": "redaction_review_requested"
+      },
+      "target": {
+        "component": "C.activation",
+        "id": "rule::CONST-REDACTION-001::C.activation::redaction_review_requested",
+        "kind": "component",
+        "label": "redaction_review_requested",
+        "ref": "condition_class::redaction_review_requested",
+        "rule_id": "CONST-REDACTION-001"
+      },
+      "type": "C.activation"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "condition_class::release_approved->rule::DOC-PUBLISH-001::C.activation::release_approved::C.activation",
+      "interface": "event_condition",
+      "source": {
+        "id": "condition_class::release_approved",
+        "kind": "condition_class",
+        "label": "release_approved"
+      },
+      "target": {
+        "component": "C.activation",
+        "id": "rule::DOC-PUBLISH-001::C.activation::release_approved",
+        "kind": "component",
+        "label": "release_approved",
+        "ref": "condition_class::release_approved",
+        "rule_id": "DOC-PUBLISH-001"
+      },
+      "type": "C.activation"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::CONST-CLEARANCE-001::C.execution::all_constituting_properties_must_precede_clearance->condition_class::all_constituting_properties_must_precede_clearance::C.execution",
+      "interface": "event_condition",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::CONST-CLEARANCE-001::C.execution::all_constituting_properties_must_precede_clearance",
+        "kind": "component",
+        "label": "all_constituting_properties_must_precede_clearance",
+        "ref": "condition_class::all_constituting_properties_must_precede_clearance",
+        "rule_id": "CONST-CLEARANCE-001"
+      },
+      "target": {
+        "id": "condition_class::all_constituting_properties_must_precede_clearance",
+        "kind": "condition_class",
+        "label": "all_constituting_properties_must_precede_clearance"
+      },
+      "type": "C.execution"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::CONST-REDACTION-001::C.execution::all_constituting_properties_must_precede_redaction_validity->condition_class::all_constituting_properties_must_precede_redaction_validity::C.execution",
+      "interface": "event_condition",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::CONST-REDACTION-001::C.execution::all_constituting_properties_must_precede_redaction_validity",
+        "kind": "component",
+        "label": "all_constituting_properties_must_precede_redaction_validity",
+        "ref": "condition_class::all_constituting_properties_must_precede_redaction_validity",
+        "rule_id": "CONST-REDACTION-001"
+      },
+      "target": {
+        "id": "condition_class::all_constituting_properties_must_precede_redaction_validity",
+        "kind": "condition_class",
+        "label": "all_constituting_properties_must_precede_redaction_validity"
+      },
+      "type": "C.execution"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DOC-APPROVE-001::B::release_package->object_class::release_package::B",
+      "interface": "resource",
+      "source": {
+        "component": "B",
+        "id": "rule::DOC-APPROVE-001::B::release_package",
+        "kind": "component",
+        "label": "release_package",
+        "properties": {
+          "canonical_status": "in_progress",
+          "case_scope": "single_case",
+          "personal_data": false
+        },
+        "ref": "object_class::release_package",
+        "rule_id": "DOC-APPROVE-001"
+      },
+      "target": {
+        "id": "object_class::release_package",
+        "kind": "object_class",
+        "label": "release_package"
+      },
+      "type": "B"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DOC-APPROVE-001::C.execution::valid_redaction_exists->condition_class::valid_redaction_exists::C.execution",
+      "interface": "event_condition",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::DOC-APPROVE-001::C.execution::valid_redaction_exists",
+        "kind": "component",
+        "label": "valid_redaction_exists",
+        "ref": "condition_class::valid_redaction_exists",
+        "rule_id": "DOC-APPROVE-001"
+      },
+      "target": {
+        "id": "condition_class::valid_redaction_exists",
+        "kind": "condition_class",
+        "label": "valid_redaction_exists"
+      },
+      "type": "C.execution"
+    },
+    {
+      "derivation": {
+        "mode": "compiled"
+      },
+      "edge_id": "rule::DOC-APPROVE-001::C.execution::valid_redaction_exists->rule::CONST-REDACTION-001::entity::valid_redaction::component_condition",
+      "interface": "event_condition",
+      "label": "valid_redaction_exists",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::DOC-APPROVE-001::C.execution::valid_redaction_exists",
+        "kind": "component",
+        "label": "valid_redaction_exists",
+        "ref": "condition_class::valid_redaction_exists",
+        "rule_id": "DOC-APPROVE-001"
+      },
+      "target": {
+        "component": "entity",
+        "id": "rule::CONST-REDACTION-001::entity::valid_redaction",
+        "kind": "component",
+        "label": "valid_redaction",
+        "rule_id": "CONST-REDACTION-001"
+      },
+      "type": "component_condition"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DOC-APPROVE-001::I::approve_release->action_class::approve_release::I",
+      "interface": "resource",
+      "source": {
+        "component": "I",
+        "id": "rule::DOC-APPROVE-001::I::approve_release",
+        "kind": "component",
+        "label": "approve_release",
+        "ref": "action_class::approve_release",
+        "rule_id": "DOC-APPROVE-001"
+      },
+      "target": {
+        "id": "action_class::approve_release",
+        "kind": "action_class",
+        "label": "approve_release"
+      },
+      "type": "I"
+    },
+    {
+      "derivation": {
+        "mode": "compiled"
+      },
+      "edge_id": "rule::DOC-APPROVE-001::O.on_compliance::emit_release_approved->rule::DOC-PUBLISH-001::C.activation::release_approved::event_activation",
+      "interface": "workflow",
+      "label": "release_approved",
+      "source": {
+        "component": "O.on_compliance",
+        "id": "rule::DOC-APPROVE-001::O.on_compliance::emit_release_approved",
+        "kind": "component",
+        "label": "emit_release_approved",
+        "rule_id": "DOC-APPROVE-001"
+      },
+      "target": {
+        "component": "C.activation",
+        "id": "rule::DOC-PUBLISH-001::C.activation::release_approved",
+        "kind": "component",
+        "label": "release_approved",
+        "ref": "condition_class::release_approved",
+        "rule_id": "DOC-PUBLISH-001"
+      },
+      "type": "event_activation"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DOC-INTAKE-001::B::records_request_file->object_class::records_request_file::B",
+      "interface": "resource",
+      "source": {
+        "component": "B",
+        "id": "rule::DOC-INTAKE-001::B::records_request_file",
+        "kind": "component",
+        "label": "records_request_file",
+        "properties": {
+          "canonical_status": "in_progress",
+          "domain": "public_records",
+          "personal_data": true
+        },
+        "ref": "object_class::records_request_file",
+        "rule_id": "DOC-INTAKE-001"
+      },
+      "target": {
+        "id": "object_class::records_request_file",
+        "kind": "object_class",
+        "label": "records_request_file"
+      },
+      "type": "B"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DOC-INTAKE-001::C.execution::case_scope_defined->condition_class::case_scope_defined::C.execution",
+      "interface": "event_condition",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::DOC-INTAKE-001::C.execution::case_scope_defined",
+        "kind": "component",
+        "label": "case_scope_defined",
+        "ref": "condition_class::case_scope_defined",
+        "rule_id": "DOC-INTAKE-001"
+      },
+      "target": {
+        "id": "condition_class::case_scope_defined",
+        "kind": "condition_class",
+        "label": "case_scope_defined"
+      },
+      "type": "C.execution"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DOC-INTAKE-001::I::register->action_class::register::I",
+      "interface": "resource",
+      "source": {
+        "component": "I",
+        "id": "rule::DOC-INTAKE-001::I::register",
+        "kind": "component",
+        "label": "register",
+        "ref": "action_class::register",
+        "rule_id": "DOC-INTAKE-001"
+      },
+      "target": {
+        "id": "action_class::register",
+        "kind": "action_class",
+        "label": "register"
+      },
+      "type": "I"
+    },
+    {
+      "derivation": {
+        "mode": "compiled"
+      },
+      "edge_id": "rule::DOC-INTAKE-001::O.on_compliance::emit_records_request_registered->rule::DOC-REDACT-001::C.activation::records_request_registered::event_activation",
+      "interface": "workflow",
+      "label": "records_request_registered",
+      "source": {
+        "component": "O.on_compliance",
+        "id": "rule::DOC-INTAKE-001::O.on_compliance::emit_records_request_registered",
+        "kind": "component",
+        "label": "emit_records_request_registered",
+        "rule_id": "DOC-INTAKE-001"
+      },
+      "target": {
+        "component": "C.activation",
+        "id": "rule::DOC-REDACT-001::C.activation::records_request_registered",
+        "kind": "component",
+        "label": "records_request_registered",
+        "ref": "condition_class::records_request_registered",
+        "rule_id": "DOC-REDACT-001"
+      },
+      "type": "event_activation"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DOC-PUBLISH-001::B::public_disclosure_record->object_class::public_disclosure_record::B",
+      "interface": "resource",
+      "source": {
+        "component": "B",
+        "id": "rule::DOC-PUBLISH-001::B::public_disclosure_record",
+        "kind": "component",
+        "label": "public_disclosure_record",
+        "properties": {
+          "canonical_status": "published",
+          "personal_data": false,
+          "protection_level": "public"
+        },
+        "ref": "object_class::public_disclosure_record",
+        "rule_id": "DOC-PUBLISH-001"
+      },
+      "target": {
+        "id": "object_class::public_disclosure_record",
+        "kind": "object_class",
+        "label": "public_disclosure_record"
+      },
+      "type": "B"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DOC-PUBLISH-001::C.execution::release_clearance_exists->condition_class::release_clearance_exists::C.execution",
+      "interface": "event_condition",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::DOC-PUBLISH-001::C.execution::release_clearance_exists",
+        "kind": "component",
+        "label": "release_clearance_exists",
+        "ref": "condition_class::release_clearance_exists",
+        "rule_id": "DOC-PUBLISH-001"
+      },
+      "target": {
+        "id": "condition_class::release_clearance_exists",
+        "kind": "condition_class",
+        "label": "release_clearance_exists"
+      },
+      "type": "C.execution"
+    },
+    {
+      "derivation": {
+        "mode": "compiled"
+      },
+      "edge_id": "rule::DOC-PUBLISH-001::C.execution::release_clearance_exists->rule::CONST-CLEARANCE-001::entity::release_clearance::component_condition",
+      "interface": "event_condition",
+      "label": "release_clearance_exists",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::DOC-PUBLISH-001::C.execution::release_clearance_exists",
+        "kind": "component",
+        "label": "release_clearance_exists",
+        "ref": "condition_class::release_clearance_exists",
+        "rule_id": "DOC-PUBLISH-001"
+      },
+      "target": {
+        "component": "entity",
+        "id": "rule::CONST-CLEARANCE-001::entity::release_clearance",
+        "kind": "component",
+        "label": "release_clearance",
+        "rule_id": "CONST-CLEARANCE-001"
+      },
+      "type": "component_condition"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DOC-PUBLISH-001::I::publish->action_class::publish::I",
+      "interface": "resource",
+      "source": {
+        "component": "I",
+        "id": "rule::DOC-PUBLISH-001::I::publish",
+        "kind": "component",
+        "label": "publish",
+        "ref": "action_class::publish",
+        "rule_id": "DOC-PUBLISH-001"
+      },
+      "target": {
+        "id": "action_class::publish",
+        "kind": "action_class",
+        "label": "publish"
+      },
+      "type": "I"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DOC-REDACT-001::B::working_document->object_class::working_document::B",
+      "interface": "resource",
+      "source": {
+        "component": "B",
+        "id": "rule::DOC-REDACT-001::B::working_document",
+        "kind": "component",
+        "label": "working_document",
+        "properties": {
+          "canonical_status": "in_progress",
+          "personal_data": true,
+          "protection_level": "restricted"
+        },
+        "ref": "object_class::working_document",
+        "rule_id": "DOC-REDACT-001"
+      },
+      "target": {
+        "id": "object_class::working_document",
+        "kind": "object_class",
+        "label": "working_document"
+      },
+      "type": "B"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DOC-REDACT-001::C.execution::redaction_log_attached->condition_class::redaction_log_attached::C.execution",
+      "interface": "event_condition",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::DOC-REDACT-001::C.execution::redaction_log_attached",
+        "kind": "component",
+        "label": "redaction_log_attached",
+        "ref": "condition_class::redaction_log_attached",
+        "rule_id": "DOC-REDACT-001"
+      },
+      "target": {
+        "id": "condition_class::redaction_log_attached",
+        "kind": "condition_class",
+        "label": "redaction_log_attached"
+      },
+      "type": "C.execution"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DOC-REDACT-001::I::redact->action_class::redact::I",
+      "interface": "resource",
+      "source": {
+        "component": "I",
+        "id": "rule::DOC-REDACT-001::I::redact",
+        "kind": "component",
+        "label": "redact",
+        "ref": "action_class::redact",
+        "rule_id": "DOC-REDACT-001"
+      },
+      "target": {
+        "id": "action_class::redact",
+        "kind": "action_class",
+        "label": "redact"
+      },
+      "type": "I"
+    },
+    {
+      "derivation": {
+        "mode": "compiled"
+      },
+      "edge_id": "rule::DOC-REDACT-001::O.on_compliance::emit_document_redacted->rule::DOC-APPROVE-001::C.activation::document_redacted::event_activation",
+      "interface": "workflow",
+      "label": "document_redacted",
+      "source": {
+        "component": "O.on_compliance",
+        "id": "rule::DOC-REDACT-001::O.on_compliance::emit_document_redacted",
+        "kind": "component",
+        "label": "emit_document_redacted",
+        "rule_id": "DOC-REDACT-001"
+      },
+      "target": {
+        "component": "C.activation",
+        "id": "rule::DOC-APPROVE-001::C.activation::document_redacted",
+        "kind": "component",
+        "label": "document_redacted",
+        "ref": "condition_class::document_redacted",
+        "rule_id": "DOC-APPROVE-001"
+      },
+      "type": "event_activation"
+    }
+  ],
+  "gaps": [],
+  "nodes": [
+    {
+      "data": {},
+      "id": "action_class::approve_release",
+      "kind": "action_class",
+      "label": "approve_release"
+    },
+    {
+      "data": {},
+      "id": "action_class::publish",
+      "kind": "action_class",
+      "label": "publish"
+    },
+    {
+      "data": {},
+      "id": "action_class::redact",
+      "kind": "action_class",
+      "label": "redact"
+    },
+    {
+      "data": {},
+      "id": "action_class::register",
+      "kind": "action_class",
+      "label": "register"
+    },
+    {
+      "data": {},
+      "id": "actor_class::public_agent",
+      "kind": "actor_class",
+      "label": "public_agent"
+    },
+    {
+      "data": {},
+      "id": "condition_class::all_constituting_properties_must_precede_clearance",
+      "kind": "condition_class",
+      "label": "all_constituting_properties_must_precede_clearance"
+    },
+    {
+      "data": {},
+      "id": "condition_class::all_constituting_properties_must_precede_redaction_validity",
+      "kind": "condition_class",
+      "label": "all_constituting_properties_must_precede_redaction_validity"
+    },
+    {
+      "data": {},
+      "id": "condition_class::case_scope_defined",
+      "kind": "condition_class",
+      "label": "case_scope_defined"
+    },
+    {
+      "data": {},
+      "id": "condition_class::clearance_check_requested",
+      "kind": "condition_class",
+      "label": "clearance_check_requested"
+    },
+    {
+      "data": {},
+      "id": "condition_class::document_redacted",
+      "kind": "condition_class",
+      "label": "document_redacted"
+    },
+    {
+      "data": {},
+      "id": "condition_class::records_request_received",
+      "kind": "condition_class",
+      "label": "records_request_received"
+    },
+    {
+      "data": {},
+      "id": "condition_class::records_request_registered",
+      "kind": "condition_class",
+      "label": "records_request_registered"
+    },
+    {
+      "data": {},
+      "id": "condition_class::redaction_log_attached",
+      "kind": "condition_class",
+      "label": "redaction_log_attached"
+    },
+    {
+      "data": {},
+      "id": "condition_class::redaction_review_requested",
+      "kind": "condition_class",
+      "label": "redaction_review_requested"
+    },
+    {
+      "data": {},
+      "id": "condition_class::release_approved",
+      "kind": "condition_class",
+      "label": "release_approved"
+    },
+    {
+      "data": {},
+      "id": "condition_class::release_clearance_exists",
+      "kind": "condition_class",
+      "label": "release_clearance_exists"
+    },
+    {
+      "data": {},
+      "id": "condition_class::valid_redaction_exists",
+      "kind": "condition_class",
+      "label": "valid_redaction_exists"
+    },
+    {
+      "data": {},
+      "id": "object_class::public_disclosure_record",
+      "kind": "object_class",
+      "label": "public_disclosure_record"
+    },
+    {
+      "data": {},
+      "id": "object_class::records_request_file",
+      "kind": "object_class",
+      "label": "records_request_file"
+    },
+    {
+      "data": {},
+      "id": "object_class::release_package",
+      "kind": "object_class",
+      "label": "release_package"
+    },
+    {
+      "data": {},
+      "id": "object_class::working_document",
+      "kind": "object_class",
+      "label": "working_document"
+    },
+    {
+      "data": {
+        "action_situation": "publication",
+        "deontic_operator": null,
+        "iad_rule_type": [
+          "position",
+          "payoff"
+        ],
+        "institutional_level": "constitutional",
+        "nesting_type": null,
+        "statement_type": "constitutive",
+        "workflow_stage": "clearance"
+      },
+      "id": "rule::CONST-CLEARANCE-001",
+      "kind": "rule",
+      "label": "CONST-CLEARANCE-001",
+      "rule_id": "CONST-CLEARANCE-001"
+    },
+    {
+      "component": "C.activation",
+      "data": {},
+      "id": "rule::CONST-CLEARANCE-001::C.activation::clearance_check_requested",
+      "kind": "component",
+      "label": "clearance_check_requested",
+      "parent": "rule::CONST-CLEARANCE-001",
+      "ref": "condition_class::clearance_check_requested",
+      "rule_id": "CONST-CLEARANCE-001"
+    },
+    {
+      "component": "C.execution",
+      "data": {},
+      "id": "rule::CONST-CLEARANCE-001::C.execution::all_constituting_properties_must_precede_clearance",
+      "kind": "component",
+      "label": "all_constituting_properties_must_precede_clearance",
+      "parent": "rule::CONST-CLEARANCE-001",
+      "ref": "condition_class::all_constituting_properties_must_precede_clearance",
+      "rule_id": "CONST-CLEARANCE-001"
+    },
+    {
+      "component": "entity",
+      "data": {},
+      "id": "rule::CONST-CLEARANCE-001::entity::release_clearance",
+      "kind": "component",
+      "label": "release_clearance",
+      "parent": "rule::CONST-CLEARANCE-001",
+      "rule_id": "CONST-CLEARANCE-001"
+    },
+    {
+      "data": {
+        "action_situation": "disclosure_review",
+        "deontic_operator": null,
+        "iad_rule_type": [
+          "position",
+          "information"
+        ],
+        "institutional_level": "constitutional",
+        "nesting_type": null,
+        "statement_type": "constitutive",
+        "workflow_stage": "redaction"
+      },
+      "id": "rule::CONST-REDACTION-001",
+      "kind": "rule",
+      "label": "CONST-REDACTION-001",
+      "rule_id": "CONST-REDACTION-001"
+    },
+    {
+      "component": "C.activation",
+      "data": {},
+      "id": "rule::CONST-REDACTION-001::C.activation::redaction_review_requested",
+      "kind": "component",
+      "label": "redaction_review_requested",
+      "parent": "rule::CONST-REDACTION-001",
+      "ref": "condition_class::redaction_review_requested",
+      "rule_id": "CONST-REDACTION-001"
+    },
+    {
+      "component": "C.execution",
+      "data": {},
+      "id": "rule::CONST-REDACTION-001::C.execution::all_constituting_properties_must_precede_redaction_validity",
+      "kind": "component",
+      "label": "all_constituting_properties_must_precede_redaction_validity",
+      "parent": "rule::CONST-REDACTION-001",
+      "ref": "condition_class::all_constituting_properties_must_precede_redaction_validity",
+      "rule_id": "CONST-REDACTION-001"
+    },
+    {
+      "component": "entity",
+      "data": {},
+      "id": "rule::CONST-REDACTION-001::entity::valid_redaction",
+      "kind": "component",
+      "label": "valid_redaction",
+      "parent": "rule::CONST-REDACTION-001",
+      "rule_id": "CONST-REDACTION-001"
+    },
+    {
+      "data": {
+        "action_situation": "disclosure_review",
+        "deontic_operator": "may_only",
+        "iad_rule_type": [
+          "choice",
+          "aggregation"
+        ],
+        "institutional_level": "operational",
+        "nesting_type": "component_level",
+        "statement_type": "regulative",
+        "workflow_stage": "release_approval"
+      },
+      "id": "rule::DOC-APPROVE-001",
+      "kind": "rule",
+      "label": "DOC-APPROVE-001",
+      "rule_id": "DOC-APPROVE-001"
+    },
+    {
+      "component": "A",
+      "data": {},
+      "id": "rule::DOC-APPROVE-001::A::public_agent",
+      "kind": "component",
+      "label": "public_agent",
+      "parent": "rule::DOC-APPROVE-001",
+      "ref": "actor_class::public_agent",
+      "rule_id": "DOC-APPROVE-001"
+    },
+    {
+      "component": "B",
+      "data": {
+        "properties": {
+          "canonical_status": "in_progress",
+          "case_scope": "single_case",
+          "personal_data": false
+        }
+      },
+      "id": "rule::DOC-APPROVE-001::B::release_package",
+      "kind": "component",
+      "label": "release_package",
+      "parent": "rule::DOC-APPROVE-001",
+      "ref": "object_class::release_package",
+      "rule_id": "DOC-APPROVE-001"
+    },
+    {
+      "component": "C.activation",
+      "data": {},
+      "id": "rule::DOC-APPROVE-001::C.activation::document_redacted",
+      "kind": "component",
+      "label": "document_redacted",
+      "parent": "rule::DOC-APPROVE-001",
+      "ref": "condition_class::document_redacted",
+      "rule_id": "DOC-APPROVE-001"
+    },
+    {
+      "component": "C.execution",
+      "data": {},
+      "id": "rule::DOC-APPROVE-001::C.execution::valid_redaction_exists",
+      "kind": "component",
+      "label": "valid_redaction_exists",
+      "parent": "rule::DOC-APPROVE-001",
+      "ref": "condition_class::valid_redaction_exists",
+      "rule_id": "DOC-APPROVE-001"
+    },
+    {
+      "component": "I",
+      "data": {},
+      "id": "rule::DOC-APPROVE-001::I::approve_release",
+      "kind": "component",
+      "label": "approve_release",
+      "parent": "rule::DOC-APPROVE-001",
+      "ref": "action_class::approve_release",
+      "rule_id": "DOC-APPROVE-001"
+    },
+    {
+      "component": "O.on_compliance",
+      "data": {},
+      "id": "rule::DOC-APPROVE-001::O.on_compliance::emit_release_approved",
+      "kind": "component",
+      "label": "emit_release_approved",
+      "parent": "rule::DOC-APPROVE-001",
+      "rule_id": "DOC-APPROVE-001"
+    },
+    {
+      "data": {
+        "action_situation": "records_intake",
+        "deontic_operator": "must",
+        "iad_rule_type": [
+          "position",
+          "boundary"
+        ],
+        "institutional_level": "operational",
+        "nesting_type": "horizontal",
+        "statement_type": "regulative",
+        "workflow_stage": "intake"
+      },
+      "id": "rule::DOC-INTAKE-001",
+      "kind": "rule",
+      "label": "DOC-INTAKE-001",
+      "rule_id": "DOC-INTAKE-001"
+    },
+    {
+      "component": "A",
+      "data": {},
+      "id": "rule::DOC-INTAKE-001::A::public_agent",
+      "kind": "component",
+      "label": "public_agent",
+      "parent": "rule::DOC-INTAKE-001",
+      "ref": "actor_class::public_agent",
+      "rule_id": "DOC-INTAKE-001"
+    },
+    {
+      "component": "B",
+      "data": {
+        "properties": {
+          "canonical_status": "in_progress",
+          "domain": "public_records",
+          "personal_data": true
+        }
+      },
+      "id": "rule::DOC-INTAKE-001::B::records_request_file",
+      "kind": "component",
+      "label": "records_request_file",
+      "parent": "rule::DOC-INTAKE-001",
+      "ref": "object_class::records_request_file",
+      "rule_id": "DOC-INTAKE-001"
+    },
+    {
+      "component": "C.activation",
+      "data": {},
+      "id": "rule::DOC-INTAKE-001::C.activation::records_request_received",
+      "kind": "component",
+      "label": "records_request_received",
+      "parent": "rule::DOC-INTAKE-001",
+      "ref": "condition_class::records_request_received",
+      "rule_id": "DOC-INTAKE-001"
+    },
+    {
+      "component": "C.execution",
+      "data": {},
+      "id": "rule::DOC-INTAKE-001::C.execution::case_scope_defined",
+      "kind": "component",
+      "label": "case_scope_defined",
+      "parent": "rule::DOC-INTAKE-001",
+      "ref": "condition_class::case_scope_defined",
+      "rule_id": "DOC-INTAKE-001"
+    },
+    {
+      "component": "I",
+      "data": {},
+      "id": "rule::DOC-INTAKE-001::I::register",
+      "kind": "component",
+      "label": "register",
+      "parent": "rule::DOC-INTAKE-001",
+      "ref": "action_class::register",
+      "rule_id": "DOC-INTAKE-001"
+    },
+    {
+      "component": "O.on_compliance",
+      "data": {},
+      "id": "rule::DOC-INTAKE-001::O.on_compliance::emit_records_request_registered",
+      "kind": "component",
+      "label": "emit_records_request_registered",
+      "parent": "rule::DOC-INTAKE-001",
+      "rule_id": "DOC-INTAKE-001"
+    },
+    {
+      "data": {
+        "action_situation": "publication",
+        "deontic_operator": "may_only",
+        "iad_rule_type": [
+          "boundary",
+          "payoff"
+        ],
+        "institutional_level": "operational",
+        "nesting_type": "component_level",
+        "statement_type": "regulative",
+        "workflow_stage": "publication"
+      },
+      "id": "rule::DOC-PUBLISH-001",
+      "kind": "rule",
+      "label": "DOC-PUBLISH-001",
+      "rule_id": "DOC-PUBLISH-001"
+    },
+    {
+      "component": "A",
+      "data": {},
+      "id": "rule::DOC-PUBLISH-001::A::public_agent",
+      "kind": "component",
+      "label": "public_agent",
+      "parent": "rule::DOC-PUBLISH-001",
+      "ref": "actor_class::public_agent",
+      "rule_id": "DOC-PUBLISH-001"
+    },
+    {
+      "component": "B",
+      "data": {
+        "properties": {
+          "canonical_status": "published",
+          "personal_data": false,
+          "protection_level": "public"
+        }
+      },
+      "id": "rule::DOC-PUBLISH-001::B::public_disclosure_record",
+      "kind": "component",
+      "label": "public_disclosure_record",
+      "parent": "rule::DOC-PUBLISH-001",
+      "ref": "object_class::public_disclosure_record",
+      "rule_id": "DOC-PUBLISH-001"
+    },
+    {
+      "component": "C.activation",
+      "data": {},
+      "id": "rule::DOC-PUBLISH-001::C.activation::release_approved",
+      "kind": "component",
+      "label": "release_approved",
+      "parent": "rule::DOC-PUBLISH-001",
+      "ref": "condition_class::release_approved",
+      "rule_id": "DOC-PUBLISH-001"
+    },
+    {
+      "component": "C.execution",
+      "data": {},
+      "id": "rule::DOC-PUBLISH-001::C.execution::release_clearance_exists",
+      "kind": "component",
+      "label": "release_clearance_exists",
+      "parent": "rule::DOC-PUBLISH-001",
+      "ref": "condition_class::release_clearance_exists",
+      "rule_id": "DOC-PUBLISH-001"
+    },
+    {
+      "component": "I",
+      "data": {},
+      "id": "rule::DOC-PUBLISH-001::I::publish",
+      "kind": "component",
+      "label": "publish",
+      "parent": "rule::DOC-PUBLISH-001",
+      "ref": "action_class::publish",
+      "rule_id": "DOC-PUBLISH-001"
+    },
+    {
+      "data": {
+        "action_situation": "disclosure_review",
+        "deontic_operator": "may_only",
+        "iad_rule_type": [
+          "choice",
+          "information"
+        ],
+        "institutional_level": "operational",
+        "nesting_type": "horizontal",
+        "statement_type": "regulative",
+        "workflow_stage": "redaction"
+      },
+      "id": "rule::DOC-REDACT-001",
+      "kind": "rule",
+      "label": "DOC-REDACT-001",
+      "rule_id": "DOC-REDACT-001"
+    },
+    {
+      "component": "A",
+      "data": {},
+      "id": "rule::DOC-REDACT-001::A::public_agent",
+      "kind": "component",
+      "label": "public_agent",
+      "parent": "rule::DOC-REDACT-001",
+      "ref": "actor_class::public_agent",
+      "rule_id": "DOC-REDACT-001"
+    },
+    {
+      "component": "B",
+      "data": {
+        "properties": {
+          "canonical_status": "in_progress",
+          "personal_data": true,
+          "protection_level": "restricted"
+        }
+      },
+      "id": "rule::DOC-REDACT-001::B::working_document",
+      "kind": "component",
+      "label": "working_document",
+      "parent": "rule::DOC-REDACT-001",
+      "ref": "object_class::working_document",
+      "rule_id": "DOC-REDACT-001"
+    },
+    {
+      "component": "C.activation",
+      "data": {},
+      "id": "rule::DOC-REDACT-001::C.activation::records_request_registered",
+      "kind": "component",
+      "label": "records_request_registered",
+      "parent": "rule::DOC-REDACT-001",
+      "ref": "condition_class::records_request_registered",
+      "rule_id": "DOC-REDACT-001"
+    },
+    {
+      "component": "C.execution",
+      "data": {},
+      "id": "rule::DOC-REDACT-001::C.execution::redaction_log_attached",
+      "kind": "component",
+      "label": "redaction_log_attached",
+      "parent": "rule::DOC-REDACT-001",
+      "ref": "condition_class::redaction_log_attached",
+      "rule_id": "DOC-REDACT-001"
+    },
+    {
+      "component": "I",
+      "data": {},
+      "id": "rule::DOC-REDACT-001::I::redact",
+      "kind": "component",
+      "label": "redact",
+      "parent": "rule::DOC-REDACT-001",
+      "ref": "action_class::redact",
+      "rule_id": "DOC-REDACT-001"
+    },
+    {
+      "component": "O.on_compliance",
+      "data": {},
+      "id": "rule::DOC-REDACT-001::O.on_compliance::emit_document_redacted",
+      "kind": "component",
+      "label": "emit_document_redacted",
+      "parent": "rule::DOC-REDACT-001",
+      "rule_id": "DOC-REDACT-001"
+    }
+  ],
+  "version": "component-graph/v0.1"
+}

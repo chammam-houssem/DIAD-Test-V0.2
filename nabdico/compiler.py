@@ -25,6 +25,26 @@ class RuleReport:
         return not self.errors
 
 
+@dataclass(frozen=True)
+class LinkGap:
+    """A condition-value match that could not be resolved through the registry.
+
+    Surfaced instead of wiring an edge — the linking analogue of the
+    evaluator's unclassified-action signal.
+    """
+
+    kind: str
+    label: str
+    rule_id: str
+    detail: str
+
+
+@dataclass(frozen=True)
+class SandboxCompilation:
+    rules: tuple["CompiledRule", ...]
+    gaps: tuple[LinkGap, ...]
+
+
 def load_supported_statement_types(sandbox_root: Path) -> set[str]:
     profile_dir = sandbox_root / "profile"
     supported: set[str] = set()
@@ -55,20 +75,45 @@ def _validated_rules(sandbox_root: Path) -> list[tuple[Path, RuleAst]]:
     return validated
 
 
-def _component_index(rules: list[RuleAst]) -> dict[str, str]:
-    index: dict[str, str] = {}
+def _component_index(
+    rules: list[RuleAst],
+    condition_registry: set[str],
+) -> tuple[dict[str, dict[str, str | None]], list[LinkGap]]:
+    """Map condition labels to the constitutive rule that defines them.
+
+    A label only enters the index when it resolves through the condition
+    registry (vocab/condition_classes) — label-equality alone never wires an
+    edge. Unregistered labels are surfaced as LinkGaps instead.
+    """
+    index: dict[str, dict[str, str | None]] = {}
+    gaps: list[LinkGap] = []
     for rule in rules:
         if getattr(rule, "statement_type", None) != "constitutive":
             continue
         entity = (getattr(rule, "constituted_entity", None) or {}).get("entity_type")
+        labels: list[str] = []
         if entity:
-            index[f"{entity}_exists"] = rule.rule_id
-        for condition in getattr(rule, "constituted_conditions", []):
-            index[condition] = rule.rule_id
-    return index
+            labels.append(f"{entity}_exists")
+        labels.extend(getattr(rule, "constituted_conditions", []))
+        for label in labels:
+            if condition_registry and label not in condition_registry:
+                gaps.append(
+                    LinkGap(
+                        kind="condition_not_in_registry",
+                        label=label,
+                        rule_id=rule.rule_id,
+                        detail=(
+                            f"constitutive rule {rule.rule_id} exposes '{label}' but it is not a "
+                            "condition_classes registry entry; no component_condition edge is wired"
+                        ),
+                    )
+                )
+                continue
+            index[label] = {"rule_id": rule.rule_id, "entity_type": entity}
+    return index, gaps
 
 
-def _links_for_rule(rule: RuleAst, index: dict[str, str]) -> dict[str, str]:
+def _links_for_rule(rule: RuleAst, index: dict[str, dict[str, str | None]]) -> dict[str, dict[str, str | None]]:
     conditions = list(rule.c.activation_conditions) + list(rule.c.execution_constraints)
     return {condition: index[condition] for condition in conditions if condition in index}
 
@@ -82,7 +127,12 @@ def _event_index(rules: list[RuleAst]) -> dict[str, str]:
     return index
 
 
-def _event_links_for_rule(rule: RuleAst, index: dict[str, str]) -> list[dict[str, str]]:
+def _event_links_for_rule(
+    rule: RuleAst,
+    index: dict[str, str],
+    condition_registry: set[str],
+    gaps: list[LinkGap],
+) -> list[dict[str, str]]:
     """Link an `emit_<x>` on-compliance consequence to a rule activated by `<x>`."""
     on_compliance = (rule.o or {}).get("on_compliance") or {}
     actions = on_compliance.get("actions") or []
@@ -92,20 +142,47 @@ def _event_links_for_rule(rule: RuleAst, index: dict[str, str]) -> list[dict[str
             continue
         produced = action[len("emit_") :]
         target = index.get(produced)
-        if target and target != rule.rule_id:
-            links.append({"to": target, "label": produced})
+        if not target or target == rule.rule_id:
+            continue
+        if condition_registry and produced not in condition_registry:
+            gaps.append(
+                LinkGap(
+                    kind="condition_not_in_registry",
+                    label=produced,
+                    rule_id=rule.rule_id,
+                    detail=(
+                        f"rule {rule.rule_id} emits '{produced}' matching an activation condition of "
+                        f"{target}, but the label is not a condition_classes registry entry; "
+                        "no event_activation edge is wired"
+                    ),
+                )
+            )
+            continue
+        links.append({"to": target, "label": produced})
     return links
 
 
-def compile_sandbox(sandbox_root: Path) -> list[CompiledRule]:
+def compile_sandbox_detailed(sandbox_root: Path) -> SandboxCompilation:
+    vocab = load_vocab(sandbox_root)
+    condition_registry = vocab.get("condition_classes", set())
     rules = [rule for _, rule in _validated_rules(sandbox_root)]
-    index = _component_index(rules)
+    index, gaps = _component_index(rules, condition_registry)
     events = _event_index(rules)
-    compiled = [
-        lower_rule(rule, _links_for_rule(rule, index), _event_links_for_rule(rule, events))
-        for rule in rules
-    ]
-    return sorted(compiled, key=lambda rule: rule.rule_id)
+    compiled = []
+    for rule in rules:
+        link_targets = _links_for_rule(rule, index)
+        event_links = _event_links_for_rule(rule, events, condition_registry, gaps)
+        component_links = {condition: str(target["rule_id"]) for condition, target in link_targets.items()}
+        compiled.append(lower_rule(rule, component_links, event_links, link_targets=link_targets))
+    compiled.sort(key=lambda rule: rule.rule_id)
+    return SandboxCompilation(
+        rules=tuple(compiled),
+        gaps=tuple(sorted(gaps, key=lambda gap: (gap.rule_id, gap.label))),
+    )
+
+
+def compile_sandbox(sandbox_root: Path) -> list[CompiledRule]:
+    return list(compile_sandbox_detailed(sandbox_root).rules)
 
 
 def check_sandbox(sandbox_root: Path) -> list[RuleReport]:

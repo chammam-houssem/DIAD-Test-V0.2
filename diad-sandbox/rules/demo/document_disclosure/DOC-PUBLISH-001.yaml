@@ -1,0 +1,42 @@
+rule_id: DOC-PUBLISH-001
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+source:
+  document: DIAD mapper demo - document disclosure pipeline
+  section: "DOC.4"
+  source_text: "The publication agent may publish the disclosure record to the public portal only after the release has been approved and a release clearance exists."
+  coder: generated
+  confidence: 0.5
+  version: v0.1
+institutional_level: operational
+action_situation: publication
+workflow_stage: publication
+iad_rule_type: [boundary, payoff]
+mechanism_type: [compliance, consequence]
+n: { nesting_type: component_level, logical_operator: all, statement_role: monitored }
+A: { actor_class: public_agent, actor_role: publication_agent }
+B:
+  object_class: public_disclosure_record
+  object_type: direct
+  direct_object_kind: file
+  properties: { canonical_status: published, personal_data: false, protection_level: public }
+D: { operator: may_only }
+I: { action_class: [publish] }
+C:
+  activation_conditions: [release_approved]
+  execution_constraints: [release_clearance_exists]
+O:
+  on_compliance:
+    actions: [log]
+  on_violation:
+    consequence_type: non_existential
+    actions: [block, log, notify_audit]
+runtime:
+  evaluation_type: state_dependent
+  state_effect: update
+  failure_attribution:
+    A: wrong_publication_agent
+    B: unauthorized_disclosure_target
+    C: clearance_not_valid
+    D: may_only_violation
+metrics: [publication_without_clearance_rate]

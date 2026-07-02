@@ -1,0 +1,34 @@
+rule_id: CONST-CLEARANCE-001
+statement_type: constitutive
+profile: nABDICO-runtime-v0.1
+source:
+  document: DIAD mapper demo - document disclosure pipeline
+  section: "DOC.C2"
+  source_text: "A release clearance exists only when a favorable legal review is recorded and no privacy hold remains open on the case."
+  coder: generated
+  confidence: 0.5
+  version: v0.1
+institutional_level: constitutional
+action_situation: publication
+workflow_stage: clearance
+iad_rule_type: [position, payoff]
+constituted_entity: { entity_type: release_clearance }
+constitutive_function: exists_as_release_clearance
+constituting_properties:
+  - legal_review_recorded
+  - legal_review_favorable
+  - no_open_privacy_hold
+constituted_conditions:
+  - release_clearance_exists
+C:
+  activation_conditions: [clearance_check_requested]
+  execution_constraints: [all_constituting_properties_must_precede_clearance]
+O:
+  on_nonfulfillment:
+    consequence_type: existential
+    effect: clearance_is_invalid
+runtime:
+  evaluation_type: state_dependent
+  state_effect: invalidate
+  canonical_state_effect: invalidate_clearance_if_properties_missing
+metrics: [clearance_validity_failure_rate]

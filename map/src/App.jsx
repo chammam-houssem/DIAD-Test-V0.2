@@ -7,15 +7,18 @@
 import { useMemo, useState } from "react";
 import rules from "./data/rules.json";
 import viewMeta from "./data/view.json";
+import graph from "./data/graph.json";
 import { transform } from "./lib/transform.js";
 import RuleList from "./components/RuleList.jsx";
 import RuleGraph from "./components/RuleGraph.jsx";
 import StatementGraph from "./components/StatementGraph.jsx";
+import NestedGraph from "./components/NestedGraph.jsx";
 import EdgeLegend from "./components/EdgeLegend.jsx";
 
 const VIEWS = [
   { id: "network", label: "Component Network" },
   { id: "component", label: "Component Level Network" },
+  { id: "nested", label: "Nested Statement Network" },
 ];
 
 export default function App() {
@@ -66,8 +69,10 @@ export default function App() {
               <EdgeLegend />
             </main>
           </>
-        ) : (
+        ) : view === "component" ? (
           <StatementGraph rules={rules} />
+        ) : (
+          <NestedGraph graph={graph} />
         )}
       </div>
     </div>
