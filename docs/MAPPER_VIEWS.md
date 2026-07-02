@@ -72,12 +72,23 @@ layout_mode: component_network
 | `views/pbe_identity_demo.yaml` | PBE-01, CONST-SESSION-001, PBE-03, PBE-05 |
 | `views/pbe_payment_demo.yaml` | PBE-05, CONST-VALID-APPROVAL-001, PBE-07 |
 | `views/pbe_boundary_demo.yaml` | CONST-BOUNDARY-001, CONST-SESSION-001, PBE-01, PBE-02 |
+| `views/document_disclosure_demo.yaml` | DOC-INTAKE-001, DOC-REDACT-001, CONST-REDACTION-001, DOC-APPROVE-001, CONST-CLEARANCE-001, DOC-PUBLISH-001 |
 
 The `simple_identity_activation_demo` is a tiny 3-rule workflow used to polish the
 mapper on a simple graph before stress-testing the full library. Its three
-`DEMO-` rules live in `diad-sandbox/rules/demo/simple_identity_activation/` and are
-part of the canonical sandbox (the full library is now 14 rules: 11 public-benefits
-+ 3 demo).
+`DEMO-` rules live in `diad-sandbox/rules/demo/simple_identity_activation/`.
+
+The `document_disclosure_demo` is a 6-statement, object-oriented showcase: a
+records request file moves through intake → redaction → release approval →
+publication (three generated `event_activation` chains), with two constitutive
+institutions (`valid_redaction`, `release_clearance`) hanging off the approval
+and publication rules as `component_condition` links. Its `DOC-`/`CONST-` rules
+live in `diad-sandbox/rules/demo/document_disclosure/`. The three files still
+being worked on carry the B property `canonical_status: in_progress` and render
+**red** in every viewer (object nodes in the Component Network, object chips in
+the statement views); the final `public_disclosure_record` is `published` and
+renders normally. All demo rules are part of the canonical sandbox (the full
+library is now 20 rules: 11 public-benefits + 9 demo).
 
 ## Commands
 
@@ -90,6 +101,7 @@ python map/regen-data.py --view diad-sandbox/views/simple_identity_activation_de
 python map/regen-data.py --view diad-sandbox/views/pbe_identity_demo.yaml
 python map/regen-data.py --view diad-sandbox/views/pbe_payment_demo.yaml
 python map/regen-data.py --view diad-sandbox/views/pbe_boundary_demo.yaml
+python map/regen-data.py --view diad-sandbox/views/document_disclosure_demo.yaml
 
 # View it
 cd map

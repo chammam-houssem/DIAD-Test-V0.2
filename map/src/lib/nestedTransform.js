@@ -41,6 +41,41 @@ function chipWidth(label) {
   return Math.min(Math.max(label.length * 6.4 + 60, 150), 360);
 }
 
+// Order statements by the compiled workflow chain (event_activation edges)
+// so the canvas reads top-to-bottom in institutional sequence; statements
+// outside any chain keep a deterministic id order.
+function orderStatements(statements, edges) {
+  const ids = statements.map((s) => s.id);
+  const idSet = new Set(ids);
+  const succ = new Map();
+  const indeg = new Map(ids.map((id) => [id, 0]));
+  for (const e of edges) {
+    if (e.type !== "event_activation") continue;
+    const s = `rule::${e.source.rule_id}`;
+    const t = `rule::${e.target.rule_id}`;
+    if (!idSet.has(s) || !idSet.has(t)) continue;
+    if (!succ.has(s)) succ.set(s, []);
+    succ.get(s).push(t);
+    indeg.set(t, indeg.get(t) + 1);
+  }
+  const queue = ids.filter((id) => indeg.get(id) === 0).sort();
+  const out = [];
+  while (queue.length) {
+    const id = queue.shift();
+    out.push(id);
+    for (const t of succ.get(id) || []) {
+      indeg.set(t, indeg.get(t) - 1);
+      if (indeg.get(t) === 0) {
+        queue.push(t);
+        queue.sort();
+      }
+    }
+  }
+  for (const id of ids) if (!out.includes(id)) out.push(id);
+  const rank = new Map(out.map((id, i) => [id, i]));
+  return [...statements].sort((a, b) => rank.get(a.id) - rank.get(b.id));
+}
+
 /**
  * @param {{nodes: Array, edges: Array}} graph parsed graph.json
  * @returns {{nodes: Array, edges: Array}} React Flow graph with nested containers
@@ -58,7 +93,7 @@ export function nestedTransform(graph) {
   const nodes = [];
   const columnY = new Map(); // column index -> running y offset
 
-  const sortedStatements = [...statements].sort((a, b) => a.id.localeCompare(b.id));
+  const sortedStatements = orderStatements(statements, graph.edges);
   for (const stmt of sortedStatements) {
     const children = (childrenByRule.get(stmt.id) || []).slice().sort((a, b) => {
       const ka = COMPONENT_ORDER.indexOf(a.component);

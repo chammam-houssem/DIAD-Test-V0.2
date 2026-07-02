@@ -3,6 +3,64 @@
 Every touch to `nabdico/` core, `rules/`, `vocab/`, or `registries/` is recorded
 here with what changed, why, and whether it is additive or semantics-modifying.
 
+## 2026-07-02 — Document-disclosure demo scenario (6 statements, red in-progress files)
+
+**`registries/`: ZERO changes.** All changes below are additive; no existing
+rule file or vocabulary entry was modified or removed.
+
+### rules/demo/document_disclosure/ — 6 new rule files (additive)
+
+- `DOC-INTAKE-001`, `DOC-REDACT-001`, `DOC-APPROVE-001`, `DOC-PUBLISH-001`
+  (regulative, operational) and `CONST-REDACTION-001`, `CONST-CLEARANCE-001`
+  (constitutive, constitutional).
+- Why: a requested mapper showcase — an object-oriented public-records
+  disclosure pipeline. The four operational statements chain through generated
+  `emit_<x>` → activation `event_activation` edges (intake → redaction →
+  release approval → publication); approval and publication each hang off a
+  constitutive institution through registry-resolved `component_condition`
+  links (`valid_redaction_exists`, `release_clearance_exists`).
+- Object-oriented: every B is a direct `file` object with validity-relevant
+  properties. Three files carry `canonical_status: in_progress` ("being worked
+  on"); the published record carries `canonical_status: published`.
+- New view manifest `views/document_disclosure_demo.yaml` (additive).
+
+### vocab/ — additive appends only (no existing entry touched)
+
+- `action_classes`: + register, redact, approve_release, publish.
+- `actor_roles`: + records_clerk, redaction_officer, review_counsel,
+  publication_agent.
+- `object_classes`: + records_request_file, working_document, release_package,
+  public_disclosure_record.
+- `direct_object_kinds`: + file — aligns vocab with agent.md §5's canonical
+  `object_kind: file | database | tool` (the vocab previously lacked `file`).
+- `condition_classes`: + 16 entries for the pipeline's activation conditions,
+  execution constraints, constituting properties, and constituted conditions
+  (records_request_received … no_open_privacy_hold). Required because
+  vocabulary is law: rules may only use registered class names, and the
+  component/event links only wire through registry entries.
+
+### nabdico/ir/lower.py — additive
+
+- The B component endpoint in `expanded_edges` now carries the rule's B
+  `properties` (when present). Why: the frontend colors in-progress files red
+  from compiled endpoint metadata instead of guessing; B properties were
+  previously dropped during lowering. Additive: a new optional key inside an
+  endpoint dict; no existing key changed.
+
+### nabdico/ir/graph.py — additive
+
+- Component graph nodes copy endpoint `properties` into `GraphNode.data` so
+  the nested viewer sees them. No model field changes.
+
+### Outside nabdico core (for completeness)
+
+- `map/src/`: object nodes/chips with compiled `canonical_status: in_progress`
+  render red in all three viewers; the nested view now orders statements by
+  the compiled workflow chain (topological over `event_activation`).
+- `tests/`: corpus counts updated 14 → 20; new pipeline test
+  (`test_document_disclosure_pipeline_is_layered_and_marks_wip_files`);
+  goldens regenerated.
+
 ## 2026-07-02 — Addressable component endpoints (`expanded_edges` + global component graph)
 
 **`rules/`, `vocab/`, `registries/`: ZERO changes.** No rule file, vocabulary
