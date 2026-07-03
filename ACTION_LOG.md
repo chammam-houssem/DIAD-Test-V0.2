@@ -113,3 +113,49 @@ and added `--scenario` compiler scoping) is recorded in
 **`NABDICO_CHANGES_LOG.md`**, which is now the ongoing ledger for changes to
 `nabdico/` core, `rules/`, `vocab/`, and `registries/`. Consult that file for
 anything after 2026-06-28.
+
+## 2026-07-03 - Reorganization audit report
+
+- Confirmed that an action log already exists; no duplicate log was created.
+- Read `agent.md`, `ACTION_LOG.md`, `NABDICO_CHANGES_LOG.md`, current docs,
+  and git commit `79df529` to reconstruct the repository reorganization.
+- Added `docs/REORGANIZATION_REPORT_2026-07-03.md`, covering structural moves,
+  compiler/CLI scenario scoping, mapper data-flow changes, script/template
+  relocation, removed reference/cache files, documentation updates, tests, and
+  known open divergences.
+- Verified the report pass with `pytest` (30 passed), whole-sandbox rule check
+  (20 rules, 0 failures), document-disclosure scoped check (6 rules, 0
+  failures), public-benefits scoped compile (11 rules), simple-identity scoped
+  graph (34 nodes, 19 edges, 0 gaps), and script syntax compilation.
+- This entry records the agent action for the reporting pass requested on
+  2026-07-03.
+
+## 2026-07-03 - Nested mapper reactivity pass
+
+- Implemented the mapper reactivity/researcher-experience plan for the Nested
+  Statement Network without changing `nabdico/`, `diad-sandbox/`, generated
+  JSON schemas, or mapper data generation.
+- Reworked `map/src/lib/nestedTransform.js` so statement containers render as
+  standardized vertical decision trees: activation and verification conditions
+  sit in parallel, reconnect into actor/deontic/aim/object slots, then split
+  into on-compliance and on-failure outcome slots. Internal flow edges are faint
+  and visible by default; cross-rule edge labels have stronger backgrounds.
+- Updated `map/src/components/NestedGraph.jsx` to use React Flow node state,
+  draggable statement/component nodes, search/focus dimming, edge-class
+  toggles, a MiniMap, reset/fit/clear layout controls, and a right-side
+  inspector for compiled statement/component metadata.
+- Added `map/src/lib/layoutPersistence.js` to save and restore local visual
+  positions/sizes in `localStorage` by test-structure key; this affects only
+  the browser layout, not rule YAML or compiled data.
+- Updated `map/src/components/nestedNodes.jsx` and `map/src/index.css` with
+  resize handles, floating slot labels, selected/search states,
+  inspector/toolbar styles, draggable chip affordances, yellow deontic chips,
+  purple actor chips, and red object/entity boxes with file/data badges.
+- Verification performed: `python -m pytest -q` passed (30 tests); JSX parse
+  checks for changed mapper files passed; direct transform check produced 20
+  statement containers, 165 component chips, 153 edges, 760px statement width,
+  no missing required decision-tree slots, parallel condition rows, aligned
+  compliance/failure outcomes, and no `draggable: false` chips.
+- `npm run build` and `npm run dev` were attempted but blocked by local
+  `spawn EPERM` errors inside Vite/Node child-process startup; the esbuild
+  binary itself was present and runnable.

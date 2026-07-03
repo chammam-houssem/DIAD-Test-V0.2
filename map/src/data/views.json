@@ -3,18 +3,22 @@
     "description": "All compiled nABDICO rules in diad-sandbox.",
     "name": "Full Rule Library",
     "rule_ids": [
+      "CONST-ACTIVE-APPLICATION-001",
       "CONST-BOUNDARY-001",
       "CONST-CLEARANCE-001",
+      "CONST-DELEGATION-001",
+      "CONST-IDENTITY-CLAIM-001",
       "CONST-REDACTION-001",
       "CONST-SESSION-001",
       "CONST-VALID-APPROVAL-001",
-      "DEMO-ACTIVATE-APPLICATION-001",
-      "DEMO-APPROVE-BENEFIT-001",
-      "DEMO-VERIFY-IDENTITY-001",
       "DOC-APPROVE-001",
       "DOC-INTAKE-001",
       "DOC-PUBLISH-001",
       "DOC-REDACT-001",
+      "OPS-ACTIVATE-APPLICATION-001",
+      "OPS-APPROVE-ASSISTANCE-001",
+      "OPS-SUBMIT-APPLICATION-001",
+      "OPS-VERIFY-IDENTITY-001",
       "PBE-01",
       "PBE-02",
       "PBE-03",
@@ -72,12 +76,16 @@
     "view_id": "pbe_payment_demo"
   },
   {
-    "description": "Three-rule demo showing event chaining between identity verification, application activation, and benefit approval.",
-    "name": "Simple Identity Activation Demo",
+    "description": "Small CIS fixture showing reusable identity, delegation, and active-application facts.",
+    "name": "CIS Foundation - Identity and Application Flow",
     "rule_ids": [
-      "DEMO-VERIFY-IDENTITY-001",
-      "DEMO-ACTIVATE-APPLICATION-001",
-      "DEMO-APPROVE-BENEFIT-001"
+      "CONST-DELEGATION-001",
+      "CONST-IDENTITY-CLAIM-001",
+      "CONST-ACTIVE-APPLICATION-001",
+      "OPS-SUBMIT-APPLICATION-001",
+      "OPS-VERIFY-IDENTITY-001",
+      "OPS-ACTIVATE-APPLICATION-001",
+      "OPS-APPROVE-ASSISTANCE-001"
     ],
     "view_id": "simple_identity_activation_demo"
   }

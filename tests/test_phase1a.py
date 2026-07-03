@@ -10,6 +10,7 @@ from pydantic import ValidationError
 
 from nabdico.compiler import check_sandbox, compile_sandbox
 from nabdico.events.model import TypedEvent
+from nabdico.frontend.resolve import load_vocab
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,24 +45,28 @@ def mutate_rule(sandbox: Path, rule_name: str, mutator) -> None:
 
 def test_full_rule_corpus_validates_and_compile_deterministically():
     reports = check_sandbox(SANDBOX)
-    assert len(reports) == 20
+    assert len(reports) == 24
     assert all(report.ok for report in reports)
 
     first = compile_sandbox(SANDBOX)
     second = compile_sandbox(SANDBOX)
     assert [rule.rule_id for rule in first] == [
+        "CONST-ACTIVE-APPLICATION-001",
         "CONST-BOUNDARY-001",
         "CONST-CLEARANCE-001",
+        "CONST-DELEGATION-001",
+        "CONST-IDENTITY-CLAIM-001",
         "CONST-REDACTION-001",
         "CONST-SESSION-001",
         "CONST-VALID-APPROVAL-001",
-        "DEMO-ACTIVATE-APPLICATION-001",
-        "DEMO-APPROVE-BENEFIT-001",
-        "DEMO-VERIFY-IDENTITY-001",
         "DOC-APPROVE-001",
         "DOC-INTAKE-001",
         "DOC-PUBLISH-001",
         "DOC-REDACT-001",
+        "OPS-ACTIVATE-APPLICATION-001",
+        "OPS-APPROVE-ASSISTANCE-001",
+        "OPS-SUBMIT-APPLICATION-001",
+        "OPS-VERIFY-IDENTITY-001",
         "PBE-01",
         "PBE-02",
         "PBE-03",
@@ -92,6 +97,28 @@ def test_component_links_are_map_ready():
 
     edge_types = {edge["type"] for edge in compiled["PBE-07"]["map_edges"]}
     assert {"A", "B", "I", "C.activation", "C.execution", "n", "component_condition"} <= edge_types
+
+
+def test_grouped_condition_vocab_flattens_like_a_legacy_list(tmp_path):
+    sandbox = copy_sandbox(tmp_path)
+    grouped_vocab = load_vocab(sandbox)
+    grouped_conditions = grouped_vocab["condition_classes"]
+
+    condition_path = sandbox / "vocab" / "condition_classes.yaml"
+    condition_path.write_text(
+        yaml.safe_dump(
+            {"condition_classes": sorted(grouped_conditions)},
+            sort_keys=False,
+            allow_unicode=False,
+        ),
+        encoding="utf-8",
+    )
+
+    flat_vocab = load_vocab(sandbox)
+    assert flat_vocab["condition_classes"] == grouped_conditions
+    assert "valid_identity_claim_exists" in grouped_conditions
+    assert "identity_evidence_present" in grouped_conditions
+    assert "facts" not in grouped_conditions
 
 
 @pytest.mark.parametrize(
@@ -142,7 +169,7 @@ def test_cli_check_and_compile():
         check=False,
     )
     assert check.returncode == 0, check.stdout + check.stderr
-    assert "20 rules checked, 0 failures" in check.stdout
+    assert "24 rules checked, 0 failures" in check.stdout
 
     compile_run = subprocess.run(
         [sys.executable, "-m", "nabdico.cli", "compile", str(SANDBOX)],
@@ -153,7 +180,7 @@ def test_cli_check_and_compile():
     )
     assert compile_run.returncode == 0, compile_run.stdout + compile_run.stderr
     compiled = json.loads(compile_run.stdout)
-    assert len(compiled) == 20
+    assert len(compiled) == 24
     assert CORE_RULE_IDS <= {rule["rule_id"] for rule in compiled}
 
 

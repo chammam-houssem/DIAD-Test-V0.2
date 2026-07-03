@@ -72,16 +72,41 @@ def test_event_activation_edge_attaches_to_component_endpoints():
     rules = compiled_by_id()
     edge = next(
         edge
-        for edge in rules["DEMO-VERIFY-IDENTITY-001"].expanded_edges
+        for edge in rules["OPS-SUBMIT-APPLICATION-001"].expanded_edges
         if edge["type"] == "event_activation"
     )
     assert edge["interface"] == "workflow"
     assert edge["source"]["id"] == (
-        "rule::DEMO-VERIFY-IDENTITY-001::O.on_compliance::emit_identity_verified"
+        "rule::OPS-SUBMIT-APPLICATION-001::O.on_compliance::emit_identity_check_requested"
     )
     assert edge["target"]["id"] == (
-        "rule::DEMO-ACTIVATE-APPLICATION-001::C.activation::identity_verified"
+        "rule::OPS-VERIFY-IDENTITY-001::C.activation::identity_check_requested"
     )
+
+
+def test_cis_foundation_rules_link_to_reusable_constitutive_facts():
+    rules = compiled_by_id()
+    assert rules["OPS-SUBMIT-APPLICATION-001"].component_links == {
+        "valid_delegation_exists": "CONST-DELEGATION-001"
+    }
+    assert rules["OPS-ACTIVATE-APPLICATION-001"].component_links == {
+        "valid_identity_claim_exists": "CONST-IDENTITY-CLAIM-001"
+    }
+    assert rules["OPS-APPROVE-ASSISTANCE-001"].component_links == {
+        "active_application_exists": "CONST-ACTIVE-APPLICATION-001"
+    }
+    assert rules["CONST-ACTIVE-APPLICATION-001"].component_links == {
+        "valid_identity_claim_exists": "CONST-IDENTITY-CLAIM-001"
+    }
+
+    active_edge = next(
+        edge
+        for edge in rules["CONST-ACTIVE-APPLICATION-001"].expanded_edges
+        if edge["type"] == "component_condition"
+    )
+    assert active_edge["label"] == "valid_identity_claim_exists"
+    assert active_edge["source"]["component"] == "C.execution"
+    assert active_edge["target"]["id"] == "rule::CONST-IDENTITY-CLAIM-001::entity::valid_identity_claim"
 
 
 def test_map_edges_remain_backward_compatible():
@@ -148,7 +173,13 @@ def test_global_component_graph_is_queryable_by_shared_vocabulary_node():
 
     boundary_actors = graph.rules_referencing("actor_class::external_agent")
     assert "CONST-BOUNDARY-001" in boundary_actors
-    assert boundary_actors == {"CONST-BOUNDARY-001", "PBE-01", "PBE-02", "PBE-08"}
+    assert boundary_actors == {
+        "CONST-BOUNDARY-001",
+        "OPS-SUBMIT-APPLICATION-001",
+        "PBE-01",
+        "PBE-02",
+        "PBE-08",
+    }
 
     session_rules = graph.rules_referencing("condition_class::scoped_session_exists")
     assert session_rules == {"PBE-01", "PBE-02", "PBE-08"}

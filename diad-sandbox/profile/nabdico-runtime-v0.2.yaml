@@ -1,0 +1,41 @@
+profile_name: nABDICO-runtime-v0.2
+base_grammar: [ABDICO, nADICO, IG_2.0]
+status: draft
+purpose: cis_foundation_rule_examples
+supported_statement_types:
+  - regulative
+  - constitutive
+  - regulative_constitutive_hybrid
+  - constitutive_regulative_hybrid
+  - polymorphic
+supported_nesting: [none, horizontal, vertical, component_level]
+institutional_levels: [constitutional, collective_choice, operational]
+context_model:
+  applies_when: planned
+  valid_when: planned
+  activation_conditions: true
+  execution_constraints: true
+cis_model:
+  grouped_condition_vocab: true
+  reusable_constitutive_facts: true
+  inline_compositions: true
+  fact_resolution_type_declared_on_fact: planned
+consequence_model:
+  reusable_workflows: planned
+  simple_consequence_labels: true
+  nested_consequential_statements: planned
+  existential_consequences: true
+runtime_semantics:
+  - event_local_rule_check
+  - state_dependent_rule_check
+  - temporal_obligation_check
+  - trace_conformance_check
+  - failure_attribution
+  - architecture_comparison
+evaluation_outputs:
+  - rule_verdicts
+  - trace_conformance_score
+  - institutional_coverage_score
+  - failure_profile
+  - mechanism_profile
+  - comparative_architecture_report

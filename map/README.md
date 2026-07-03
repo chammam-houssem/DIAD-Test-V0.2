@@ -21,8 +21,8 @@ http://localhost:5173).
 
 ### Test structure selector (replaces the old per-demo regen)
 
-The committed data is always the **full 20-rule library** — there is no
-per-demo regen step anymore. `npm run regen-data` writes `rules.json` (all 20
+The committed data is always the **full compiled rule library** — there is no
+per-demo regen step anymore. `npm run regen-data` writes `rules.json` (all
 compiled rules), `graph.json` (the full global component graph), and
 `views.json` — an index built from every `diad-sandbox/views/*.yaml` manifest
 plus a synthetic "Full Rule Library" entry.
@@ -53,16 +53,12 @@ there.
 
 Three viewers, switchable from the tabs in the top bar:
 
-### 1. Component Network (full relation graph)
+### 1. System Network (CIS overview)
 
-- **Left panel** — every rule in the selected test structure, each with a
-  `statement_type` badge (regulative / constitutive), `institutional_level`,
-  `workflow_stage`, `iad_rule_type` tags, and nesting metadata. Click a rule to
-  focus its subgraph (unrelated nodes/edges dim); click again to clear.
-- **Canvas** — every grammar component is its own node. Nodes are the unique
-  endpoints from each rule's `map_edges`, laid out in columns by type (actors →
-  activation conditions → rules → objects/actions/execution conditions → nesting
-  hubs).
+The default view summarizes the selected test structure as roles, institutional
+objects, and reusable CIS coding modules. Roles render in purple on the left,
+objects render in red in the next column, and constitutive facts / boundary
+modules render as composed boxes on the right.
 
 ### 2. Component Level Network (simpler, statement-centric)
 
@@ -81,6 +77,44 @@ compiler's global component graph (`graph.json`). Cross-rule edges attach
 directly to the specific compiled component endpoint, not to the whole
 statement box. Files marked `canonical_status: in_progress` in their compiled
 B endpoint render **red** (`.nested-chip--wip`).
+
+This view now behaves as a local researcher workspace. Statement containers load
+as standardized top-to-bottom decision trees: activation and verification
+conditions sit in parallel, reconnect into actor, deontic, aim, and object slots,
+then split into `On_Compliance` and `On_Failure` outcomes. Each slot has a
+floating label above its box. Both the statement rectangles and their nested
+chips can be moved for visual clarity, and chips remain constrained inside their
+parent statement. Statement spaces can also be resized.
+
+Visual conventions in the nested tree:
+
+- Actors are purple.
+- Deontic chips are yellow.
+- Objects/entities are red and include a compact `FILE`, `DATA`, or `SHEET`
+  badge when the object label/ref suggests that shape.
+- Internal decision-tree lines are faint and slightly flexible rather than
+  rigid. Cross-rule links keep their existing colors.
+
+Dragging remains presentation-only: it changes local browser layout state, not
+YAML, compiled rules, or generated JSON. Layout positions and statement sizes
+are saved in `localStorage` by active test structure, so the full library and
+focused demos can each keep their own arrangement.
+
+Nested-view controls:
+
+- **Search** focuses matching rule ids, component labels, refs, levels, and
+  workflow text while dimming unrelated nodes.
+- **Dependencies**, **Event chains**, and **Internal links** toggles declutter
+  edge classes. Internal links are off by default.
+- **Reset layout** restores the deterministic generated layout for the active
+  test structure.
+- **Fit view** recenters the current canvas.
+- **Clear saved positions** removes saved local layout for the active test
+  structure without changing rule data.
+- The right inspector shows selected statement/component metadata, including
+  rule id, component kind, reference, level, workflow, derivation mode, and
+  linked rules when available.
+- The MiniMap is enabled for fast navigation across larger rule libraries.
 
 ### Edge colors
 
@@ -134,6 +168,27 @@ are invented.
 - `src/components/RuleList.jsx` / `RuleGraph.jsx` — the two Component Network panels.
 - `src/App.jsx` — wiring: active viewer tab, selected rule, and the active
   test structure (`useState` only; no state-management library).
+
+Nested-view implementation details:
+
+- `src/lib/nestedTransform.js` produces the standardized vertical decision-tree
+  statement layout, visual-only deontic/failure/compliance placeholders when
+  compiled components are absent, cross-rule edges, and faint internal flow
+  edges.
+- `src/lib/layoutPersistence.js` saves and restores Nested Statement Network
+  visual positions/sizes in `localStorage` by test-structure key. This is
+  local presentation state only.
+
+### Current verification note
+
+The nested reactivity pass was verified with the Python regression suite and
+static mapper checks. In this workspace, `npm run build` / `npm run dev` are
+currently blocked by a local Vite/Node `spawn EPERM` during child-process
+startup, before application code runs. The esbuild binary is present and
+runnable, and direct transform checks confirm the nested view emits 20
+statement containers, 165 component chips, 153 edges, 760px-wide statement
+spaces, no missing required decision-tree slots, parallel condition rows,
+aligned compliance/failure outcomes, and no disabled chip dragging.
 
 The data is the only coupling to Phase 1 — regenerate with `npm run regen-data`
 whenever the rules in `diad-sandbox/` change. See

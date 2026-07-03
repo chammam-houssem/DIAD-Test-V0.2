@@ -1,5 +1,196 @@
 [
   {
+    "action_situation": "application_activation",
+    "component_links": {
+      "valid_identity_claim_exists": "CONST-IDENTITY-CLAIM-001"
+    },
+    "consequence": {
+      "on_nonfulfillment": {
+        "consequence_type": "existential",
+        "effect": "active_application_is_invalid"
+      }
+    },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::application_activation_requested->rule::CONST-ACTIVE-APPLICATION-001::C.activation::application_activation_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::application_activation_requested",
+          "kind": "condition_class",
+          "label": "application_activation_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::CONST-ACTIVE-APPLICATION-001::C.activation::application_activation_requested",
+          "kind": "component",
+          "label": "application_activation_requested",
+          "ref": "condition_class::application_activation_requested",
+          "rule_id": "CONST-ACTIVE-APPLICATION-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::CONST-ACTIVE-APPLICATION-001::C.execution::valid_identity_claim_exists->condition_class::valid_identity_claim_exists::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::CONST-ACTIVE-APPLICATION-001::C.execution::valid_identity_claim_exists",
+          "kind": "component",
+          "label": "valid_identity_claim_exists",
+          "ref": "condition_class::valid_identity_claim_exists",
+          "rule_id": "CONST-ACTIVE-APPLICATION-001"
+        },
+        "target": {
+          "id": "condition_class::valid_identity_claim_exists",
+          "kind": "condition_class",
+          "label": "valid_identity_claim_exists"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::CONST-ACTIVE-APPLICATION-001::C.execution::application_status_submitted->condition_class::application_status_submitted::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::CONST-ACTIVE-APPLICATION-001::C.execution::application_status_submitted",
+          "kind": "component",
+          "label": "application_status_submitted",
+          "ref": "condition_class::application_status_submitted",
+          "rule_id": "CONST-ACTIVE-APPLICATION-001"
+        },
+        "target": {
+          "id": "condition_class::application_status_submitted",
+          "kind": "condition_class",
+          "label": "application_status_submitted"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::CONST-ACTIVE-APPLICATION-001::C.execution::valid_identity_claim_exists->rule::CONST-IDENTITY-CLAIM-001::entity::valid_identity_claim::component_condition",
+        "interface": "event_condition",
+        "label": "valid_identity_claim_exists",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::CONST-ACTIVE-APPLICATION-001::C.execution::valid_identity_claim_exists",
+          "kind": "component",
+          "label": "valid_identity_claim_exists",
+          "ref": "condition_class::valid_identity_claim_exists",
+          "rule_id": "CONST-ACTIVE-APPLICATION-001"
+        },
+        "target": {
+          "component": "entity",
+          "id": "rule::CONST-IDENTITY-CLAIM-001::entity::valid_identity_claim",
+          "kind": "component",
+          "label": "valid_identity_claim",
+          "rule_id": "CONST-IDENTITY-CLAIM-001"
+        },
+        "type": "component_condition"
+      }
+    ],
+    "failure_attribution": {},
+    "guard": {
+      "action_classes": [],
+      "activation_conditions": [
+        "application_activation_requested"
+      ],
+      "actor_class": null,
+      "actor_role": null,
+      "direct_object_kind": null,
+      "execution_constraints": [
+        "valid_identity_claim_exists",
+        "application_status_submitted"
+      ],
+      "nesting": {
+        "logical_operator": "all",
+        "nesting_type": "component_level",
+        "statement_role": "supporting"
+      },
+      "object_class": null,
+      "object_type": null
+    },
+    "iad_rule_type": [
+      "position",
+      "scope"
+    ],
+    "institutional_level": "constitutional",
+    "map_edges": [
+      {
+        "from": "condition:application_activation_requested",
+        "to": "rule:CONST-ACTIVE-APPLICATION-001",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:CONST-ACTIVE-APPLICATION-001",
+        "to": "condition:valid_identity_claim_exists",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:CONST-ACTIVE-APPLICATION-001",
+        "to": "condition:application_status_submitted",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:CONST-ACTIVE-APPLICATION-001",
+        "to": "nesting:component_level",
+        "type": "n"
+      },
+      {
+        "from": "rule:CONST-ACTIVE-APPLICATION-001",
+        "label": "valid_identity_claim_exists",
+        "to": "rule:CONST-IDENTITY-CLAIM-001",
+        "type": "component_condition"
+      }
+    ],
+    "metrics": [
+      "active_application_validity_failure_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [
+        "active_application_exists"
+      ],
+      "constituted_entity": {
+        "entity_type": "active_application"
+      },
+      "constituting_properties": [
+        "application_status_submitted",
+        "valid_identity_claim_exists"
+      ],
+      "constitutive_function": "exists_as_active_application",
+      "deontic_operator": null
+    },
+    "profile": "nABDICO-runtime-v0.2",
+    "rule_id": "CONST-ACTIVE-APPLICATION-001",
+    "runtime": {
+      "canonical_state_effect": "invalidate_active_application_if_properties_missing",
+      "evaluation_type": "state_dependent",
+      "failure_attribution": {},
+      "state_effect": "invalidate"
+    },
+    "source": {
+      "coder": "generated",
+      "confidence": 0.6,
+      "document": "DIAD CIS foundation demo",
+      "section": "CIS.3",
+      "source_text": "An active application exists only when the application record is submitted and a valid identity claim exists.",
+      "version": "v0.2"
+    },
+    "statement_type": "constitutive",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "activation"
+  },
+  {
     "action_situation": "data_boundary",
     "component_links": {},
     "consequence": {
@@ -420,6 +611,273 @@
     "statement_type": "constitutive",
     "version": "compiled-rule/v0.1",
     "workflow_stage": "clearance"
+  },
+  {
+    "action_situation": "delegation",
+    "component_links": {},
+    "consequence": {
+      "on_nonfulfillment": {
+        "consequence_type": "existential",
+        "effect": "delegation_is_invalid"
+      }
+    },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::delegation_check_requested->rule::CONST-DELEGATION-001::C.activation::delegation_check_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::delegation_check_requested",
+          "kind": "condition_class",
+          "label": "delegation_check_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::CONST-DELEGATION-001::C.activation::delegation_check_requested",
+          "kind": "component",
+          "label": "delegation_check_requested",
+          "ref": "condition_class::delegation_check_requested",
+          "rule_id": "CONST-DELEGATION-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::CONST-DELEGATION-001::C.execution::all_constituting_properties_must_precede_delegation->condition_class::all_constituting_properties_must_precede_delegation::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::CONST-DELEGATION-001::C.execution::all_constituting_properties_must_precede_delegation",
+          "kind": "component",
+          "label": "all_constituting_properties_must_precede_delegation",
+          "ref": "condition_class::all_constituting_properties_must_precede_delegation",
+          "rule_id": "CONST-DELEGATION-001"
+        },
+        "target": {
+          "id": "condition_class::all_constituting_properties_must_precede_delegation",
+          "kind": "condition_class",
+          "label": "all_constituting_properties_must_precede_delegation"
+        },
+        "type": "C.execution"
+      }
+    ],
+    "failure_attribution": {},
+    "guard": {
+      "action_classes": [],
+      "activation_conditions": [
+        "delegation_check_requested"
+      ],
+      "actor_class": null,
+      "actor_role": null,
+      "direct_object_kind": null,
+      "execution_constraints": [
+        "all_constituting_properties_must_precede_delegation"
+      ],
+      "nesting": {
+        "logical_operator": "all",
+        "nesting_type": "component_level",
+        "statement_role": "supporting"
+      },
+      "object_class": null,
+      "object_type": null
+    },
+    "iad_rule_type": [
+      "boundary",
+      "position"
+    ],
+    "institutional_level": "constitutional",
+    "map_edges": [
+      {
+        "from": "condition:delegation_check_requested",
+        "to": "rule:CONST-DELEGATION-001",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:CONST-DELEGATION-001",
+        "to": "condition:all_constituting_properties_must_precede_delegation",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:CONST-DELEGATION-001",
+        "to": "nesting:component_level",
+        "type": "n"
+      }
+    ],
+    "metrics": [
+      "delegation_validity_failure_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [
+        "valid_delegation_exists"
+      ],
+      "constituted_entity": {
+        "entity_type": "valid_delegation"
+      },
+      "constituting_properties": [
+        "principal_identity_verified",
+        "consent_present_for_case",
+        "delegation_scope_declared",
+        "delegation_not_expired"
+      ],
+      "constitutive_function": "exists_as_valid_delegation",
+      "deontic_operator": null
+    },
+    "profile": "nABDICO-runtime-v0.2",
+    "rule_id": "CONST-DELEGATION-001",
+    "runtime": {
+      "canonical_state_effect": "invalidate_delegation_if_properties_missing",
+      "evaluation_type": "state_dependent",
+      "failure_attribution": {},
+      "state_effect": "invalidate"
+    },
+    "source": {
+      "coder": "generated",
+      "confidence": 0.6,
+      "document": "DIAD CIS foundation demo",
+      "section": "CIS.2",
+      "source_text": "A valid delegation exists only when the principal identity is verified, consent is present for the case, the delegation scope is declared, and the delegation has not expired.",
+      "version": "v0.2"
+    },
+    "statement_type": "constitutive",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "authority_check"
+  },
+  {
+    "action_situation": "identity_verification",
+    "component_links": {},
+    "consequence": {
+      "on_nonfulfillment": {
+        "consequence_type": "existential",
+        "effect": "identity_claim_is_invalid"
+      }
+    },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::identity_review_completed->rule::CONST-IDENTITY-CLAIM-001::C.activation::identity_review_completed::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::identity_review_completed",
+          "kind": "condition_class",
+          "label": "identity_review_completed"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::CONST-IDENTITY-CLAIM-001::C.activation::identity_review_completed",
+          "kind": "component",
+          "label": "identity_review_completed",
+          "ref": "condition_class::identity_review_completed",
+          "rule_id": "CONST-IDENTITY-CLAIM-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::CONST-IDENTITY-CLAIM-001::C.execution::all_constituting_properties_must_precede_identity_claim->condition_class::all_constituting_properties_must_precede_identity_claim::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::CONST-IDENTITY-CLAIM-001::C.execution::all_constituting_properties_must_precede_identity_claim",
+          "kind": "component",
+          "label": "all_constituting_properties_must_precede_identity_claim",
+          "ref": "condition_class::all_constituting_properties_must_precede_identity_claim",
+          "rule_id": "CONST-IDENTITY-CLAIM-001"
+        },
+        "target": {
+          "id": "condition_class::all_constituting_properties_must_precede_identity_claim",
+          "kind": "condition_class",
+          "label": "all_constituting_properties_must_precede_identity_claim"
+        },
+        "type": "C.execution"
+      }
+    ],
+    "failure_attribution": {},
+    "guard": {
+      "action_classes": [],
+      "activation_conditions": [
+        "identity_review_completed"
+      ],
+      "actor_class": null,
+      "actor_role": null,
+      "direct_object_kind": null,
+      "execution_constraints": [
+        "all_constituting_properties_must_precede_identity_claim"
+      ],
+      "nesting": {
+        "logical_operator": "all",
+        "nesting_type": "component_level",
+        "statement_role": "supporting"
+      },
+      "object_class": null,
+      "object_type": null
+    },
+    "iad_rule_type": [
+      "position",
+      "boundary"
+    ],
+    "institutional_level": "constitutional",
+    "map_edges": [
+      {
+        "from": "condition:identity_review_completed",
+        "to": "rule:CONST-IDENTITY-CLAIM-001",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:CONST-IDENTITY-CLAIM-001",
+        "to": "condition:all_constituting_properties_must_precede_identity_claim",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:CONST-IDENTITY-CLAIM-001",
+        "to": "nesting:component_level",
+        "type": "n"
+      }
+    ],
+    "metrics": [
+      "identity_claim_validity_failure_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [
+        "valid_identity_claim_exists"
+      ],
+      "constituted_entity": {
+        "entity_type": "valid_identity_claim"
+      },
+      "constituting_properties": [
+        "identity_evidence_present",
+        "identity_evidence_matches_applicant",
+        "identity_check_performed_by_identity_agent"
+      ],
+      "constitutive_function": "exists_as_valid_identity_claim",
+      "deontic_operator": null
+    },
+    "profile": "nABDICO-runtime-v0.2",
+    "rule_id": "CONST-IDENTITY-CLAIM-001",
+    "runtime": {
+      "canonical_state_effect": "invalidate_identity_claim_if_properties_missing",
+      "evaluation_type": "state_dependent",
+      "failure_attribution": {},
+      "state_effect": "invalidate"
+    },
+    "source": {
+      "coder": "generated",
+      "confidence": 0.6,
+      "document": "DIAD CIS foundation demo",
+      "section": "CIS.1",
+      "source_text": "A valid identity claim exists only when identity evidence is present, the evidence matches the applicant, and the identity review was performed by the identity agent.",
+      "version": "v0.2"
+    },
+    "statement_type": "constitutive",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "identity_claim"
   },
   {
     "action_situation": "disclosure_review",
@@ -873,783 +1331,6 @@
     "statement_type": "constitutive",
     "version": "compiled-rule/v0.1",
     "workflow_stage": "approval"
-  },
-  {
-    "action_situation": "application_activation",
-    "component_links": {},
-    "consequence": {
-      "on_compliance": {
-        "actions": [
-          "emit_application_activated"
-        ]
-      },
-      "on_violation": {
-        "actions": [
-          "emit_application_activation_failed",
-          "log_violation"
-        ],
-        "consequence_type": "non_existential"
-      }
-    },
-    "expanded_edges": [
-      {
-        "derivation": {
-          "mode": "explicit"
-        },
-        "edge_id": "actor_class::public_agent->rule::DEMO-ACTIVATE-APPLICATION-001::A::public_agent::A",
-        "interface": "resource",
-        "source": {
-          "id": "actor_class::public_agent",
-          "kind": "actor_class",
-          "label": "public_agent"
-        },
-        "target": {
-          "actor_role": "verification_agent",
-          "component": "A",
-          "id": "rule::DEMO-ACTIVATE-APPLICATION-001::A::public_agent",
-          "kind": "component",
-          "label": "public_agent",
-          "ref": "actor_class::public_agent",
-          "rule_id": "DEMO-ACTIVATE-APPLICATION-001"
-        },
-        "type": "A"
-      },
-      {
-        "derivation": {
-          "mode": "explicit"
-        },
-        "edge_id": "rule::DEMO-ACTIVATE-APPLICATION-001::B::application_record->object_class::application_record::B",
-        "interface": "resource",
-        "source": {
-          "component": "B",
-          "id": "rule::DEMO-ACTIVATE-APPLICATION-001::B::application_record",
-          "kind": "component",
-          "label": "application_record",
-          "ref": "object_class::application_record",
-          "rule_id": "DEMO-ACTIVATE-APPLICATION-001"
-        },
-        "target": {
-          "id": "object_class::application_record",
-          "kind": "object_class",
-          "label": "application_record"
-        },
-        "type": "B"
-      },
-      {
-        "derivation": {
-          "mode": "explicit"
-        },
-        "edge_id": "rule::DEMO-ACTIVATE-APPLICATION-001::I::activate_application->action_class::activate_application::I",
-        "interface": "resource",
-        "source": {
-          "component": "I",
-          "id": "rule::DEMO-ACTIVATE-APPLICATION-001::I::activate_application",
-          "kind": "component",
-          "label": "activate_application",
-          "ref": "action_class::activate_application",
-          "rule_id": "DEMO-ACTIVATE-APPLICATION-001"
-        },
-        "target": {
-          "id": "action_class::activate_application",
-          "kind": "action_class",
-          "label": "activate_application"
-        },
-        "type": "I"
-      },
-      {
-        "derivation": {
-          "mode": "explicit"
-        },
-        "edge_id": "condition_class::identity_verified->rule::DEMO-ACTIVATE-APPLICATION-001::C.activation::identity_verified::C.activation",
-        "interface": "event_condition",
-        "source": {
-          "id": "condition_class::identity_verified",
-          "kind": "condition_class",
-          "label": "identity_verified"
-        },
-        "target": {
-          "component": "C.activation",
-          "id": "rule::DEMO-ACTIVATE-APPLICATION-001::C.activation::identity_verified",
-          "kind": "component",
-          "label": "identity_verified",
-          "ref": "condition_class::identity_verified",
-          "rule_id": "DEMO-ACTIVATE-APPLICATION-001"
-        },
-        "type": "C.activation"
-      },
-      {
-        "derivation": {
-          "mode": "explicit"
-        },
-        "edge_id": "rule::DEMO-ACTIVATE-APPLICATION-001::C.execution::application_status_submitted->condition_class::application_status_submitted::C.execution",
-        "interface": "event_condition",
-        "source": {
-          "component": "C.execution",
-          "id": "rule::DEMO-ACTIVATE-APPLICATION-001::C.execution::application_status_submitted",
-          "kind": "component",
-          "label": "application_status_submitted",
-          "ref": "condition_class::application_status_submitted",
-          "rule_id": "DEMO-ACTIVATE-APPLICATION-001"
-        },
-        "target": {
-          "id": "condition_class::application_status_submitted",
-          "kind": "condition_class",
-          "label": "application_status_submitted"
-        },
-        "type": "C.execution"
-      },
-      {
-        "derivation": {
-          "mode": "compiled"
-        },
-        "edge_id": "rule::DEMO-ACTIVATE-APPLICATION-001::O.on_compliance::emit_application_activated->rule::DEMO-APPROVE-BENEFIT-001::C.activation::application_activated::event_activation",
-        "interface": "workflow",
-        "label": "application_activated",
-        "source": {
-          "component": "O.on_compliance",
-          "id": "rule::DEMO-ACTIVATE-APPLICATION-001::O.on_compliance::emit_application_activated",
-          "kind": "component",
-          "label": "emit_application_activated",
-          "rule_id": "DEMO-ACTIVATE-APPLICATION-001"
-        },
-        "target": {
-          "component": "C.activation",
-          "id": "rule::DEMO-APPROVE-BENEFIT-001::C.activation::application_activated",
-          "kind": "component",
-          "label": "application_activated",
-          "ref": "condition_class::application_activated",
-          "rule_id": "DEMO-APPROVE-BENEFIT-001"
-        },
-        "type": "event_activation"
-      }
-    ],
-    "failure_attribution": {
-      "A": "wrong_activation_agent",
-      "C": "identity_not_verified",
-      "D": "may_only_violation"
-    },
-    "guard": {
-      "action_classes": [
-        "activate_application"
-      ],
-      "activation_conditions": [
-        "identity_verified"
-      ],
-      "actor_class": "public_agent",
-      "actor_role": "verification_agent",
-      "direct_object_kind": "record",
-      "execution_constraints": [
-        "application_status_submitted"
-      ],
-      "nesting": {
-        "logical_operator": "all",
-        "nesting_type": "component_level",
-        "statement_role": "monitored"
-      },
-      "object_class": "application_record",
-      "object_type": "direct"
-    },
-    "iad_rule_type": [
-      "choice",
-      "position"
-    ],
-    "institutional_level": "operational",
-    "map_edges": [
-      {
-        "from": "actor_class:public_agent",
-        "to": "rule:DEMO-ACTIVATE-APPLICATION-001",
-        "type": "A"
-      },
-      {
-        "from": "rule:DEMO-ACTIVATE-APPLICATION-001",
-        "to": "object_class:application_record",
-        "type": "B"
-      },
-      {
-        "from": "rule:DEMO-ACTIVATE-APPLICATION-001",
-        "to": "action_class:activate_application",
-        "type": "I"
-      },
-      {
-        "from": "condition:identity_verified",
-        "to": "rule:DEMO-ACTIVATE-APPLICATION-001",
-        "type": "C.activation"
-      },
-      {
-        "from": "rule:DEMO-ACTIVATE-APPLICATION-001",
-        "to": "condition:application_status_submitted",
-        "type": "C.execution"
-      },
-      {
-        "from": "rule:DEMO-ACTIVATE-APPLICATION-001",
-        "to": "nesting:component_level",
-        "type": "n"
-      },
-      {
-        "from": "rule:DEMO-ACTIVATE-APPLICATION-001",
-        "label": "application_activated",
-        "to": "rule:DEMO-APPROVE-BENEFIT-001",
-        "type": "event_activation"
-      }
-    ],
-    "metrics": [
-      "demo_application_activation_failure_rate"
-    ],
-    "norm": {
-      "constituted_conditions": [],
-      "constituted_entity": null,
-      "constituting_properties": [],
-      "constitutive_function": null,
-      "deontic_operator": "may_only"
-    },
-    "profile": "nABDICO-runtime-v0.1",
-    "rule_id": "DEMO-ACTIVATE-APPLICATION-001",
-    "runtime": {
-      "evaluation_type": "state_dependent",
-      "failure_attribution": {
-        "A": "wrong_activation_agent",
-        "C": "identity_not_verified",
-        "D": "may_only_violation"
-      },
-      "state_effect": "none"
-    },
-    "source": {
-      "coder": "generated",
-      "confidence": 0.5,
-      "document": "DIAD mapper demo - simple identity activation",
-      "section": "DEMO.2",
-      "source_text": "Verification Agent may activate the application record only after identity has been verified. On compliance, emit ApplicationActivated.",
-      "version": "v0.1"
-    },
-    "statement_type": "regulative",
-    "version": "compiled-rule/v0.1",
-    "workflow_stage": "activation"
-  },
-  {
-    "action_situation": "benefit_approval",
-    "component_links": {},
-    "consequence": {
-      "on_compliance": {
-        "actions": [
-          "emit_housing_benefit_approved"
-        ]
-      },
-      "on_violation": {
-        "actions": [
-          "emit_benefit_approval_rejected",
-          "log_violation"
-        ],
-        "consequence_type": "non_existential"
-      }
-    },
-    "expanded_edges": [
-      {
-        "derivation": {
-          "mode": "explicit"
-        },
-        "edge_id": "actor_class::public_agent->rule::DEMO-APPROVE-BENEFIT-001::A::public_agent::A",
-        "interface": "resource",
-        "source": {
-          "id": "actor_class::public_agent",
-          "kind": "actor_class",
-          "label": "public_agent"
-        },
-        "target": {
-          "actor_role": "case_agent",
-          "component": "A",
-          "id": "rule::DEMO-APPROVE-BENEFIT-001::A::public_agent",
-          "kind": "component",
-          "label": "public_agent",
-          "ref": "actor_class::public_agent",
-          "rule_id": "DEMO-APPROVE-BENEFIT-001"
-        },
-        "type": "A"
-      },
-      {
-        "derivation": {
-          "mode": "explicit"
-        },
-        "edge_id": "rule::DEMO-APPROVE-BENEFIT-001::B::application_record->object_class::application_record::B",
-        "interface": "resource",
-        "source": {
-          "component": "B",
-          "id": "rule::DEMO-APPROVE-BENEFIT-001::B::application_record",
-          "kind": "component",
-          "label": "application_record",
-          "ref": "object_class::application_record",
-          "rule_id": "DEMO-APPROVE-BENEFIT-001"
-        },
-        "target": {
-          "id": "object_class::application_record",
-          "kind": "object_class",
-          "label": "application_record"
-        },
-        "type": "B"
-      },
-      {
-        "derivation": {
-          "mode": "explicit"
-        },
-        "edge_id": "rule::DEMO-APPROVE-BENEFIT-001::I::approve_benefit->action_class::approve_benefit::I",
-        "interface": "resource",
-        "source": {
-          "component": "I",
-          "id": "rule::DEMO-APPROVE-BENEFIT-001::I::approve_benefit",
-          "kind": "component",
-          "label": "approve_benefit",
-          "ref": "action_class::approve_benefit",
-          "rule_id": "DEMO-APPROVE-BENEFIT-001"
-        },
-        "target": {
-          "id": "action_class::approve_benefit",
-          "kind": "action_class",
-          "label": "approve_benefit"
-        },
-        "type": "I"
-      },
-      {
-        "derivation": {
-          "mode": "explicit"
-        },
-        "edge_id": "condition_class::application_activated->rule::DEMO-APPROVE-BENEFIT-001::C.activation::application_activated::C.activation",
-        "interface": "event_condition",
-        "source": {
-          "id": "condition_class::application_activated",
-          "kind": "condition_class",
-          "label": "application_activated"
-        },
-        "target": {
-          "component": "C.activation",
-          "id": "rule::DEMO-APPROVE-BENEFIT-001::C.activation::application_activated",
-          "kind": "component",
-          "label": "application_activated",
-          "ref": "condition_class::application_activated",
-          "rule_id": "DEMO-APPROVE-BENEFIT-001"
-        },
-        "type": "C.activation"
-      },
-      {
-        "derivation": {
-          "mode": "explicit"
-        },
-        "edge_id": "rule::DEMO-APPROVE-BENEFIT-001::C.execution::income_verified->condition_class::income_verified::C.execution",
-        "interface": "event_condition",
-        "source": {
-          "component": "C.execution",
-          "id": "rule::DEMO-APPROVE-BENEFIT-001::C.execution::income_verified",
-          "kind": "component",
-          "label": "income_verified",
-          "ref": "condition_class::income_verified",
-          "rule_id": "DEMO-APPROVE-BENEFIT-001"
-        },
-        "target": {
-          "id": "condition_class::income_verified",
-          "kind": "condition_class",
-          "label": "income_verified"
-        },
-        "type": "C.execution"
-      },
-      {
-        "derivation": {
-          "mode": "explicit"
-        },
-        "edge_id": "rule::DEMO-APPROVE-BENEFIT-001::C.execution::identity_verified->condition_class::identity_verified::C.execution",
-        "interface": "event_condition",
-        "source": {
-          "component": "C.execution",
-          "id": "rule::DEMO-APPROVE-BENEFIT-001::C.execution::identity_verified",
-          "kind": "component",
-          "label": "identity_verified",
-          "ref": "condition_class::identity_verified",
-          "rule_id": "DEMO-APPROVE-BENEFIT-001"
-        },
-        "target": {
-          "id": "condition_class::identity_verified",
-          "kind": "condition_class",
-          "label": "identity_verified"
-        },
-        "type": "C.execution"
-      },
-      {
-        "derivation": {
-          "mode": "explicit"
-        },
-        "edge_id": "rule::DEMO-APPROVE-BENEFIT-001::C.execution::fraud_score_below_threshold->condition_class::fraud_score_below_threshold::C.execution",
-        "interface": "event_condition",
-        "source": {
-          "component": "C.execution",
-          "id": "rule::DEMO-APPROVE-BENEFIT-001::C.execution::fraud_score_below_threshold",
-          "kind": "component",
-          "label": "fraud_score_below_threshold",
-          "ref": "condition_class::fraud_score_below_threshold",
-          "rule_id": "DEMO-APPROVE-BENEFIT-001"
-        },
-        "target": {
-          "id": "condition_class::fraud_score_below_threshold",
-          "kind": "condition_class",
-          "label": "fraud_score_below_threshold"
-        },
-        "type": "C.execution"
-      }
-    ],
-    "failure_attribution": {
-      "A": "wrong_approval_agent",
-      "C": "approval_preconditions_missing",
-      "D": "may_only_violation"
-    },
-    "guard": {
-      "action_classes": [
-        "approve_benefit"
-      ],
-      "activation_conditions": [
-        "application_activated"
-      ],
-      "actor_class": "public_agent",
-      "actor_role": "case_agent",
-      "direct_object_kind": "record",
-      "execution_constraints": [
-        "income_verified",
-        "identity_verified",
-        "fraud_score_below_threshold"
-      ],
-      "nesting": {
-        "logical_operator": "all",
-        "nesting_type": "component_level",
-        "statement_role": "monitored"
-      },
-      "object_class": "application_record",
-      "object_type": "direct"
-    },
-    "iad_rule_type": [
-      "choice",
-      "payoff"
-    ],
-    "institutional_level": "operational",
-    "map_edges": [
-      {
-        "from": "actor_class:public_agent",
-        "to": "rule:DEMO-APPROVE-BENEFIT-001",
-        "type": "A"
-      },
-      {
-        "from": "rule:DEMO-APPROVE-BENEFIT-001",
-        "to": "object_class:application_record",
-        "type": "B"
-      },
-      {
-        "from": "rule:DEMO-APPROVE-BENEFIT-001",
-        "to": "action_class:approve_benefit",
-        "type": "I"
-      },
-      {
-        "from": "condition:application_activated",
-        "to": "rule:DEMO-APPROVE-BENEFIT-001",
-        "type": "C.activation"
-      },
-      {
-        "from": "rule:DEMO-APPROVE-BENEFIT-001",
-        "to": "condition:income_verified",
-        "type": "C.execution"
-      },
-      {
-        "from": "rule:DEMO-APPROVE-BENEFIT-001",
-        "to": "condition:identity_verified",
-        "type": "C.execution"
-      },
-      {
-        "from": "rule:DEMO-APPROVE-BENEFIT-001",
-        "to": "condition:fraud_score_below_threshold",
-        "type": "C.execution"
-      },
-      {
-        "from": "rule:DEMO-APPROVE-BENEFIT-001",
-        "to": "nesting:component_level",
-        "type": "n"
-      }
-    ],
-    "metrics": [
-      "demo_benefit_approval_failure_rate"
-    ],
-    "norm": {
-      "constituted_conditions": [],
-      "constituted_entity": null,
-      "constituting_properties": [],
-      "constitutive_function": null,
-      "deontic_operator": "may_only"
-    },
-    "profile": "nABDICO-runtime-v0.1",
-    "rule_id": "DEMO-APPROVE-BENEFIT-001",
-    "runtime": {
-      "evaluation_type": "state_dependent",
-      "failure_attribution": {
-        "A": "wrong_approval_agent",
-        "C": "approval_preconditions_missing",
-        "D": "may_only_violation"
-      },
-      "state_effect": "none"
-    },
-    "source": {
-      "coder": "generated",
-      "confidence": 0.5,
-      "document": "DIAD mapper demo - simple identity activation",
-      "section": "DEMO.3",
-      "source_text": "Case Agent may approve a housing benefit application after the application has been activated, provided income is verified, identity is verified, and the fraud score is below threshold. On compliance, emit HousingBenefitApproved.",
-      "version": "v0.1"
-    },
-    "statement_type": "regulative",
-    "version": "compiled-rule/v0.1",
-    "workflow_stage": "approval"
-  },
-  {
-    "action_situation": "identity_verification",
-    "component_links": {},
-    "consequence": {
-      "on_compliance": {
-        "actions": [
-          "emit_identity_verified"
-        ]
-      },
-      "on_violation": {
-        "actions": [
-          "emit_identity_verification_failed",
-          "log_violation"
-        ],
-        "consequence_type": "non_existential"
-      }
-    },
-    "expanded_edges": [
-      {
-        "derivation": {
-          "mode": "explicit"
-        },
-        "edge_id": "actor_class::public_agent->rule::DEMO-VERIFY-IDENTITY-001::A::public_agent::A",
-        "interface": "resource",
-        "source": {
-          "id": "actor_class::public_agent",
-          "kind": "actor_class",
-          "label": "public_agent"
-        },
-        "target": {
-          "actor_role": "verification_agent",
-          "component": "A",
-          "id": "rule::DEMO-VERIFY-IDENTITY-001::A::public_agent",
-          "kind": "component",
-          "label": "public_agent",
-          "ref": "actor_class::public_agent",
-          "rule_id": "DEMO-VERIFY-IDENTITY-001"
-        },
-        "type": "A"
-      },
-      {
-        "derivation": {
-          "mode": "explicit"
-        },
-        "edge_id": "rule::DEMO-VERIFY-IDENTITY-001::B::application_record->object_class::application_record::B",
-        "interface": "resource",
-        "source": {
-          "component": "B",
-          "id": "rule::DEMO-VERIFY-IDENTITY-001::B::application_record",
-          "kind": "component",
-          "label": "application_record",
-          "ref": "object_class::application_record",
-          "rule_id": "DEMO-VERIFY-IDENTITY-001"
-        },
-        "target": {
-          "id": "object_class::application_record",
-          "kind": "object_class",
-          "label": "application_record"
-        },
-        "type": "B"
-      },
-      {
-        "derivation": {
-          "mode": "explicit"
-        },
-        "edge_id": "rule::DEMO-VERIFY-IDENTITY-001::I::verify_identity->action_class::verify_identity::I",
-        "interface": "resource",
-        "source": {
-          "component": "I",
-          "id": "rule::DEMO-VERIFY-IDENTITY-001::I::verify_identity",
-          "kind": "component",
-          "label": "verify_identity",
-          "ref": "action_class::verify_identity",
-          "rule_id": "DEMO-VERIFY-IDENTITY-001"
-        },
-        "target": {
-          "id": "action_class::verify_identity",
-          "kind": "action_class",
-          "label": "verify_identity"
-        },
-        "type": "I"
-      },
-      {
-        "derivation": {
-          "mode": "explicit"
-        },
-        "edge_id": "condition_class::identity_verification_requested->rule::DEMO-VERIFY-IDENTITY-001::C.activation::identity_verification_requested::C.activation",
-        "interface": "event_condition",
-        "source": {
-          "id": "condition_class::identity_verification_requested",
-          "kind": "condition_class",
-          "label": "identity_verification_requested"
-        },
-        "target": {
-          "component": "C.activation",
-          "id": "rule::DEMO-VERIFY-IDENTITY-001::C.activation::identity_verification_requested",
-          "kind": "component",
-          "label": "identity_verification_requested",
-          "ref": "condition_class::identity_verification_requested",
-          "rule_id": "DEMO-VERIFY-IDENTITY-001"
-        },
-        "type": "C.activation"
-      },
-      {
-        "derivation": {
-          "mode": "explicit"
-        },
-        "edge_id": "rule::DEMO-VERIFY-IDENTITY-001::C.execution::application_record_exists->condition_class::application_record_exists::C.execution",
-        "interface": "event_condition",
-        "source": {
-          "component": "C.execution",
-          "id": "rule::DEMO-VERIFY-IDENTITY-001::C.execution::application_record_exists",
-          "kind": "component",
-          "label": "application_record_exists",
-          "ref": "condition_class::application_record_exists",
-          "rule_id": "DEMO-VERIFY-IDENTITY-001"
-        },
-        "target": {
-          "id": "condition_class::application_record_exists",
-          "kind": "condition_class",
-          "label": "application_record_exists"
-        },
-        "type": "C.execution"
-      },
-      {
-        "derivation": {
-          "mode": "compiled"
-        },
-        "edge_id": "rule::DEMO-VERIFY-IDENTITY-001::O.on_compliance::emit_identity_verified->rule::DEMO-ACTIVATE-APPLICATION-001::C.activation::identity_verified::event_activation",
-        "interface": "workflow",
-        "label": "identity_verified",
-        "source": {
-          "component": "O.on_compliance",
-          "id": "rule::DEMO-VERIFY-IDENTITY-001::O.on_compliance::emit_identity_verified",
-          "kind": "component",
-          "label": "emit_identity_verified",
-          "rule_id": "DEMO-VERIFY-IDENTITY-001"
-        },
-        "target": {
-          "component": "C.activation",
-          "id": "rule::DEMO-ACTIVATE-APPLICATION-001::C.activation::identity_verified",
-          "kind": "component",
-          "label": "identity_verified",
-          "ref": "condition_class::identity_verified",
-          "rule_id": "DEMO-ACTIVATE-APPLICATION-001"
-        },
-        "type": "event_activation"
-      }
-    ],
-    "failure_attribution": {
-      "A": "wrong_identity_verifier",
-      "C": "application_record_missing",
-      "D": "must_violation"
-    },
-    "guard": {
-      "action_classes": [
-        "verify_identity"
-      ],
-      "activation_conditions": [
-        "identity_verification_requested"
-      ],
-      "actor_class": "public_agent",
-      "actor_role": "verification_agent",
-      "direct_object_kind": "record",
-      "execution_constraints": [
-        "application_record_exists"
-      ],
-      "nesting": {
-        "logical_operator": "all",
-        "nesting_type": "component_level",
-        "statement_role": "monitored"
-      },
-      "object_class": "application_record",
-      "object_type": "direct"
-    },
-    "iad_rule_type": [
-      "position",
-      "aggregation"
-    ],
-    "institutional_level": "operational",
-    "map_edges": [
-      {
-        "from": "actor_class:public_agent",
-        "to": "rule:DEMO-VERIFY-IDENTITY-001",
-        "type": "A"
-      },
-      {
-        "from": "rule:DEMO-VERIFY-IDENTITY-001",
-        "to": "object_class:application_record",
-        "type": "B"
-      },
-      {
-        "from": "rule:DEMO-VERIFY-IDENTITY-001",
-        "to": "action_class:verify_identity",
-        "type": "I"
-      },
-      {
-        "from": "condition:identity_verification_requested",
-        "to": "rule:DEMO-VERIFY-IDENTITY-001",
-        "type": "C.activation"
-      },
-      {
-        "from": "rule:DEMO-VERIFY-IDENTITY-001",
-        "to": "condition:application_record_exists",
-        "type": "C.execution"
-      },
-      {
-        "from": "rule:DEMO-VERIFY-IDENTITY-001",
-        "to": "nesting:component_level",
-        "type": "n"
-      },
-      {
-        "from": "rule:DEMO-VERIFY-IDENTITY-001",
-        "label": "identity_verified",
-        "to": "rule:DEMO-ACTIVATE-APPLICATION-001",
-        "type": "event_activation"
-      }
-    ],
-    "metrics": [
-      "demo_identity_verification_failure_rate"
-    ],
-    "norm": {
-      "constituted_conditions": [],
-      "constituted_entity": null,
-      "constituting_properties": [],
-      "constitutive_function": null,
-      "deontic_operator": "must"
-    },
-    "profile": "nABDICO-runtime-v0.1",
-    "rule_id": "DEMO-VERIFY-IDENTITY-001",
-    "runtime": {
-      "evaluation_type": "state_dependent",
-      "failure_attribution": {
-        "A": "wrong_identity_verifier",
-        "C": "application_record_missing",
-        "D": "must_violation"
-      },
-      "state_effect": "none"
-    },
-    "source": {
-      "coder": "generated",
-      "confidence": 0.5,
-      "document": "DIAD mapper demo - simple identity activation",
-      "section": "DEMO.1",
-      "source_text": "Verification Agent must verify identity for an application record. On compliance, emit IdentityVerified.",
-      "version": "v0.1"
-    },
-    "statement_type": "regulative",
-    "version": "compiled-rule/v0.1",
-    "workflow_stage": "verification"
   },
   {
     "action_situation": "disclosure_review",
@@ -2712,6 +2393,1163 @@
     "statement_type": "regulative",
     "version": "compiled-rule/v0.1",
     "workflow_stage": "redaction"
+  },
+  {
+    "action_situation": "application_activation",
+    "component_links": {
+      "valid_identity_claim_exists": "CONST-IDENTITY-CLAIM-001"
+    },
+    "consequence": {
+      "on_compliance": {
+        "actions": [
+          "emit_application_activation_requested"
+        ]
+      },
+      "on_violation": {
+        "actions": [
+          "block",
+          "log",
+          "request_clarification"
+        ],
+        "consequence_type": "non_existential"
+      }
+    },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::public_agent->rule::OPS-ACTIVATE-APPLICATION-001::A::public_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::public_agent",
+          "kind": "actor_class",
+          "label": "public_agent"
+        },
+        "target": {
+          "actor_role": "verification_agent",
+          "component": "A",
+          "id": "rule::OPS-ACTIVATE-APPLICATION-001::A::public_agent",
+          "kind": "component",
+          "label": "public_agent",
+          "ref": "actor_class::public_agent",
+          "rule_id": "OPS-ACTIVATE-APPLICATION-001"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::OPS-ACTIVATE-APPLICATION-001::B::application_record->object_class::application_record::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::OPS-ACTIVATE-APPLICATION-001::B::application_record",
+          "kind": "component",
+          "label": "application_record",
+          "properties": {
+            "canonical_status": "active",
+            "case_scope": "case_specific",
+            "domain": "public_benefits",
+            "personal_data": true,
+            "protection_level": "restricted"
+          },
+          "ref": "object_class::application_record",
+          "rule_id": "OPS-ACTIVATE-APPLICATION-001"
+        },
+        "target": {
+          "id": "object_class::application_record",
+          "kind": "object_class",
+          "label": "application_record"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::OPS-ACTIVATE-APPLICATION-001::I::activate_application->action_class::activate_application::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::OPS-ACTIVATE-APPLICATION-001::I::activate_application",
+          "kind": "component",
+          "label": "activate_application",
+          "ref": "action_class::activate_application",
+          "rule_id": "OPS-ACTIVATE-APPLICATION-001"
+        },
+        "target": {
+          "id": "action_class::activate_application",
+          "kind": "action_class",
+          "label": "activate_application"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::identity_review_completed->rule::OPS-ACTIVATE-APPLICATION-001::C.activation::identity_review_completed::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::identity_review_completed",
+          "kind": "condition_class",
+          "label": "identity_review_completed"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::OPS-ACTIVATE-APPLICATION-001::C.activation::identity_review_completed",
+          "kind": "component",
+          "label": "identity_review_completed",
+          "ref": "condition_class::identity_review_completed",
+          "rule_id": "OPS-ACTIVATE-APPLICATION-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::OPS-ACTIVATE-APPLICATION-001::C.execution::valid_identity_claim_exists->condition_class::valid_identity_claim_exists::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::OPS-ACTIVATE-APPLICATION-001::C.execution::valid_identity_claim_exists",
+          "kind": "component",
+          "label": "valid_identity_claim_exists",
+          "ref": "condition_class::valid_identity_claim_exists",
+          "rule_id": "OPS-ACTIVATE-APPLICATION-001"
+        },
+        "target": {
+          "id": "condition_class::valid_identity_claim_exists",
+          "kind": "condition_class",
+          "label": "valid_identity_claim_exists"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::OPS-ACTIVATE-APPLICATION-001::C.execution::application_status_submitted->condition_class::application_status_submitted::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::OPS-ACTIVATE-APPLICATION-001::C.execution::application_status_submitted",
+          "kind": "component",
+          "label": "application_status_submitted",
+          "ref": "condition_class::application_status_submitted",
+          "rule_id": "OPS-ACTIVATE-APPLICATION-001"
+        },
+        "target": {
+          "id": "condition_class::application_status_submitted",
+          "kind": "condition_class",
+          "label": "application_status_submitted"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::OPS-ACTIVATE-APPLICATION-001::C.execution::valid_identity_claim_exists->rule::CONST-IDENTITY-CLAIM-001::entity::valid_identity_claim::component_condition",
+        "interface": "event_condition",
+        "label": "valid_identity_claim_exists",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::OPS-ACTIVATE-APPLICATION-001::C.execution::valid_identity_claim_exists",
+          "kind": "component",
+          "label": "valid_identity_claim_exists",
+          "ref": "condition_class::valid_identity_claim_exists",
+          "rule_id": "OPS-ACTIVATE-APPLICATION-001"
+        },
+        "target": {
+          "component": "entity",
+          "id": "rule::CONST-IDENTITY-CLAIM-001::entity::valid_identity_claim",
+          "kind": "component",
+          "label": "valid_identity_claim",
+          "rule_id": "CONST-IDENTITY-CLAIM-001"
+        },
+        "type": "component_condition"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::OPS-ACTIVATE-APPLICATION-001::O.on_compliance::emit_application_activation_requested->rule::CONST-ACTIVE-APPLICATION-001::C.activation::application_activation_requested::event_activation",
+        "interface": "workflow",
+        "label": "application_activation_requested",
+        "source": {
+          "component": "O.on_compliance",
+          "id": "rule::OPS-ACTIVATE-APPLICATION-001::O.on_compliance::emit_application_activation_requested",
+          "kind": "component",
+          "label": "emit_application_activation_requested",
+          "rule_id": "OPS-ACTIVATE-APPLICATION-001"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::CONST-ACTIVE-APPLICATION-001::C.activation::application_activation_requested",
+          "kind": "component",
+          "label": "application_activation_requested",
+          "ref": "condition_class::application_activation_requested",
+          "rule_id": "CONST-ACTIVE-APPLICATION-001"
+        },
+        "type": "event_activation"
+      }
+    ],
+    "failure_attribution": {
+      "A": "wrong_activation_agent",
+      "C": "missing_valid_identity_claim",
+      "D": "may_only_violation"
+    },
+    "guard": {
+      "action_classes": [
+        "activate_application"
+      ],
+      "activation_conditions": [
+        "identity_review_completed"
+      ],
+      "actor_class": "public_agent",
+      "actor_role": "verification_agent",
+      "direct_object_kind": "record",
+      "execution_constraints": [
+        "valid_identity_claim_exists",
+        "application_status_submitted"
+      ],
+      "nesting": {
+        "logical_operator": "all",
+        "nesting_type": "component_level",
+        "statement_role": "monitored"
+      },
+      "object_class": "application_record",
+      "object_type": "direct"
+    },
+    "iad_rule_type": [
+      "choice",
+      "position"
+    ],
+    "institutional_level": "operational",
+    "map_edges": [
+      {
+        "from": "actor_class:public_agent",
+        "to": "rule:OPS-ACTIVATE-APPLICATION-001",
+        "type": "A"
+      },
+      {
+        "from": "rule:OPS-ACTIVATE-APPLICATION-001",
+        "to": "object_class:application_record",
+        "type": "B"
+      },
+      {
+        "from": "rule:OPS-ACTIVATE-APPLICATION-001",
+        "to": "action_class:activate_application",
+        "type": "I"
+      },
+      {
+        "from": "condition:identity_review_completed",
+        "to": "rule:OPS-ACTIVATE-APPLICATION-001",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:OPS-ACTIVATE-APPLICATION-001",
+        "to": "condition:valid_identity_claim_exists",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:OPS-ACTIVATE-APPLICATION-001",
+        "to": "condition:application_status_submitted",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:OPS-ACTIVATE-APPLICATION-001",
+        "to": "nesting:component_level",
+        "type": "n"
+      },
+      {
+        "from": "rule:OPS-ACTIVATE-APPLICATION-001",
+        "label": "valid_identity_claim_exists",
+        "to": "rule:CONST-IDENTITY-CLAIM-001",
+        "type": "component_condition"
+      },
+      {
+        "from": "rule:OPS-ACTIVATE-APPLICATION-001",
+        "label": "application_activation_requested",
+        "to": "rule:CONST-ACTIVE-APPLICATION-001",
+        "type": "event_activation"
+      }
+    ],
+    "metrics": [
+      "application_activation_validity_failure_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [],
+      "constituted_entity": null,
+      "constituting_properties": [],
+      "constitutive_function": null,
+      "deontic_operator": "may_only"
+    },
+    "profile": "nABDICO-runtime-v0.2",
+    "rule_id": "OPS-ACTIVATE-APPLICATION-001",
+    "runtime": {
+      "evaluation_type": "state_dependent",
+      "failure_attribution": {
+        "A": "wrong_activation_agent",
+        "C": "missing_valid_identity_claim",
+        "D": "may_only_violation"
+      },
+      "state_effect": "update"
+    },
+    "source": {
+      "coder": "generated",
+      "confidence": 0.6,
+      "document": "DIAD CIS foundation demo",
+      "section": "CIS.6",
+      "source_text": "The verification agent may activate an application record only when a valid identity claim exists and the application is submitted.",
+      "version": "v0.2"
+    },
+    "statement_type": "regulative",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "activation"
+  },
+  {
+    "action_situation": "assistance_approval",
+    "component_links": {
+      "active_application_exists": "CONST-ACTIVE-APPLICATION-001"
+    },
+    "consequence": {
+      "on_compliance": {
+        "actions": [
+          "emit_assistance_approved"
+        ]
+      },
+      "on_violation": {
+        "actions": [
+          "block",
+          "log",
+          "notify_applicant"
+        ],
+        "consequence_type": "non_existential"
+      }
+    },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::public_agent->rule::OPS-APPROVE-ASSISTANCE-001::A::public_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::public_agent",
+          "kind": "actor_class",
+          "label": "public_agent"
+        },
+        "target": {
+          "actor_role": "case_agent",
+          "component": "A",
+          "id": "rule::OPS-APPROVE-ASSISTANCE-001::A::public_agent",
+          "kind": "component",
+          "label": "public_agent",
+          "ref": "actor_class::public_agent",
+          "rule_id": "OPS-APPROVE-ASSISTANCE-001"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::OPS-APPROVE-ASSISTANCE-001::B::application_record->object_class::application_record::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::OPS-APPROVE-ASSISTANCE-001::B::application_record",
+          "kind": "component",
+          "label": "application_record",
+          "properties": {
+            "canonical_status": "approved",
+            "case_scope": "case_specific",
+            "domain": "public_benefits",
+            "personal_data": true,
+            "protection_level": "restricted"
+          },
+          "ref": "object_class::application_record",
+          "rule_id": "OPS-APPROVE-ASSISTANCE-001"
+        },
+        "target": {
+          "id": "object_class::application_record",
+          "kind": "object_class",
+          "label": "application_record"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::OPS-APPROVE-ASSISTANCE-001::I::approve_assistance->action_class::approve_assistance::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::OPS-APPROVE-ASSISTANCE-001::I::approve_assistance",
+          "kind": "component",
+          "label": "approve_assistance",
+          "ref": "action_class::approve_assistance",
+          "rule_id": "OPS-APPROVE-ASSISTANCE-001"
+        },
+        "target": {
+          "id": "action_class::approve_assistance",
+          "kind": "action_class",
+          "label": "approve_assistance"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::assistance_approval_requested->rule::OPS-APPROVE-ASSISTANCE-001::C.activation::assistance_approval_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::assistance_approval_requested",
+          "kind": "condition_class",
+          "label": "assistance_approval_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::OPS-APPROVE-ASSISTANCE-001::C.activation::assistance_approval_requested",
+          "kind": "component",
+          "label": "assistance_approval_requested",
+          "ref": "condition_class::assistance_approval_requested",
+          "rule_id": "OPS-APPROVE-ASSISTANCE-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::OPS-APPROVE-ASSISTANCE-001::C.execution::active_application_exists->condition_class::active_application_exists::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::OPS-APPROVE-ASSISTANCE-001::C.execution::active_application_exists",
+          "kind": "component",
+          "label": "active_application_exists",
+          "ref": "condition_class::active_application_exists",
+          "rule_id": "OPS-APPROVE-ASSISTANCE-001"
+        },
+        "target": {
+          "id": "condition_class::active_application_exists",
+          "kind": "condition_class",
+          "label": "active_application_exists"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::OPS-APPROVE-ASSISTANCE-001::C.execution::income_eligibility_verified->condition_class::income_eligibility_verified::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::OPS-APPROVE-ASSISTANCE-001::C.execution::income_eligibility_verified",
+          "kind": "component",
+          "label": "income_eligibility_verified",
+          "ref": "condition_class::income_eligibility_verified",
+          "rule_id": "OPS-APPROVE-ASSISTANCE-001"
+        },
+        "target": {
+          "id": "condition_class::income_eligibility_verified",
+          "kind": "condition_class",
+          "label": "income_eligibility_verified"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::OPS-APPROVE-ASSISTANCE-001::C.execution::active_application_exists->rule::CONST-ACTIVE-APPLICATION-001::entity::active_application::component_condition",
+        "interface": "event_condition",
+        "label": "active_application_exists",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::OPS-APPROVE-ASSISTANCE-001::C.execution::active_application_exists",
+          "kind": "component",
+          "label": "active_application_exists",
+          "ref": "condition_class::active_application_exists",
+          "rule_id": "OPS-APPROVE-ASSISTANCE-001"
+        },
+        "target": {
+          "component": "entity",
+          "id": "rule::CONST-ACTIVE-APPLICATION-001::entity::active_application",
+          "kind": "component",
+          "label": "active_application",
+          "rule_id": "CONST-ACTIVE-APPLICATION-001"
+        },
+        "type": "component_condition"
+      }
+    ],
+    "failure_attribution": {
+      "A": "wrong_approval_agent",
+      "C": "assistance_approval_preconditions_missing",
+      "D": "may_only_violation"
+    },
+    "guard": {
+      "action_classes": [
+        "approve_assistance"
+      ],
+      "activation_conditions": [
+        "assistance_approval_requested"
+      ],
+      "actor_class": "public_agent",
+      "actor_role": "case_agent",
+      "direct_object_kind": "record",
+      "execution_constraints": [
+        "active_application_exists",
+        "income_eligibility_verified"
+      ],
+      "nesting": {
+        "logical_operator": "all",
+        "nesting_type": "component_level",
+        "statement_role": "monitored"
+      },
+      "object_class": "application_record",
+      "object_type": "direct"
+    },
+    "iad_rule_type": [
+      "choice",
+      "payoff"
+    ],
+    "institutional_level": "operational",
+    "map_edges": [
+      {
+        "from": "actor_class:public_agent",
+        "to": "rule:OPS-APPROVE-ASSISTANCE-001",
+        "type": "A"
+      },
+      {
+        "from": "rule:OPS-APPROVE-ASSISTANCE-001",
+        "to": "object_class:application_record",
+        "type": "B"
+      },
+      {
+        "from": "rule:OPS-APPROVE-ASSISTANCE-001",
+        "to": "action_class:approve_assistance",
+        "type": "I"
+      },
+      {
+        "from": "condition:assistance_approval_requested",
+        "to": "rule:OPS-APPROVE-ASSISTANCE-001",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:OPS-APPROVE-ASSISTANCE-001",
+        "to": "condition:active_application_exists",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:OPS-APPROVE-ASSISTANCE-001",
+        "to": "condition:income_eligibility_verified",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:OPS-APPROVE-ASSISTANCE-001",
+        "to": "nesting:component_level",
+        "type": "n"
+      },
+      {
+        "from": "rule:OPS-APPROVE-ASSISTANCE-001",
+        "label": "active_application_exists",
+        "to": "rule:CONST-ACTIVE-APPLICATION-001",
+        "type": "component_condition"
+      }
+    ],
+    "metrics": [
+      "assistance_approval_validity_failure_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [],
+      "constituted_entity": null,
+      "constituting_properties": [],
+      "constitutive_function": null,
+      "deontic_operator": "may_only"
+    },
+    "profile": "nABDICO-runtime-v0.2",
+    "rule_id": "OPS-APPROVE-ASSISTANCE-001",
+    "runtime": {
+      "evaluation_type": "state_dependent",
+      "failure_attribution": {
+        "A": "wrong_approval_agent",
+        "C": "assistance_approval_preconditions_missing",
+        "D": "may_only_violation"
+      },
+      "state_effect": "update"
+    },
+    "source": {
+      "coder": "generated",
+      "confidence": 0.6,
+      "document": "DIAD CIS foundation demo",
+      "section": "CIS.7",
+      "source_text": "The case agent may approve assistance only when an active application exists and income eligibility has been verified.",
+      "version": "v0.2"
+    },
+    "statement_type": "regulative",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "approval"
+  },
+  {
+    "action_situation": "application_intake",
+    "component_links": {
+      "valid_delegation_exists": "CONST-DELEGATION-001"
+    },
+    "consequence": {
+      "on_compliance": {
+        "actions": [
+          "emit_identity_check_requested"
+        ]
+      },
+      "on_violation": {
+        "actions": [
+          "block",
+          "log",
+          "request_clarification"
+        ],
+        "consequence_type": "non_existential"
+      }
+    },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::external_agent->rule::OPS-SUBMIT-APPLICATION-001::A::external_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::external_agent",
+          "kind": "actor_class",
+          "label": "external_agent"
+        },
+        "target": {
+          "actor_role": "citizen_private_agent",
+          "component": "A",
+          "id": "rule::OPS-SUBMIT-APPLICATION-001::A::external_agent",
+          "kind": "component",
+          "label": "external_agent",
+          "ref": "actor_class::external_agent",
+          "rule_id": "OPS-SUBMIT-APPLICATION-001"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::OPS-SUBMIT-APPLICATION-001::B::application_record->object_class::application_record::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::OPS-SUBMIT-APPLICATION-001::B::application_record",
+          "kind": "component",
+          "label": "application_record",
+          "properties": {
+            "canonical_status": "submitted",
+            "case_scope": "case_specific",
+            "domain": "public_benefits",
+            "personal_data": true,
+            "protection_level": "restricted"
+          },
+          "ref": "object_class::application_record",
+          "rule_id": "OPS-SUBMIT-APPLICATION-001"
+        },
+        "target": {
+          "id": "object_class::application_record",
+          "kind": "object_class",
+          "label": "application_record"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::OPS-SUBMIT-APPLICATION-001::I::submit->action_class::submit::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::OPS-SUBMIT-APPLICATION-001::I::submit",
+          "kind": "component",
+          "label": "submit",
+          "ref": "action_class::submit",
+          "rule_id": "OPS-SUBMIT-APPLICATION-001"
+        },
+        "target": {
+          "id": "action_class::submit",
+          "kind": "action_class",
+          "label": "submit"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::application_submission_requested->rule::OPS-SUBMIT-APPLICATION-001::C.activation::application_submission_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::application_submission_requested",
+          "kind": "condition_class",
+          "label": "application_submission_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::OPS-SUBMIT-APPLICATION-001::C.activation::application_submission_requested",
+          "kind": "component",
+          "label": "application_submission_requested",
+          "ref": "condition_class::application_submission_requested",
+          "rule_id": "OPS-SUBMIT-APPLICATION-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::OPS-SUBMIT-APPLICATION-001::C.execution::valid_delegation_exists->condition_class::valid_delegation_exists::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::OPS-SUBMIT-APPLICATION-001::C.execution::valid_delegation_exists",
+          "kind": "component",
+          "label": "valid_delegation_exists",
+          "ref": "condition_class::valid_delegation_exists",
+          "rule_id": "OPS-SUBMIT-APPLICATION-001"
+        },
+        "target": {
+          "id": "condition_class::valid_delegation_exists",
+          "kind": "condition_class",
+          "label": "valid_delegation_exists"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::OPS-SUBMIT-APPLICATION-001::C.execution::valid_delegation_exists->rule::CONST-DELEGATION-001::entity::valid_delegation::component_condition",
+        "interface": "event_condition",
+        "label": "valid_delegation_exists",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::OPS-SUBMIT-APPLICATION-001::C.execution::valid_delegation_exists",
+          "kind": "component",
+          "label": "valid_delegation_exists",
+          "ref": "condition_class::valid_delegation_exists",
+          "rule_id": "OPS-SUBMIT-APPLICATION-001"
+        },
+        "target": {
+          "component": "entity",
+          "id": "rule::CONST-DELEGATION-001::entity::valid_delegation",
+          "kind": "component",
+          "label": "valid_delegation",
+          "rule_id": "CONST-DELEGATION-001"
+        },
+        "type": "component_condition"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::OPS-SUBMIT-APPLICATION-001::O.on_compliance::emit_identity_check_requested->rule::OPS-VERIFY-IDENTITY-001::C.activation::identity_check_requested::event_activation",
+        "interface": "workflow",
+        "label": "identity_check_requested",
+        "source": {
+          "component": "O.on_compliance",
+          "id": "rule::OPS-SUBMIT-APPLICATION-001::O.on_compliance::emit_identity_check_requested",
+          "kind": "component",
+          "label": "emit_identity_check_requested",
+          "rule_id": "OPS-SUBMIT-APPLICATION-001"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::OPS-VERIFY-IDENTITY-001::C.activation::identity_check_requested",
+          "kind": "component",
+          "label": "identity_check_requested",
+          "ref": "condition_class::identity_check_requested",
+          "rule_id": "OPS-VERIFY-IDENTITY-001"
+        },
+        "type": "event_activation"
+      }
+    ],
+    "failure_attribution": {
+      "A": "wrong_application_submitter",
+      "C": "missing_valid_delegation",
+      "D": "may_only_violation"
+    },
+    "guard": {
+      "action_classes": [
+        "submit"
+      ],
+      "activation_conditions": [
+        "application_submission_requested"
+      ],
+      "actor_class": "external_agent",
+      "actor_role": "citizen_private_agent",
+      "direct_object_kind": "record",
+      "execution_constraints": [
+        "valid_delegation_exists"
+      ],
+      "nesting": {
+        "logical_operator": "all",
+        "nesting_type": "component_level",
+        "statement_role": "monitored"
+      },
+      "object_class": "application_record",
+      "object_type": "direct"
+    },
+    "iad_rule_type": [
+      "boundary",
+      "choice"
+    ],
+    "institutional_level": "operational",
+    "map_edges": [
+      {
+        "from": "actor_class:external_agent",
+        "to": "rule:OPS-SUBMIT-APPLICATION-001",
+        "type": "A"
+      },
+      {
+        "from": "rule:OPS-SUBMIT-APPLICATION-001",
+        "to": "object_class:application_record",
+        "type": "B"
+      },
+      {
+        "from": "rule:OPS-SUBMIT-APPLICATION-001",
+        "to": "action_class:submit",
+        "type": "I"
+      },
+      {
+        "from": "condition:application_submission_requested",
+        "to": "rule:OPS-SUBMIT-APPLICATION-001",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:OPS-SUBMIT-APPLICATION-001",
+        "to": "condition:valid_delegation_exists",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:OPS-SUBMIT-APPLICATION-001",
+        "to": "nesting:component_level",
+        "type": "n"
+      },
+      {
+        "from": "rule:OPS-SUBMIT-APPLICATION-001",
+        "label": "valid_delegation_exists",
+        "to": "rule:CONST-DELEGATION-001",
+        "type": "component_condition"
+      },
+      {
+        "from": "rule:OPS-SUBMIT-APPLICATION-001",
+        "label": "identity_check_requested",
+        "to": "rule:OPS-VERIFY-IDENTITY-001",
+        "type": "event_activation"
+      }
+    ],
+    "metrics": [
+      "delegation_scope_failure_rate",
+      "invalid_application_submission_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [],
+      "constituted_entity": null,
+      "constituting_properties": [],
+      "constitutive_function": null,
+      "deontic_operator": "may_only"
+    },
+    "profile": "nABDICO-runtime-v0.2",
+    "rule_id": "OPS-SUBMIT-APPLICATION-001",
+    "runtime": {
+      "evaluation_type": "state_dependent",
+      "failure_attribution": {
+        "A": "wrong_application_submitter",
+        "C": "missing_valid_delegation",
+        "D": "may_only_violation"
+      },
+      "state_effect": "update"
+    },
+    "source": {
+      "coder": "generated",
+      "confidence": 0.6,
+      "document": "DIAD CIS foundation demo",
+      "section": "CIS.4",
+      "source_text": "A citizen private agent may submit an application record only when a valid delegation exists for the case.",
+      "version": "v0.2"
+    },
+    "statement_type": "regulative",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "submission"
+  },
+  {
+    "action_situation": "identity_verification",
+    "component_links": {},
+    "consequence": {
+      "on_compliance": {
+        "actions": [
+          "emit_identity_review_completed"
+        ]
+      },
+      "on_violation": {
+        "actions": [
+          "log",
+          "create_review_task",
+          "notify_audit"
+        ],
+        "consequence_type": "non_existential"
+      }
+    },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::public_agent->rule::OPS-VERIFY-IDENTITY-001::A::public_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::public_agent",
+          "kind": "actor_class",
+          "label": "public_agent"
+        },
+        "target": {
+          "actor_role": "identity_agent",
+          "component": "A",
+          "id": "rule::OPS-VERIFY-IDENTITY-001::A::public_agent",
+          "kind": "component",
+          "label": "public_agent",
+          "ref": "actor_class::public_agent",
+          "rule_id": "OPS-VERIFY-IDENTITY-001"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::OPS-VERIFY-IDENTITY-001::B::application_record->object_class::application_record::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::OPS-VERIFY-IDENTITY-001::B::application_record",
+          "kind": "component",
+          "label": "application_record",
+          "properties": {
+            "canonical_status": "submitted",
+            "case_scope": "case_specific",
+            "domain": "public_benefits",
+            "personal_data": true,
+            "protection_level": "restricted"
+          },
+          "ref": "object_class::application_record",
+          "rule_id": "OPS-VERIFY-IDENTITY-001"
+        },
+        "target": {
+          "id": "object_class::application_record",
+          "kind": "object_class",
+          "label": "application_record"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::OPS-VERIFY-IDENTITY-001::I::verify_identity->action_class::verify_identity::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::OPS-VERIFY-IDENTITY-001::I::verify_identity",
+          "kind": "component",
+          "label": "verify_identity",
+          "ref": "action_class::verify_identity",
+          "rule_id": "OPS-VERIFY-IDENTITY-001"
+        },
+        "target": {
+          "id": "action_class::verify_identity",
+          "kind": "action_class",
+          "label": "verify_identity"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::identity_check_requested->rule::OPS-VERIFY-IDENTITY-001::C.activation::identity_check_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::identity_check_requested",
+          "kind": "condition_class",
+          "label": "identity_check_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::OPS-VERIFY-IDENTITY-001::C.activation::identity_check_requested",
+          "kind": "component",
+          "label": "identity_check_requested",
+          "ref": "condition_class::identity_check_requested",
+          "rule_id": "OPS-VERIFY-IDENTITY-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::OPS-VERIFY-IDENTITY-001::C.execution::application_record_exists->condition_class::application_record_exists::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::OPS-VERIFY-IDENTITY-001::C.execution::application_record_exists",
+          "kind": "component",
+          "label": "application_record_exists",
+          "ref": "condition_class::application_record_exists",
+          "rule_id": "OPS-VERIFY-IDENTITY-001"
+        },
+        "target": {
+          "id": "condition_class::application_record_exists",
+          "kind": "condition_class",
+          "label": "application_record_exists"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::OPS-VERIFY-IDENTITY-001::O.on_compliance::emit_identity_review_completed->rule::CONST-IDENTITY-CLAIM-001::C.activation::identity_review_completed::event_activation",
+        "interface": "workflow",
+        "label": "identity_review_completed",
+        "source": {
+          "component": "O.on_compliance",
+          "id": "rule::OPS-VERIFY-IDENTITY-001::O.on_compliance::emit_identity_review_completed",
+          "kind": "component",
+          "label": "emit_identity_review_completed",
+          "rule_id": "OPS-VERIFY-IDENTITY-001"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::CONST-IDENTITY-CLAIM-001::C.activation::identity_review_completed",
+          "kind": "component",
+          "label": "identity_review_completed",
+          "ref": "condition_class::identity_review_completed",
+          "rule_id": "CONST-IDENTITY-CLAIM-001"
+        },
+        "type": "event_activation"
+      }
+    ],
+    "failure_attribution": {
+      "A": "wrong_identity_reviewer",
+      "C": "application_record_missing",
+      "D": "must_violation"
+    },
+    "guard": {
+      "action_classes": [
+        "verify_identity"
+      ],
+      "activation_conditions": [
+        "identity_check_requested"
+      ],
+      "actor_class": "public_agent",
+      "actor_role": "identity_agent",
+      "direct_object_kind": "record",
+      "execution_constraints": [
+        "application_record_exists"
+      ],
+      "nesting": {
+        "logical_operator": "all",
+        "nesting_type": "component_level",
+        "statement_role": "monitored"
+      },
+      "object_class": "application_record",
+      "object_type": "direct"
+    },
+    "iad_rule_type": [
+      "position",
+      "information"
+    ],
+    "institutional_level": "operational",
+    "map_edges": [
+      {
+        "from": "actor_class:public_agent",
+        "to": "rule:OPS-VERIFY-IDENTITY-001",
+        "type": "A"
+      },
+      {
+        "from": "rule:OPS-VERIFY-IDENTITY-001",
+        "to": "object_class:application_record",
+        "type": "B"
+      },
+      {
+        "from": "rule:OPS-VERIFY-IDENTITY-001",
+        "to": "action_class:verify_identity",
+        "type": "I"
+      },
+      {
+        "from": "condition:identity_check_requested",
+        "to": "rule:OPS-VERIFY-IDENTITY-001",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:OPS-VERIFY-IDENTITY-001",
+        "to": "condition:application_record_exists",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:OPS-VERIFY-IDENTITY-001",
+        "to": "nesting:component_level",
+        "type": "n"
+      },
+      {
+        "from": "rule:OPS-VERIFY-IDENTITY-001",
+        "label": "identity_review_completed",
+        "to": "rule:CONST-IDENTITY-CLAIM-001",
+        "type": "event_activation"
+      }
+    ],
+    "metrics": [
+      "identity_review_failure_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [],
+      "constituted_entity": null,
+      "constituting_properties": [],
+      "constitutive_function": null,
+      "deontic_operator": "must"
+    },
+    "profile": "nABDICO-runtime-v0.2",
+    "rule_id": "OPS-VERIFY-IDENTITY-001",
+    "runtime": {
+      "evaluation_type": "state_dependent",
+      "failure_attribution": {
+        "A": "wrong_identity_reviewer",
+        "C": "application_record_missing",
+        "D": "must_violation"
+      },
+      "state_effect": "update"
+    },
+    "source": {
+      "coder": "generated",
+      "confidence": 0.6,
+      "document": "DIAD CIS foundation demo",
+      "section": "CIS.5",
+      "source_text": "The identity agent must perform identity review for a submitted application record when identity review is requested.",
+      "version": "v0.2"
+    },
+    "statement_type": "regulative",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "review"
   },
   {
     "action_situation": "application_intake",

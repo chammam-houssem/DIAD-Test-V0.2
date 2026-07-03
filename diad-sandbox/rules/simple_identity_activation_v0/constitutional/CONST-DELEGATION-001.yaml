@@ -1,0 +1,38 @@
+rule_id: CONST-DELEGATION-001
+statement_type: constitutive
+profile: nABDICO-runtime-v0.2
+source:
+  document: DIAD CIS foundation demo
+  section: "CIS.2"
+  source_text: "A valid delegation exists only when the principal identity is verified, consent is present for the case, the delegation scope is declared, and the delegation has not expired."
+  coder: generated
+  confidence: 0.6
+  version: v0.2
+institutional_level: constitutional
+action_situation: delegation
+workflow_stage: authority_check
+iad_rule_type: [boundary, position]
+mechanism_type: [compliance]
+n: { nesting_type: component_level, logical_operator: all, statement_role: supporting }
+constituted_entity:
+  entity_type: valid_delegation
+constitutive_function: exists_as_valid_delegation
+constituting_properties:
+  - principal_identity_verified
+  - consent_present_for_case
+  - delegation_scope_declared
+  - delegation_not_expired
+constituted_conditions:
+  - valid_delegation_exists
+C:
+  activation_conditions: [delegation_check_requested]
+  execution_constraints: [all_constituting_properties_must_precede_delegation]
+O:
+  on_nonfulfillment:
+    consequence_type: existential
+    effect: delegation_is_invalid
+runtime:
+  evaluation_type: state_dependent
+  state_effect: invalidate
+  canonical_state_effect: invalidate_delegation_if_properties_missing
+metrics: [delegation_validity_failure_rate]

@@ -3,6 +3,46 @@
 Every touch to `nabdico/` core, `rules/`, `vocab/`, or `registries/` is recorded
 here with what changed, why, and whether it is additive or semantics-modifying.
 
+## 2026-07-03 — CIS foundation fixture and grouped condition vocabulary
+
+### profile/ — additive CIS profile
+
+- Added `nABDICO-runtime-v0.2` as an additive draft profile for CIS-oriented
+  examples. Existing v0.1 rules remain valid and unchanged.
+
+### vocab/ — grouped condition vocabulary, flattened by resolver
+
+- `condition_classes.yaml` now groups entries as `facts`, `predicates`, and
+  `events`, while `nabdico.frontend.resolve.load_vocab()` flattens grouped or
+  legacy list-style vocab into the same internal `set[str]`.
+- Added CIS fixture labels including `valid_identity_claim_exists`,
+  `valid_delegation_exists`, `active_application_exists`, identity/delegation
+  predicates, and approval/activation events.
+- Added `approve_assistance` to `action_classes`.
+
+### rules/simple_identity_activation_v0/ — semantics-modifying replacement
+
+- Replaced the former three-rule `DEMO-*` event-chain fixture with a seven-rule
+  CIS foundation corpus:
+  `CONST-IDENTITY-CLAIM-001`, `CONST-DELEGATION-001`,
+  `CONST-ACTIVE-APPLICATION-001`, `OPS-SUBMIT-APPLICATION-001`,
+  `OPS-VERIFY-IDENTITY-001`, `OPS-ACTIVATE-APPLICATION-001`, and
+  `OPS-APPROVE-ASSISTANCE-001`.
+- The new fixture makes identity, delegation, and active application first-class
+  constitutive facts, and operational rules reference those facts through
+  registry-gated `component_condition` links instead of restating predicate
+  bundles.
+
+### tests/map — regenerated outputs and locked CIS links
+
+- Scenario count is now 24 rules whole-sandbox and 7 rules for
+  `simple_identity_activation_v0`.
+- Added tests for grouped vocab flattening and CIS fact links:
+  submit → delegation, activation → identity claim, approval → active
+  application, and active application → identity claim.
+- Regenerated `tests/golden/*.json` and `map/src/data/{rules,graph,views}.json`;
+  the mapper view is now named "CIS Foundation - Identity and Application Flow".
+
 ## 2026-07-03 — Repository cleanup: scenario-scoped rule sets, test selector, INA reference removed
 
 **No rule content, vocab entry, or IR field changed.** Every rule-file change

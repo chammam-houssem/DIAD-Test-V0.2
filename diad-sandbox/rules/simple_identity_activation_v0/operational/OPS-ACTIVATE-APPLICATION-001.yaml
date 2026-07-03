@@ -1,0 +1,46 @@
+rule_id: OPS-ACTIVATE-APPLICATION-001
+statement_type: regulative
+profile: nABDICO-runtime-v0.2
+source:
+  document: DIAD CIS foundation demo
+  section: "CIS.6"
+  source_text: "The verification agent may activate an application record only when a valid identity claim exists and the application is submitted."
+  coder: generated
+  confidence: 0.6
+  version: v0.2
+institutional_level: operational
+action_situation: application_activation
+workflow_stage: activation
+iad_rule_type: [choice, position]
+mechanism_type: [compliance, consequence]
+n: { nesting_type: component_level, logical_operator: all, statement_role: monitored }
+A: { actor_class: public_agent, actor_role: verification_agent }
+B:
+  object_class: application_record
+  object_type: direct
+  direct_object_kind: record
+  properties:
+    protection_level: restricted
+    domain: public_benefits
+    case_scope: case_specific
+    canonical_status: active
+    personal_data: true
+D: { operator: may_only }
+I: { action_class: [activate_application] }
+C:
+  activation_conditions: [identity_review_completed]
+  execution_constraints: [valid_identity_claim_exists, application_status_submitted]
+O:
+  on_compliance:
+    actions: [emit_application_activation_requested]
+  on_violation:
+    consequence_type: non_existential
+    actions: [block, log, request_clarification]
+runtime:
+  evaluation_type: state_dependent
+  state_effect: update
+  failure_attribution:
+    A: wrong_activation_agent
+    C: missing_valid_identity_claim
+    D: may_only_violation
+metrics: [application_activation_validity_failure_rate]

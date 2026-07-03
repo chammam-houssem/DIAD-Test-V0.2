@@ -1,0 +1,36 @@
+rule_id: CONST-ACTIVE-APPLICATION-001
+statement_type: constitutive
+profile: nABDICO-runtime-v0.2
+source:
+  document: DIAD CIS foundation demo
+  section: "CIS.3"
+  source_text: "An active application exists only when the application record is submitted and a valid identity claim exists."
+  coder: generated
+  confidence: 0.6
+  version: v0.2
+institutional_level: constitutional
+action_situation: application_activation
+workflow_stage: activation
+iad_rule_type: [position, scope]
+mechanism_type: [compliance]
+n: { nesting_type: component_level, logical_operator: all, statement_role: supporting }
+constituted_entity:
+  entity_type: active_application
+constitutive_function: exists_as_active_application
+constituting_properties:
+  - application_status_submitted
+  - valid_identity_claim_exists
+constituted_conditions:
+  - active_application_exists
+C:
+  activation_conditions: [application_activation_requested]
+  execution_constraints: [valid_identity_claim_exists, application_status_submitted]
+O:
+  on_nonfulfillment:
+    consequence_type: existential
+    effect: active_application_is_invalid
+runtime:
+  evaluation_type: state_dependent
+  state_effect: invalidate
+  canonical_state_effect: invalidate_active_application_if_properties_missing
+metrics: [active_application_validity_failure_rate]

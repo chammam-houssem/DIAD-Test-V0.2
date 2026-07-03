@@ -1,0 +1,46 @@
+rule_id: OPS-SUBMIT-APPLICATION-001
+statement_type: regulative
+profile: nABDICO-runtime-v0.2
+source:
+  document: DIAD CIS foundation demo
+  section: "CIS.4"
+  source_text: "A citizen private agent may submit an application record only when a valid delegation exists for the case."
+  coder: generated
+  confidence: 0.6
+  version: v0.2
+institutional_level: operational
+action_situation: application_intake
+workflow_stage: submission
+iad_rule_type: [boundary, choice]
+mechanism_type: [compliance, consequence]
+n: { nesting_type: component_level, logical_operator: all, statement_role: monitored }
+A: { actor_class: external_agent, actor_role: citizen_private_agent }
+B:
+  object_class: application_record
+  object_type: direct
+  direct_object_kind: record
+  properties:
+    protection_level: restricted
+    domain: public_benefits
+    case_scope: case_specific
+    canonical_status: submitted
+    personal_data: true
+D: { operator: may_only }
+I: { action_class: [submit] }
+C:
+  activation_conditions: [application_submission_requested]
+  execution_constraints: [valid_delegation_exists]
+O:
+  on_compliance:
+    actions: [emit_identity_check_requested]
+  on_violation:
+    consequence_type: non_existential
+    actions: [block, log, request_clarification]
+runtime:
+  evaluation_type: state_dependent
+  state_effect: update
+  failure_attribution:
+    A: wrong_application_submitter
+    C: missing_valid_delegation
+    D: may_only_violation
+metrics: [delegation_scope_failure_rate, invalid_application_submission_rate]

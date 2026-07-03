@@ -1,0 +1,37 @@
+rule_id: CONST-IDENTITY-CLAIM-001
+statement_type: constitutive
+profile: nABDICO-runtime-v0.2
+source:
+  document: DIAD CIS foundation demo
+  section: "CIS.1"
+  source_text: "A valid identity claim exists only when identity evidence is present, the evidence matches the applicant, and the identity review was performed by the identity agent."
+  coder: generated
+  confidence: 0.6
+  version: v0.2
+institutional_level: constitutional
+action_situation: identity_verification
+workflow_stage: identity_claim
+iad_rule_type: [position, boundary]
+mechanism_type: [compliance]
+n: { nesting_type: component_level, logical_operator: all, statement_role: supporting }
+constituted_entity:
+  entity_type: valid_identity_claim
+constitutive_function: exists_as_valid_identity_claim
+constituting_properties:
+  - identity_evidence_present
+  - identity_evidence_matches_applicant
+  - identity_check_performed_by_identity_agent
+constituted_conditions:
+  - valid_identity_claim_exists
+C:
+  activation_conditions: [identity_review_completed]
+  execution_constraints: [all_constituting_properties_must_precede_identity_claim]
+O:
+  on_nonfulfillment:
+    consequence_type: existential
+    effect: identity_claim_is_invalid
+runtime:
+  evaluation_type: state_dependent
+  state_effect: invalidate
+  canonical_state_effect: invalidate_identity_claim_if_properties_missing
+metrics: [identity_claim_validity_failure_rate]

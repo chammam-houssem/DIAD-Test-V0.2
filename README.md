@@ -9,9 +9,9 @@ renders them in the mapper. It is **not** a test agent.
 - **`agent.md`** is the skill/manual (grammar, procedure, rule format, open
   decisions) — read it first.
 - **`nabdico/`** is the working compiler: YAML → AST → resolve → typecheck →
-  IR, with a CLI (`nabdico check|compile|graph`) and 30 passing tests
+  IR, with a CLI (`nabdico check|compile|graph`) and 32 passing tests
   (`pytest`).
-- **`diad-sandbox/`** is the data: a 20-rule corpus split into
+- **`diad-sandbox/`** is the data: a 24-rule corpus split into
   **scenario-scoped rule sets** under `diad-sandbox/rules/<scenario>/` (see
   below), controlled vocabularies, registries, and view manifests.
 - **`map/`** is a Vite/React app with three read-only React Flow viewers over
@@ -49,7 +49,7 @@ constitutional/operational subfolders:
 ```text
 diad-sandbox/rules/
   public_benefits_v0/              (11 rules: 3 constitutional + 8 PBE)
-  simple_identity_activation_v0/   (3 rules)
+  simple_identity_activation_v0/   (7 rules: 3 constitutional + 4 operational)
   document_disclosure_v0/          (6 rules: 2 constitutional + 4 operational)
 ```
 

@@ -1,9 +1,9 @@
 // App.jsx
 // Three viewers over the same compiled data, switchable from the top bar:
-//   - Component Network: every component is a node (full relation graph).
+//   - System Network: CIS-style roles, objects, and reusable coding modules.
 //   - Component Level Network: each rule is one statement box (simpler view).
 //   - Nested Statement Network: statement containers with component children.
-// The committed data (rules.json/graph.json) is always the FULL 20-rule
+// The committed data (rules.json/graph.json) is always the full compiled
 // library; there is no per-demo regen anymore. A "Test structure" selector in
 // the top bar (populated from views.json, an index of diad-sandbox/views/*.yaml
 // manifests plus a synthetic "Full Rule Library" entry) filters the full
@@ -13,16 +13,13 @@ import { useMemo, useState } from "react";
 import allRules from "./data/rules.json";
 import views from "./data/views.json";
 import graph from "./data/graph.json";
-import { transform } from "./lib/transform.js";
 import { filterGraph } from "./lib/filterGraph.js";
-import RuleList from "./components/RuleList.jsx";
-import RuleGraph from "./components/RuleGraph.jsx";
+import SystemNetwork from "./components/SystemNetwork.jsx";
 import StatementGraph from "./components/StatementGraph.jsx";
 import NestedGraph from "./components/NestedGraph.jsx";
-import EdgeLegend from "./components/EdgeLegend.jsx";
 
 const VIEWS = [
-  { id: "network", label: "Component Network" },
+  { id: "network", label: "System Network" },
   { id: "component", label: "Component Level Network" },
   { id: "nested", label: "Nested Statement Network" },
 ];
@@ -33,7 +30,6 @@ const testStructureKey = (v) => (v.view_id == null ? "__full__" : v.view_id);
 
 export default function App() {
   const [view, setView] = useState("network"); // active viewer tab
-  const [selectedRuleId, setSelectedRuleId] = useState(null);
   const [structureKey, setStructureKey] = useState(testStructureKey(views[0]));
 
   const testStructure = useMemo(
@@ -56,8 +52,6 @@ export default function App() {
     [wantedRuleIds],
   );
 
-  const { nodes, edges } = useMemo(() => transform(rules), [rules]);
-
   return (
     <div className="app">
       <header className="topbar">
@@ -76,7 +70,6 @@ export default function App() {
             value={structureKey}
             onChange={(e) => {
               setStructureKey(e.target.value);
-              setSelectedRuleId(null);
             }}
           >
             {views.map((v) => (
@@ -101,26 +94,11 @@ export default function App() {
 
       <div className="app__body">
         {view === "network" ? (
-          <>
-            <RuleList
-              rules={rules}
-              selectedRuleId={selectedRuleId}
-              onSelect={setSelectedRuleId}
-            />
-            <main className="canvas">
-              <RuleGraph
-                rules={rules}
-                nodes={nodes}
-                edges={edges}
-                selectedRuleId={selectedRuleId}
-              />
-              <EdgeLegend />
-            </main>
-          </>
+          <SystemNetwork rules={rules} />
         ) : view === "component" ? (
           <StatementGraph rules={rules} />
         ) : (
-          <NestedGraph graph={filteredGraph} />
+          <NestedGraph graph={filteredGraph} layoutKey={structureKey} />
         )}
       </div>
     </div>

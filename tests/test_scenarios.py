@@ -23,12 +23,16 @@ def test_document_disclosure_scenario_compiles_exactly_its_six_rules():
     }
 
 
-def test_simple_identity_activation_scenario_compiles_exactly_its_three_rules():
+def test_simple_identity_activation_scenario_compiles_exactly_its_cis_foundation_rules():
     rules = compile_sandbox(SANDBOX, scenario="simple_identity_activation_v0")
     assert {rule.rule_id for rule in rules} == {
-        "DEMO-VERIFY-IDENTITY-001",
-        "DEMO-ACTIVATE-APPLICATION-001",
-        "DEMO-APPROVE-BENEFIT-001",
+        "CONST-ACTIVE-APPLICATION-001",
+        "CONST-DELEGATION-001",
+        "CONST-IDENTITY-CLAIM-001",
+        "OPS-ACTIVATE-APPLICATION-001",
+        "OPS-APPROVE-ASSISTANCE-001",
+        "OPS-SUBMIT-APPLICATION-001",
+        "OPS-VERIFY-IDENTITY-001",
     }
 
 
@@ -75,4 +79,4 @@ def test_scoped_compile_produces_no_cross_scenario_edges():
 
 def test_whole_sandbox_compile_default_behavior_is_unchanged():
     rules = compile_sandbox(SANDBOX)
-    assert len(rules) == 20
+    assert len(rules) == 24

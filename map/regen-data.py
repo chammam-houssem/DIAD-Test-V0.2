@@ -15,7 +15,7 @@ it as clean UTF-8, regardless of shell.
     npm run regen-data              # from inside map/
 
 The compiler always runs over the whole sandbox. The committed data is always
-the full 20-rule library — there is no per-demo regen anymore. `views.json` is
+the full compiled rule library — there is no per-demo regen anymore. `views.json` is
 an index of `diad-sandbox/views/*.yaml` manifests plus a synthetic "Full Rule
 Library" entry; the running app (App.jsx) reads that index and filters the
 full library client-side when the user picks a test structure from the
