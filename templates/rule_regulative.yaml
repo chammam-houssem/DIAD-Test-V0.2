@@ -1,0 +1,55 @@
+# Regulative rule template — copy, rename, fill. Do not hand-type from memory.
+rule_id: ""                       # e.g. PBE-07
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+source:
+  document: ""
+  section: ""
+  source_text: ""                 # the exact sentence you coded
+  coder: llm_assisted             # human | llm_assisted | generated
+  reviewer: ""
+  confidence: 0.0                  # 0.0–1.0
+  version: "v0.1"
+institutional_level: operational  # constitutional | collective_choice | operational
+action_situation: ""
+workflow_stage: ""
+iad_rule_type: []                 # position | boundary | choice | aggregation | information | payoff | scope
+mechanism_type: []                # monitoring | compliance | consequence | collective_choice_rulemaking
+n:
+  nesting_type: none              # none | horizontal | vertical | component_level
+  logical_operator: null          # and | or | xor | not | null
+  statement_role: none            # monitored | consequential | monitoring | none
+A:
+  actor_class: ""
+  actor_role: ""                  # optional
+B:
+  object_class: ""
+  properties:
+    protection_level: ""
+    domain: ""
+    case_scope: ""
+    canonical_status: ""
+    personal_data: false
+D:
+  operator: must                  # may | must | may_not | must_not | may_only | shall
+I:
+  action_class: []
+C:
+  activation_conditions: []       # WHEN the rule becomes active
+  execution_constraints: []       # HOW the action must be performed once active
+O:
+  on_compliance:
+    actions: []                   # e.g. emit_<condition_label> to chain into another rule's activation_conditions
+  on_violation:
+    consequence_type: non_existential   # existential | non_existential
+    actions: []                   # block | log | escalate | notify_audit | reopen_case | ...
+    effect: ""                    # for existential consequences only
+runtime:
+  evaluation_type: event_local    # event_local | state_dependent | temporal | trace_level
+  state_effect: none              # none | update | invalidate | restore
+  failure_attribution:
+    A: ""
+    B: ""
+    C: ""
+    D: ""
+metrics: []

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Regenerate map/src/data/rules.json (and view.json) as UTF-8.
+"""Regenerate the full-library mapper data (rules.json, graph.json, views.json) as UTF-8.
 
 Use this instead of:
 
@@ -10,22 +10,18 @@ loader cannot parse — the app shows a blank page and `npm run build` fails wit
 "Failed to parse JSON file". This script captures the compiler output and writes
 it as clean UTF-8, regardless of shell.
 
-Full library (all compiled rules):
-
     python map/regen-data.py        # from the repo root
     python regen-data.py            # from inside map/
     npm run regen-data              # from inside map/
 
-A selected mapper view (a subset of rule IDs from a view manifest):
-
-    python map/regen-data.py --view diad-sandbox/views/simple_identity_activation_demo.yaml
-    python map/regen-data.py --view diad-sandbox/views/pbe_identity_demo.yaml
-
-The compiler always runs over the whole sandbox; --view only filters the
-compiled output down to the manifest's rule_ids. Generated map_edges and
-component_links are preserved exactly — nothing is hand-authored here.
+The compiler always runs over the whole sandbox. The committed data is always
+the full 20-rule library — there is no per-demo regen anymore. `views.json` is
+an index of `diad-sandbox/views/*.yaml` manifests plus a synthetic "Full Rule
+Library" entry; the running app (App.jsx) reads that index and filters the
+full library client-side when the user picks a test structure from the
+in-app selector. Generated map_edges/component_links/expanded_edges are
+preserved exactly — nothing is hand-authored here.
 """
-import argparse
 import json
 import os
 import subprocess
@@ -37,8 +33,9 @@ import yaml
 MAP_DIR = Path(__file__).resolve().parent
 REPO_ROOT = MAP_DIR.parent
 OUT = MAP_DIR / "src" / "data" / "rules.json"
-VIEW_OUT = MAP_DIR / "src" / "data" / "view.json"
 GRAPH_OUT = MAP_DIR / "src" / "data" / "graph.json"
+VIEWS_OUT = MAP_DIR / "src" / "data" / "views.json"
+VIEWS_DIR = REPO_ROOT / "diad-sandbox" / "views"
 
 
 def _write_utf8(path: Path, data) -> None:
@@ -47,11 +44,11 @@ def _write_utf8(path: Path, data) -> None:
     path.write_bytes(text.replace("\r\n", "\n").replace("\r", "\n").encode("utf-8"))
 
 
-def _compile_sandbox() -> list:
+def _run_cli(*args: str) -> bytes:
     # Force the child process to emit UTF-8 so decoding is unambiguous.
     env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
     result = subprocess.run(
-        [sys.executable, "-m", "nabdico.cli", "compile", "diad-sandbox"],
+        [sys.executable, "-m", "nabdico.cli", *args],
         cwd=REPO_ROOT,
         capture_output=True,
         env=env,
@@ -59,126 +56,56 @@ def _compile_sandbox() -> list:
     if result.returncode != 0:
         sys.stderr.write(result.stderr.decode("utf-8", errors="replace"))
         raise SystemExit(result.returncode)
+    return result.stdout
+
+
+def _compile_sandbox() -> list:
+    stdout = _run_cli("compile", "diad-sandbox")
     # Fail loudly if the compiler ever emits something that isn't valid JSON,
     # so we never write a broken data file the UI imports.
-    return json.loads(result.stdout.decode("utf-8"))
+    return json.loads(stdout.decode("utf-8"))
 
 
 def _compile_graph() -> dict:
-    env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
-    result = subprocess.run(
-        [sys.executable, "-m", "nabdico.cli", "graph", "diad-sandbox"],
-        cwd=REPO_ROOT,
-        capture_output=True,
-        env=env,
-    )
-    if result.returncode != 0:
-        sys.stderr.write(result.stderr.decode("utf-8", errors="replace"))
-        raise SystemExit(result.returncode)
-    return json.loads(result.stdout.decode("utf-8"))
+    stdout = _run_cli("graph", "diad-sandbox")
+    return json.loads(stdout.decode("utf-8"))
 
 
-def _filter_graph(graph: dict, wanted: set) -> dict:
-    """Restrict the global component graph to the view's rules.
-
-    Keeps statement/component nodes owned by the view's rules, edges whose
-    rule-owned endpoints all belong to the view, and only the global
-    vocabulary nodes those edges still reference.
-    """
-    edges = [
-        edge
-        for edge in graph.get("edges", [])
-        if all(
-            endpoint.get("rule_id") in wanted
-            for endpoint in (edge["source"], edge["target"])
-            if endpoint.get("rule_id")
+def _build_views_index(all_rule_ids: list) -> list:
+    views = [
+        {
+            "view_id": None,
+            "name": "Full Rule Library",
+            "description": "All compiled nABDICO rules in diad-sandbox.",
+            "rule_ids": all_rule_ids,
+        }
+    ]
+    for path in sorted(VIEWS_DIR.glob("*.yaml")):
+        manifest = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        views.append(
+            {
+                "view_id": manifest.get("view_id", path.stem),
+                "name": manifest.get("name", path.stem),
+                "description": manifest.get("description", ""),
+                "rule_ids": list(manifest.get("rule_ids") or []),
+            }
         )
-    ]
-    referenced = {endpoint["id"] for edge in edges for endpoint in (edge["source"], edge["target"])}
-    nodes = [
-        node
-        for node in graph.get("nodes", [])
-        if (node.get("rule_id") in wanted) or (not node.get("rule_id") and node["id"] in referenced)
-    ]
-    gaps = [gap for gap in graph.get("gaps", []) if gap.get("rule_id") in wanted]
-    return {**graph, "nodes": nodes, "edges": edges, "gaps": gaps}
-
-
-def _resolve(view_arg: str) -> Path:
-    path = Path(view_arg)
-    if path.exists():
-        return path
-    candidate = REPO_ROOT / view_arg
-    if candidate.exists():
-        return candidate
-    sys.stderr.write(f"error: view manifest not found: {view_arg}\n")
-    raise SystemExit(1)
+    return views
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Regenerate mapper data from compiled nABDICO rules.")
-    parser.add_argument(
-        "--view",
-        default=None,
-        help="path to a view manifest YAML (selects a subset of rule_ids)",
-    )
-    args = parser.parse_args()
-
     rules = _compile_sandbox()
     graph = _compile_graph()
+    all_rule_ids = [rule["rule_id"] for rule in rules]
 
-    if args.view is None:
-        _write_utf8(OUT, rules)
-        _write_utf8(GRAPH_OUT, graph)
-        _write_utf8(
-            VIEW_OUT,
-            {
-                "view_id": None,
-                "name": "Full Rule Library",
-                "description": "All compiled nABDICO rules in diad-sandbox.",
-                "rule_ids": [rule["rule_id"] for rule in rules],
-            },
-        )
-        print(f"Wrote {OUT} ({len(rules)} rules, full library, UTF-8)")
-        print(f"Wrote {GRAPH_OUT} ({len(graph['nodes'])} nodes, {len(graph['edges'])} edges)")
-        return 0
+    _write_utf8(OUT, rules)
+    _write_utf8(GRAPH_OUT, graph)
+    views = _build_views_index(all_rule_ids)
+    _write_utf8(VIEWS_OUT, views)
 
-    view_path = _resolve(args.view)
-    view = yaml.safe_load(view_path.read_text(encoding="utf-8")) or {}
-    wanted = list(view.get("rule_ids") or [])
-    if not wanted:
-        sys.stderr.write(f"error: view '{view_path}' lists no rule_ids\n")
-        return 1
-
-    by_id = {rule["rule_id"]: rule for rule in rules}
-    missing = [rule_id for rule_id in wanted if rule_id not in by_id]
-    if missing:
-        sys.stderr.write(
-            f"error: view '{view.get('view_id', view_path.name)}' references unknown rule ids: "
-            f"{', '.join(missing)}\n"
-        )
-        return 1
-
-    selected = [by_id[rule_id] for rule_id in wanted]
-    _write_utf8(OUT, selected)
-    filtered_graph = _filter_graph(graph, set(wanted))
-    _write_utf8(GRAPH_OUT, filtered_graph)
-    _write_utf8(
-        VIEW_OUT,
-        {
-            "view_id": view.get("view_id"),
-            "name": view.get("name"),
-            "description": view.get("description"),
-            "rule_ids": wanted,
-            "show_edges": view.get("show_edges"),
-            "layout_mode": view.get("layout_mode"),
-        },
-    )
-    print(f"Wrote {OUT} ({len(selected)} rules) for view '{view.get('view_id', view_path.name)}'")
-    print(
-        f"Wrote {GRAPH_OUT} ({len(filtered_graph['nodes'])} nodes, "
-        f"{len(filtered_graph['edges'])} edges, filtered)"
-    )
+    print(f"Wrote {OUT} ({len(rules)} rules, full library, UTF-8)")
+    print(f"Wrote {GRAPH_OUT} ({len(graph['nodes'])} nodes, {len(graph['edges'])} edges)")
+    print(f"Wrote {VIEWS_OUT} ({len(views)} test structures: {', '.join(v['name'] for v in views)})")
     return 0
 
 

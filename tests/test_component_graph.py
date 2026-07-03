@@ -183,7 +183,7 @@ def test_component_graph_is_deterministic_and_matches_golden():
 def test_unregistered_condition_match_is_surfaced_as_gap_not_edge(tmp_path):
     sandbox = tmp_path / "diad-sandbox"
     shutil.copytree(SANDBOX, sandbox)
-    path = sandbox / "rules" / "constitutional" / "CONST-VALID-APPROVAL-001.yaml"
+    path = next((sandbox / "rules").glob("**/CONST-VALID-APPROVAL-001.yaml"))
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     data["constituted_conditions"].append("made_up_condition_not_in_registry")
     path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")

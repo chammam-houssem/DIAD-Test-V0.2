@@ -1,7 +1,8 @@
 # DIAD Rule Map
 
-A standalone, read-only visualization of the compiled DIAD / nABDICO rules as a
-component network (React + [React Flow](https://reactflow.dev)). No backend, no API.
+A standalone visualization of the compiled DIAD / nABDICO rules — three
+read-only React Flow viewers (React + [React Flow](https://reactflow.dev)).
+No backend, no API.
 
 ## Workflow
 
@@ -10,7 +11,7 @@ Regenerate the data the UI reads, then start the UI:
 ```powershell
 cd map
 npm install
-npm run regen-data   # writes src/data/rules.json as UTF-8 (see note below)
+npm run regen-data   # writes src/data/{rules,graph,views}.json as UTF-8 (see note below)
 npm run dev
 ```
 
@@ -18,23 +19,21 @@ npm run dev
 so run the lines separately.) Open the printed local URL (usually
 http://localhost:5173).
 
-### Mapper views (selected rule subsets)
+### Test structure selector (replaces the old per-demo regen)
 
-`npm run regen-data` (no argument) writes the **full** rule library. To render a
-small, focused demo graph instead, pass a view manifest — a list of explicit
-`rule_ids` from `diad-sandbox/views/`:
+The committed data is always the **full 20-rule library** — there is no
+per-demo regen step anymore. `npm run regen-data` writes `rules.json` (all 20
+compiled rules), `graph.json` (the full global component graph), and
+`views.json` — an index built from every `diad-sandbox/views/*.yaml` manifest
+plus a synthetic "Full Rule Library" entry.
 
-```bash
-python map/regen-data.py --view diad-sandbox/views/simple_identity_activation_demo.yaml
-python map/regen-data.py --view diad-sandbox/views/pbe_identity_demo.yaml
-python map/regen-data.py --view diad-sandbox/views/pbe_payment_demo.yaml
-python map/regen-data.py --view diad-sandbox/views/pbe_boundary_demo.yaml
-```
-
-YAML rules stay canonical; views only filter the generated mapper JSON, so the
-full 11-rule library (plus the 3-rule demo) is always preserved. The selected
-view's name/description show in the top bar. The mapper is read-only and does not
-yet evaluate event traces. See [`docs/MAPPER_VIEWS.md`](../docs/MAPPER_VIEWS.md).
+The running app reads `views.json` and renders a **"Test structure" dropdown**
+in the top bar. Picking an entry filters the full library client-side (rules
+by `rule_id` membership, the component graph via
+[`src/lib/filterGraph.js`](src/lib/filterGraph.js)) — no regen, no server
+round-trip. All three viewers respond to the selection. See
+[`docs/MAPPER_VIEWS.md`](../docs/MAPPER_VIEWS.md) for the view-manifest format
+and the full list of available test structures.
 
 ### ⚠️ Do not use `>` to generate the data on Windows PowerShell 5.1
 
@@ -52,14 +51,14 @@ there.
 
 ## What you see
 
-Two viewers, switchable from the tabs in the top bar:
+Three viewers, switchable from the tabs in the top bar:
 
 ### 1. Component Network (full relation graph)
 
-- **Left panel** — all compiled rules, each with a `statement_type` badge
-  (regulative / constitutive), `institutional_level`, `workflow_stage`,
-  `iad_rule_type` tags, and nesting metadata. Click a rule to focus its subgraph
-  (unrelated nodes/edges dim); click again to clear.
+- **Left panel** — every rule in the selected test structure, each with a
+  `statement_type` badge (regulative / constitutive), `institutional_level`,
+  `workflow_stage`, `iad_rule_type` tags, and nesting metadata. Click a rule to
+  focus its subgraph (unrelated nodes/edges dim); click again to clear.
 - **Canvas** — every grammar component is its own node. Nodes are the unique
   endpoints from each rule's `map_edges`, laid out in columns by type (actors →
   activation conditions → rules → objects/actions/execution conditions → nesting
@@ -71,22 +70,38 @@ Each rule is rendered as a single **statement box** with its grammar components
 laid out inside in institutional order (activation condition → actor → deontic →
 aim → objects, with execution constraints below). Constitutional institutions sit
 in the left column; operational rules in the right column. The only cross-box
-edges are the rule-to-rule constitutive links (`component_condition`), drawn in
-green and labelled with the condition name — so you can see at a glance which
-operational rules depend on which constitutional institutions.
+edges are the rule-to-rule constitutive links (`component_condition`, green) and
+generated emit → activation event chains (`event_activation`, sky-blue dashed).
+
+### 3. Nested Statement Network (component-level subflow)
+
+Statement containers with real, addressable **component child nodes** inside
+them (React Flow `parentId`/`extent: "parent"` subflow), built from the
+compiler's global component graph (`graph.json`). Cross-rule edges attach
+directly to the specific compiled component endpoint, not to the whole
+statement box. Files marked `canonical_status: in_progress` in their compiled
+B endpoint render **red** (`.nested-chip--wip`).
 
 ### Edge colors
 
-| Edge | Color | Meaning |
-| --- | --- | --- |
-| `A` | purple | actor → rule |
-| `B` | blue | rule → object |
-| `I` | teal | rule → action/aim |
-| `C.activation` | orange dashed | condition → rule |
-| `C.execution` | orange solid | rule → condition |
-| `component_condition` | red (labelled) | rule → rule (constitutive link) |
-| `event_activation` | sky dashed (labelled) | rule → rule (emit → activation, **symbolic**) |
-| `n` | grey thin | rule → nesting hub |
+| Edge | Color in Component Network | Color in the other two viewers | Meaning |
+| --- | --- | --- | --- |
+| `A` | purple | purple pill | actor → rule |
+| `B` | blue | blue box (red if `in_progress`) | rule → object |
+| `I` | teal | teal box | rule → action/aim |
+| `C.activation` | orange dashed | orange hex | condition → rule |
+| `C.execution` | orange solid | orange hex | rule → condition |
+| `component_condition` | **red** (labelled) | **green** (labelled) | rule → rule (constitutive link) |
+| `event_activation` | sky dashed (labelled) | sky dashed (labelled) | rule → rule (emit → activation, **symbolic**) |
+| `n` | grey thin | — | rule → nesting hub |
+
+Note the one deliberate inconsistency: `component_condition` renders **red**
+in the Component Network view (`map/src/components/edgeTypes.jsx`'s
+`EDGE_STYLE`) but **green** in the Component Level Network and Nested
+Statement Network views (`CROSS_STYLE`/`CROSS` tables in
+`statementTransform.js`/`nestedTransform.js`) — red there is reserved for the
+"file being worked on" (`canonical_status: in_progress`) styling instead, so
+the two color vocabularies were kept separate rather than overloading red.
 
 `event_activation` edges are generated by matching an `emit_<x>` on-compliance
 consequence to another rule whose activation condition is `<x>`. They are a
@@ -102,12 +117,25 @@ are invented.
 
 ## Architecture
 
-- `src/lib/transform.js` — converts `rules.json` → React Flow `{ nodes, edges }`
-  plus a deterministic layered layout and a `relatedIds` focus helper.
-- `src/components/nodeTypes.jsx` / `edgeTypes.jsx` — per-type node styles and the
-  edge color vocabulary.
-- `src/components/RuleList.jsx` / `RuleGraph.jsx` — the two panels.
-- `src/App.jsx` — wiring (`useState` only; no state-management library).
+- `regen-data.py` — compiles the whole sandbox once, writes the full library
+  (`rules.json`, `graph.json`) plus the `views.json` index. Never hand-edit
+  these three files.
+- `src/lib/transform.js` — converts a (possibly filtered) rules array → React
+  Flow `{ nodes, edges }` for the Component Network view, plus a deterministic
+  layered layout and a `relatedIds` focus helper.
+- `src/lib/statementTransform.js` — Component Level Network transform.
+- `src/lib/nestedTransform.js` — Nested Statement Network transform, built
+  from `graph.json`.
+- `src/lib/filterGraph.js` — restricts `graph.json` to a selected test
+  structure's rules (JS port of the filtering logic that used to live
+  server-side in `regen-data.py`).
+- `src/components/nodeTypes.jsx` / `edgeTypes.jsx` — per-type node styles and
+  the Component Network edge color vocabulary.
+- `src/components/RuleList.jsx` / `RuleGraph.jsx` — the two Component Network panels.
+- `src/App.jsx` — wiring: active viewer tab, selected rule, and the active
+  test structure (`useState` only; no state-management library).
 
-The data is the only coupling to Phase 1 — regenerate `rules.json` whenever the
-rules in `diad-sandbox/` change.
+The data is the only coupling to Phase 1 — regenerate with `npm run regen-data`
+whenever the rules in `diad-sandbox/` change. See
+[`SOURCES.md`](SOURCES.md) for what this mapper adapted from the INA Mapper
+reference project.

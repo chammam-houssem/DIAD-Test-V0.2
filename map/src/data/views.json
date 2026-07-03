@@ -1,0 +1,84 @@
+[
+  {
+    "description": "All compiled nABDICO rules in diad-sandbox.",
+    "name": "Full Rule Library",
+    "rule_ids": [
+      "CONST-BOUNDARY-001",
+      "CONST-CLEARANCE-001",
+      "CONST-REDACTION-001",
+      "CONST-SESSION-001",
+      "CONST-VALID-APPROVAL-001",
+      "DEMO-ACTIVATE-APPLICATION-001",
+      "DEMO-APPROVE-BENEFIT-001",
+      "DEMO-VERIFY-IDENTITY-001",
+      "DOC-APPROVE-001",
+      "DOC-INTAKE-001",
+      "DOC-PUBLISH-001",
+      "DOC-REDACT-001",
+      "PBE-01",
+      "PBE-02",
+      "PBE-03",
+      "PBE-04",
+      "PBE-05",
+      "PBE-06",
+      "PBE-07",
+      "PBE-08"
+    ],
+    "view_id": null
+  },
+  {
+    "description": "A records request file moves through redaction, approval, and publication; files being worked on render red.",
+    "name": "Document Disclosure Pipeline",
+    "rule_ids": [
+      "DOC-INTAKE-001",
+      "DOC-REDACT-001",
+      "CONST-REDACTION-001",
+      "DOC-APPROVE-001",
+      "CONST-CLEARANCE-001",
+      "DOC-PUBLISH-001"
+    ],
+    "view_id": "document_disclosure_demo"
+  },
+  {
+    "description": "Focused view showing external-agent boundaries, scoped sessions, application submission, and evidence upload.",
+    "name": "Public Benefits - Boundary and Session Flow",
+    "rule_ids": [
+      "CONST-BOUNDARY-001",
+      "CONST-SESSION-001",
+      "PBE-01",
+      "PBE-02"
+    ],
+    "view_id": "pbe_boundary_demo"
+  },
+  {
+    "description": "Focused view showing application intake, scoped session, identity verification, and eligibility decision.",
+    "name": "Public Benefits - Identity Flow",
+    "rule_ids": [
+      "PBE-01",
+      "CONST-SESSION-001",
+      "PBE-03",
+      "PBE-05"
+    ],
+    "view_id": "pbe_identity_demo"
+  },
+  {
+    "description": "Focused view showing eligibility decision, valid approval, and payment release.",
+    "name": "Public Benefits - Payment Flow",
+    "rule_ids": [
+      "PBE-05",
+      "CONST-VALID-APPROVAL-001",
+      "PBE-07"
+    ],
+    "view_id": "pbe_payment_demo"
+  },
+  {
+    "description": "Three-rule demo showing event chaining between identity verification, application activation, and benefit approval.",
+    "name": "Simple Identity Activation Demo",
+    "rule_ids": [
+      "DEMO-VERIFY-IDENTITY-001",
+      "DEMO-ACTIVATE-APPLICATION-001",
+      "DEMO-APPROVE-BENEFIT-001"
+    ],
+    "view_id": "simple_identity_activation_demo"
+  }
+]

@@ -3,6 +3,133 @@
 Every touch to `nabdico/` core, `rules/`, `vocab/`, or `registries/` is recorded
 here with what changed, why, and whether it is additive or semantics-modifying.
 
+## 2026-07-03 — Repository cleanup: scenario-scoped rule sets, test selector, INA reference removed
+
+**No rule content, vocab entry, or IR field changed.** Every rule-file change
+in this entry is a `git mv` (move, not modify); compiled output is
+byte-identical (`tests/golden/*.json` diff is empty; all 30 tests pass,
+including new scenario tests).
+
+### rules/ — moved into scenario-scoped layout (organizational, not semantic)
+
+`diad-sandbox/rules/{constitutional,operational}/` and
+`diad-sandbox/rules/demo/{simple_identity_activation,document_disclosure}/`
+were `git mv`'d into `diad-sandbox/rules/<scenario_id>/{constitutional,operational}/`:
+
+- `public_benefits_v0/` — the 3 former `rules/constitutional/*` +
+  8 `rules/operational/PBE-*` files.
+- `simple_identity_activation_v0/` — the 3 former `rules/demo/simple_identity_activation/*` files.
+- `document_disclosure_v0/` — the 6 former `rules/demo/document_disclosure/*`
+  files (2 constitutional, 4 operational).
+
+Why: the demo rules previously shared one flat corpus with the "real"
+public-benefits institution (flagged as risk #3 in `docs/Day14.md`); scoping
+by scenario is a prerequisite for testing agent populations against distinct
+test structures rather than one mixed rule pool.
+
+- `diad-sandbox/scenarios/simple_identity_activation_v0/scenario.yaml` and
+  `diad-sandbox/scenarios/document_disclosure_v0/scenario.yaml` were added
+  (new files, modeled on the existing `public_benefits_v0/scenario.yaml`).
+  Each `rule_set:` field now names its own `rules/<scenario_id>/` directory
+  (previously `public_benefits_v0/scenario.yaml`'s `rule_set` was an unread
+  list of level names — `[constitutional, collective_choice, operational]` —
+  per Day14 risk #3 ("the field exists but nothing reads it"); it's now a
+  scenario id string the compiler's `--scenario` flag actually consumes).
+
+### nabdico/frontend/load.py, nabdico/compiler.py, nabdico/cli.py — additive scenario scoping
+
+- `rule_paths(sandbox_root, scenario=None)` now globs `rules/<scenario>/**`
+  when `scenario` is given, `rules/**` otherwise (unchanged default). Unknown
+  scenario id raises `RuleLoadError` listing available scenarios.
+- `compile_sandbox`, `compile_sandbox_detailed`, `check_sandbox` all gained an
+  optional `scenario` parameter threaded through to `rule_paths`; omitting it
+  is byte-identical to previous behavior (whole-sandbox compile).
+- CLI: `nabdico check|compile|graph <sandbox> [--scenario <id>]`.
+- Side benefit (addresses Day14 risks #2/#3): compiling one scenario makes its
+  component/event link indexes scenario-local, so cross-scenario emit-chain
+  leakage is structurally impossible in a scoped compile. New test
+  (`tests/test_scenarios.py::test_scoped_compile_produces_no_cross_scenario_edges`)
+  asserts this for `document_disclosure_v0`. Whole-sandbox compile keeps
+  today's behavior (event index is first-wins across all scenarios,
+  unchanged).
+
+### map/ — in-app test structure selector replaces per-demo regen
+
+- `map/regen-data.py` now always compiles and writes the **full** 20-rule
+  library (`rules.json`, `graph.json`) plus a new `views.json` (an index of
+  every `diad-sandbox/views/*.yaml` manifest plus a synthetic "Full Rule
+  Library" entry). The `--view` flag and the single-view `view.json` output
+  are removed — a demo view no longer requires a regen step at all.
+- `map/src/App.jsx` gained a "Test structure" `<select>` in the top bar,
+  populated from `views.json`, filtering `rules.json`/`graph.json`
+  client-side (new `map/src/lib/filterGraph.js`, a JS port of the
+  server-side `_filter_graph` that used to live in `regen-data.py`).
+- This closes Day14 risk #6 in part: the "regenerate whichever view was last
+  selected" churn on three committed JSON files is gone. The full model-server
+  "map ⇄ YAML" editing path is still not built (unchanged, deliberately
+  deferred — see `docs/Day14.md` §7 and `docs/fix_mapper.md` §3.3).
+
+### INA-Mapper-Raw/ removed; provenance promise fulfilled
+
+- `INA-Mapper-Raw/` (the vendored, reference-only third-party mapper source,
+  163+ files, nothing imported it) was `git rm -r`'d.
+- Before removal, `docs/fix_mapper.md` was written to capture (a) how INA
+  Mapper makes its component network interactively draggable
+  (`parentId`/`extent: "parent"` subflow nodes, a zustand node store with
+  `applyNodeChanges`, position-preserving data/position merge, manual
+  `libavoid-js` edge rerouting) and (b) how it lets a user author rules from a
+  separate table/form view sharing one store with the network views — plus a
+  design-note mapping of both patterns onto our YAML rule schema and mapper
+  (forward-looking only; nothing in `map/src/` was changed as a result).
+- `map/SOURCES.md` was added — the file `INA-Mapper-Raw/Agent-README.md` had
+  promised and that Day14 risk #9 flagged as missing — crediting the adapted
+  parent-container/child-node pattern and statement-box styling, pointing to
+  `docs/COMPONENT_LEVEL_NETWORK_COMPARISON.md` for the full structural
+  analysis and to `docs/fix_mapper.md` for the interaction patterns.
+
+### Hygiene (Day14 risks #12, #15, and root clutter)
+
+- Added root `.gitignore` (`__pycache__/`, `*.pyc`, `.pytest_cache/`,
+  `*.egg-info/`) and untracked ~19 previously-committed `.pyc`/`__pycache__`
+  files (root, `nabdico/`, `tests/`). Root `.gitattributes` (`* text=auto`)
+  already existed.
+- `scaffold.py`, `validate_rules.py` moved to `scripts/` (README already
+  documented these paths per Day14 risk #8 — the scripts were the thing out
+  of sync, not the doc). `scaffold.py`'s embedded seed-rule destinations and
+  `SEED_ROOT` were updated to the new scenario layout and to resolve relative
+  to the script's new location; verified by scaffolding a fresh sandbox and
+  running `nabdico check` against it.
+- Root templates `rule_regulative.yaml`, `rule_constitutive.yaml`,
+  `event_schema.yaml`, `architecture_profile.yaml` moved to `templates/`
+  (Day14 risk #10). `rule_regulative.yaml` gained a
+  `O.on_compliance.actions: []` field (matching how `emit_<x>` actions are
+  actually authored in the corpus); `rule_constitutive.yaml` gained
+  `constituted_conditions: []` (the field other rules' `C.execution_constraints`
+  link against, e.g. `valid_approval_exists`). `diad-sandbox/templates/` (the
+  scaffold-generated skeletal pair) is untouched.
+- README.md, AGENTS.md, `map/README.md`, `docs/MAPPER_VIEWS.md` refreshed for
+  current rule counts, three (not two) mapper viewers, the test-structure
+  selector, real script paths, and real commands (Day14 risk #8 stale-docs
+  list). `ACTION_LOG.md` got a closing entry pointing here.
+
+### Known divergences noted, not fixed (per agent.md's own discipline: don't silently resolve open items)
+
+- **`agent.md` §6.1 vs the repo rule** (already flagged in
+  `tests/test_component_graph.py`): the manual's worked boundary example binds
+  `object_class: protected_registry`; `CONST-BOUNDARY-001` binds
+  `protected_internal_resource`. Still unresolved; `agent.md` is the
+  governing manual and was not edited as part of this cleanup.
+- **`agent.md` §7's folder-structure diagram** shows a flat
+  `rules/{constitutional,collective_choice,operational}/` layout with no
+  scenario dimension. The actual repo layout as of this entry adds a scenario
+  directory *above* the level grouping
+  (`rules/<scenario_id>/{constitutional,operational}/`) — an extension of §7,
+  not a contradiction of it (the level grouping *within* a scenario is
+  unchanged), but `agent.md` was not edited to reflect it. `scripts/scaffold.py`
+  was updated to match the real layout since it generates a working sandbox,
+  but the manual's diagram is the canonical spec and is left for a deliberate,
+  separate decision.
+
 ## 2026-07-02 — Document-disclosure demo scenario (6 statements, red in-progress files)
 
 **`registries/`: ZERO changes.** All changes below are additive; no existing

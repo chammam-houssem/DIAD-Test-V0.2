@@ -63,11 +63,13 @@ def compile_rule_file(path: Path, sandbox_root: Path) -> CompiledRule:
     return lower_rule(rule)
 
 
-def _validated_rules(sandbox_root: Path) -> list[tuple[Path, RuleAst]]:
+def _validated_rules(
+    sandbox_root: Path, scenario: str | None = None
+) -> list[tuple[Path, RuleAst]]:
     vocab = load_vocab(sandbox_root)
     supported = load_supported_statement_types(sandbox_root)
     validated = []
-    for path in rule_paths(sandbox_root):
+    for path in rule_paths(sandbox_root, scenario):
         rule = load_rule(path)
         resolve_rule(rule, vocab)
         typecheck_rule(rule, supported)
@@ -162,10 +164,12 @@ def _event_links_for_rule(
     return links
 
 
-def compile_sandbox_detailed(sandbox_root: Path) -> SandboxCompilation:
+def compile_sandbox_detailed(
+    sandbox_root: Path, scenario: str | None = None
+) -> SandboxCompilation:
     vocab = load_vocab(sandbox_root)
     condition_registry = vocab.get("condition_classes", set())
-    rules = [rule for _, rule in _validated_rules(sandbox_root)]
+    rules = [rule for _, rule in _validated_rules(sandbox_root, scenario)]
     index, gaps = _component_index(rules, condition_registry)
     events = _event_index(rules)
     compiled = []
@@ -181,15 +185,15 @@ def compile_sandbox_detailed(sandbox_root: Path) -> SandboxCompilation:
     )
 
 
-def compile_sandbox(sandbox_root: Path) -> list[CompiledRule]:
-    return list(compile_sandbox_detailed(sandbox_root).rules)
+def compile_sandbox(sandbox_root: Path, scenario: str | None = None) -> list[CompiledRule]:
+    return list(compile_sandbox_detailed(sandbox_root, scenario).rules)
 
 
-def check_sandbox(sandbox_root: Path) -> list[RuleReport]:
+def check_sandbox(sandbox_root: Path, scenario: str | None = None) -> list[RuleReport]:
     vocab = load_vocab(sandbox_root)
     supported = load_supported_statement_types(sandbox_root)
     reports: list[RuleReport] = []
-    for path in rule_paths(sandbox_root):
+    for path in rule_paths(sandbox_root, scenario):
         rule_id = path.stem
         try:
             rule = load_rule(path)

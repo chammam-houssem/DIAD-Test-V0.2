@@ -1,0 +1,5 @@
+scenario_id: simple_identity_activation_v0
+description: Three-rule demo showing event chaining between identity verification, application activation, and benefit approval.
+public_agents: [verification_agent, case_agent]
+external_agents: [citizen_private_agent]
+rule_set: simple_identity_activation_v0

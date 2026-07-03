@@ -103,3 +103,13 @@ Session date: 2026-06-28
 - Phase 1B is implemented and passing.
 - The project is still in Phase 1 until contracts are formally frozen and a CI-style command/check is added.
 - Recommended next step: Phase 1C, focused on contract freeze documentation, schema stability checks, and a single repeatable validation command for Phase 2 handoff.
+
+## Closing note
+
+This file stops at Phase 1B. Every round of work since (Phase 2 mapper
+viewers, expanded edges + global component graph, the document-disclosure
+demo, the repository cleanup that split rules into scenario-scoped rule sets
+and added `--scenario` compiler scoping) is recorded in
+**`NABDICO_CHANGES_LOG.md`**, which is now the ongoing ledger for changes to
+`nabdico/` core, `rules/`, `vocab/`, and `registries/`. Consult that file for
+anything after 2026-06-28.

@@ -11,7 +11,11 @@ from nabdico.ir.graph import build_component_graph
 
 
 def _cmd_check(args: argparse.Namespace) -> int:
-    reports = check_sandbox(Path(args.sandbox))
+    try:
+        reports = check_sandbox(Path(args.sandbox), args.scenario)
+    except NabdicoError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
     failures = 0
     for report in reports:
         if report.ok:
@@ -27,7 +31,9 @@ def _cmd_check(args: argparse.Namespace) -> int:
 
 def _cmd_compile(args: argparse.Namespace) -> int:
     try:
-        compiled = [rule.stable_dict() for rule in compile_sandbox(Path(args.sandbox))]
+        compiled = [
+            rule.stable_dict() for rule in compile_sandbox(Path(args.sandbox), args.scenario)
+        ]
     except NabdicoError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
@@ -37,7 +43,7 @@ def _cmd_compile(args: argparse.Namespace) -> int:
 
 def _cmd_graph(args: argparse.Namespace) -> int:
     try:
-        compilation = compile_sandbox_detailed(Path(args.sandbox))
+        compilation = compile_sandbox_detailed(Path(args.sandbox), args.scenario)
     except NabdicoError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
@@ -50,18 +56,23 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="nabdico")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
+    scenario_help = "restrict to rules/<scenario>/** (default: all scenarios)"
+
     check = subparsers.add_parser("check", help="validate all rule YAML files in a sandbox")
     check.add_argument("sandbox")
+    check.add_argument("--scenario", default=None, help=scenario_help)
     check.set_defaults(func=_cmd_check)
 
     compile_cmd = subparsers.add_parser("compile", help="compile all sandbox rules to stable IR JSON")
     compile_cmd.add_argument("sandbox")
+    compile_cmd.add_argument("--scenario", default=None, help=scenario_help)
     compile_cmd.set_defaults(func=_cmd_compile)
 
     graph_cmd = subparsers.add_parser(
         "graph", help="compile all sandbox rules and emit the global component graph JSON"
     )
     graph_cmd.add_argument("sandbox")
+    graph_cmd.add_argument("--scenario", default=None, help=scenario_help)
     graph_cmd.set_defaults(func=_cmd_graph)
 
     return parser

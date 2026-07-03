@@ -34,5 +34,14 @@ def load_rule(path: Path) -> RuleAst:
         raise RuleLoadError(f"{path}: {details}") from exc
 
 
-def rule_paths(sandbox_root: Path) -> list[Path]:
-    return sorted((sandbox_root / "rules").glob("**/*.yaml"))
+def rule_paths(sandbox_root: Path, scenario: str | None = None) -> list[Path]:
+    rules_dir = sandbox_root / "rules"
+    if scenario is None:
+        return sorted(rules_dir.glob("**/*.yaml"))
+    scenario_dir = rules_dir / scenario
+    if not scenario_dir.is_dir():
+        available = sorted(p.name for p in rules_dir.iterdir() if p.is_dir())
+        raise RuleLoadError(
+            f"unknown scenario '{scenario}'; available scenarios: {', '.join(available)}"
+        )
+    return sorted(scenario_dir.glob("**/*.yaml"))
