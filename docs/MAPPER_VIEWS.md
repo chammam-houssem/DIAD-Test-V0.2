@@ -20,9 +20,12 @@ Key facts to keep straight:
 - **Rules are organized by scenario, then institutional level**:
   `diad-sandbox/rules/<scenario_id>/{constitutional,operational}/*.yaml`. The
   three current scenarios are `public_benefits_v0` (11 rules),
-  `simple_identity_activation_v0` (3 rules), and `document_disclosure_v0`
-  (6 rules). Each has a `diad-sandbox/scenarios/<id>/scenario.yaml` manifest
-  naming its `rule_set`.
+  `simple_identity_activation_v0` (7 rules — grew from 3 in the "mapper CIS
+  update" pass, adding `CONST-IDENTITY-CLAIM-001`, `CONST-DELEGATION-001`,
+  `CONST-ACTIVE-APPLICATION-001` and renaming the operational rules from
+  `DEMO-*` to `OPS-*`), and `document_disclosure_v0` (6 rules). Each has a
+  `diad-sandbox/scenarios/<id>/scenario.yaml` manifest naming its `rule_set`.
+  Total sandbox size is **24 rules**.
 - **The compiler can scope to one scenario.** `nabdico check|compile|graph
   diad-sandbox --scenario <id>` restricts to `rules/<id>/**`; omitting
   `--scenario` compiles the whole sandbox (default, unchanged behavior). An
@@ -31,7 +34,7 @@ Key facts to keep straight:
 - **`map/src/data/{rules,graph,views}.json` are generated** by
   `map/regen-data.py` — never hand-edit them. Unlike the compiler, the mapper
   is **not** scenario-scoped at the data level: it always compiles and writes
-  the full 20-rule library. Scoping in the UI happens client-side instead (see
+  the full 24-rule library. Scoping in the UI happens client-side instead (see
   below), so switching test structures is instant and never re-runs the
   compiler.
 - **`map_edges` and `component_links` are generated** by the lowering pipeline
@@ -46,7 +49,7 @@ Key facts to keep straight:
   ids like `rule::PBE-07::C.execution::valid_approval_exists_in_canonical_record`,
   an `interface` of `resource` / `event_condition` / `workflow`, and a
   `derivation.mode` of `explicit` or `compiled`); `graph.json` is the global
-  component graph over all 20 rules. The "Nested Statement Network" view
+  component graph over all 24 rules. The "Nested Statement Network" view
   renders statement containers with component child nodes from this data — the
   frontend never guesses institutional endpoints.
 - **Condition links resolve through the registry.** A condition-value match
@@ -61,9 +64,9 @@ Key facts to keep straight:
 ## The in-app test structure selector
 
 `map/regen-data.py` always compiles the whole sandbox and writes the full
-20-rule `rules.json` + `graph.json`, then builds `views.json`: an array of
+24-rule `rules.json` + `graph.json`, then builds `views.json`: an array of
 `{view_id, name, description, rule_ids}` entries — one synthetic "Full Rule
-Library" entry (`view_id: null`, all 20 rule ids) followed by one entry per
+Library" entry (`view_id: null`, all 24 rule ids) followed by one entry per
 `diad-sandbox/views/*.yaml` manifest.
 
 `map/src/App.jsx` renders a "Test structure" `<select>` populated from
@@ -99,17 +102,22 @@ layout_mode: component_network
 
 | View file | Rules |
 | --- | --- |
-| *(synthetic)* Full Rule Library | all 20 compiled rules |
-| `views/simple_identity_activation_demo.yaml` | DEMO-VERIFY-IDENTITY-001, DEMO-ACTIVATE-APPLICATION-001, DEMO-APPROVE-BENEFIT-001 |
+| *(synthetic)* Full Rule Library | all 24 compiled rules |
+| `views/simple_identity_activation_demo.yaml` | CONST-DELEGATION-001, CONST-IDENTITY-CLAIM-001, CONST-ACTIVE-APPLICATION-001, OPS-SUBMIT-APPLICATION-001, OPS-VERIFY-IDENTITY-001, OPS-ACTIVATE-APPLICATION-001, OPS-APPROVE-ASSISTANCE-001 |
 | `views/pbe_identity_demo.yaml` | PBE-01, CONST-SESSION-001, PBE-03, PBE-05 |
 | `views/pbe_payment_demo.yaml` | PBE-05, CONST-VALID-APPROVAL-001, PBE-07 |
 | `views/pbe_boundary_demo.yaml` | CONST-BOUNDARY-001, CONST-SESSION-001, PBE-01, PBE-02 |
 | `views/document_disclosure_demo.yaml` | DOC-INTAKE-001, DOC-REDACT-001, CONST-REDACTION-001, DOC-APPROVE-001, CONST-CLEARANCE-001, DOC-PUBLISH-001 |
 
-The `simple_identity_activation_demo` is a tiny 3-rule workflow used to polish
-the mapper on a simple graph before stress-testing the full library. Its three
-`DEMO-` rules live in
-`diad-sandbox/rules/simple_identity_activation_v0/operational/`.
+The `simple_identity_activation_demo` (renamed "CIS Foundation - Identity and
+Application Flow" in the selector) is a 7-rule workflow — three constitutive
+CIS facts (`CONST-IDENTITY-CLAIM-001`, `CONST-DELEGATION-001`,
+`CONST-ACTIVE-APPLICATION-001`) plus four operational rules renamed from
+`DEMO-*` to `OPS-*` (`OPS-VERIFY-IDENTITY-001`, `OPS-SUBMIT-APPLICATION-001`,
+`OPS-ACTIVATE-APPLICATION-001`, `OPS-APPROVE-ASSISTANCE-001`). It grew from 3
+to 7 rules in the "mapper CIS update" pass to demonstrate reusable
+constitutive facts feeding multiple operational rules. All seven live in
+`diad-sandbox/rules/simple_identity_activation_v0/{constitutional,operational}/`.
 
 The `document_disclosure_demo` is a 6-statement, object-oriented showcase: a
 records request file moves through intake → redaction → release approval →
@@ -121,13 +129,13 @@ The three files still being worked on carry the B property
 `canonical_status: in_progress` and render **red** in every viewer (object
 nodes in the Component Network, object chips in the statement views); the
 final `public_disclosure_record` is `published` and renders normally. All
-demo rules are part of the canonical sandbox (the full library is 20 rules:
-11 public-benefits + 3 simple-identity-activation + 6 document-disclosure).
+demo rules are part of the canonical sandbox (the full library is 24 rules:
+11 public-benefits + 7 simple-identity-activation + 6 document-disclosure).
 
 ## Commands
 
 ```bash
-# Regenerate the full-library data (always all 20 rules — no per-view flag anymore)
+# Regenerate the full-library data (always all 24 rules — no per-view flag anymore)
 python map/regen-data.py
 
 # Compile/check one scenario at a time (does not affect the mapper's data)

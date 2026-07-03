@@ -182,13 +182,17 @@ Nested-view implementation details:
 ### Current verification note
 
 The nested reactivity pass was verified with the Python regression suite and
-static mapper checks. In this workspace, `npm run build` / `npm run dev` are
-currently blocked by a local Vite/Node `spawn EPERM` during child-process
-startup, before application code runs. The esbuild binary is present and
-runnable, and direct transform checks confirm the nested view emits 20
-statement containers, 165 component chips, 153 edges, 760px-wide statement
-spaces, no missing required decision-tree slots, parallel condition rows,
-aligned compliance/failure outcomes, and no disabled chip dragging.
+static mapper checks. `python -m pytest -q` currently passes 32 tests. Direct
+transform checks (running `nestedTransform.js` against the committed
+`rules.json`/`graph.json` with Node) confirm the nested view emits **24**
+statement containers, **189** component chips, and **178** edges for the full
+library — up from 20/165/153 before the "mapper CIS update" pass added the
+three new `simple_identity_activation_v0` constitutive rules and renamed its
+operational rules from `DEMO-*` to `OPS-*`. `npm run build` / `npm run dev`
+were not exercised in this pass; a prior session recorded them as blocked by a
+local Vite/Node `spawn EPERM` during child-process startup (esbuild itself was
+present and runnable) — worth re-checking on a clean environment before
+relying on this note.
 
 The data is the only coupling to Phase 1 — regenerate with `npm run regen-data`
 whenever the rules in `diad-sandbox/` change. See
