@@ -8,7 +8,7 @@ import yaml
 from nabdico.exceptions import NabdicoError
 from nabdico.frontend.load import load_rule, rule_paths
 from nabdico.frontend.model import RuleAst
-from nabdico.frontend.resolve import load_vocab, resolve_rule
+from nabdico.frontend.resolve import load_condition_kinds, load_vocab, resolve_rule
 from nabdico.frontend.typecheck import typecheck_rule
 from nabdico.ir.lower import lower_rule
 from nabdico.ir.model import CompiledRule
@@ -60,7 +60,7 @@ def compile_rule_file(path: Path, sandbox_root: Path) -> CompiledRule:
     rule = load_rule(path)
     resolve_rule(rule, vocab)
     typecheck_rule(rule, supported)
-    return lower_rule(rule)
+    return lower_rule(rule, condition_kinds=load_condition_kinds(sandbox_root))
 
 
 def _validated_rules(
@@ -171,6 +171,7 @@ def compile_sandbox_detailed(
 ) -> SandboxCompilation:
     vocab = load_vocab(sandbox_root)
     condition_registry = vocab.get("condition_classes", set())
+    condition_kinds = load_condition_kinds(sandbox_root)
     rules = [rule for _, rule in _validated_rules(sandbox_root, scenario)]
     index, gaps = _component_index(rules, condition_registry)
     events = _event_index(rules)
@@ -179,7 +180,15 @@ def compile_sandbox_detailed(
         link_targets = _links_for_rule(rule, index)
         event_links = _event_links_for_rule(rule, events, condition_registry, gaps)
         component_links = {condition: str(target["rule_id"]) for condition, target in link_targets.items()}
-        compiled.append(lower_rule(rule, component_links, event_links, link_targets=link_targets))
+        compiled.append(
+            lower_rule(
+                rule,
+                component_links,
+                event_links,
+                link_targets=link_targets,
+                condition_kinds=condition_kinds,
+            )
+        )
     compiled.sort(key=lambda rule: rule.rule_id)
     return SandboxCompilation(
         rules=tuple(compiled),

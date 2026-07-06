@@ -4,8 +4,13 @@ from pathlib import Path
 
 import yaml
 
-from nabdico.exceptions import RuleResolutionError
+from nabdico.exceptions import RuleResolutionError, VocabularyError
 from nabdico.frontend.model import RuleAst
+
+# Vocabulary group name -> runtime condition kind. The kinds drive evaluator
+# dispatch: events match the triggering TypedEvent, facts resolve from
+# canonical state, predicates run a registered resolver over (event, state).
+CONDITION_KIND_BY_GROUP = {"facts": "fact", "predicates": "predicate", "events": "event"}
 
 
 def _flatten_vocab_values(values) -> set[str]:
@@ -31,6 +36,39 @@ def load_vocab(sandbox_root: Path) -> dict[str, set[str]]:
         for key, values in data.items():
             vocab[key] = _flatten_vocab_values(values)
     return vocab
+
+
+def load_condition_kinds(sandbox_root: Path) -> dict[str, str]:
+    """Map every condition label to its kind (fact | predicate | event).
+
+    Returns an empty map for a legacy flat (ungrouped) vocabulary. A label may
+    belong to exactly one group — the runtime dispatches on the kind, so an
+    ambiguous label would make guard evaluation ambiguous.
+    """
+    path = sandbox_root / "vocab" / "condition_classes.yaml"
+    if not path.exists():
+        return {}
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    groups = data.get("condition_classes")
+    if not isinstance(groups, dict):
+        return {}
+    kinds: dict[str, str] = {}
+    for group, labels in groups.items():
+        kind = CONDITION_KIND_BY_GROUP.get(group)
+        if kind is None:
+            raise VocabularyError(
+                f"condition_classes group '{group}' is not one of "
+                f"{sorted(CONDITION_KIND_BY_GROUP)}"
+            )
+        for label in labels or []:
+            existing = kinds.get(label)
+            if existing is not None and existing != kind:
+                raise VocabularyError(
+                    f"condition label '{label}' appears in both the {existing}s and "
+                    f"{kind}s vocabulary groups; a label must have exactly one kind"
+                )
+            kinds[str(label)] = kind
+    return kinds
 
 
 def _require_known(errors: list[str], label: str, value: str | None, allowed: set[str]) -> None:

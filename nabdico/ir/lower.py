@@ -115,9 +115,15 @@ def lower_rule(
     component_links: dict[str, str] | None = None,
     event_links: list[dict[str, str]] | None = None,
     link_targets: dict[str, dict[str, Any]] | None = None,
+    condition_kinds: dict[str, str] | None = None,
 ) -> CompiledRule:
     links = component_links or {}
     events = event_links or []
+    kinds = condition_kinds or {}
+    guard_conditions = list(rule.c.activation_conditions) + list(rule.c.execution_constraints)
+    condition_types = {
+        condition: kinds[condition] for condition in guard_conditions if condition in kinds
+    }
     if link_targets is None:
         link_targets = {condition: {"rule_id": target} for condition, target in links.items()}
     map_edges: list[dict[str, str]] = []
@@ -161,6 +167,7 @@ def lower_rule(
             "execution_constraints": rule.c.execution_constraints,
             "nesting": rule.n,
         },
+        condition_types=condition_types,
         norm={
             "deontic_operator": rule.d.operator,
             "constituted_entity": rule.constituted_entity,

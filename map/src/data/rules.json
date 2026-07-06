@@ -4,6 +4,11 @@
     "component_links": {
       "valid_identity_claim_exists": "CONST-IDENTITY-CLAIM-001"
     },
+    "condition_types": {
+      "application_activation_requested": "event",
+      "application_status_submitted": "predicate",
+      "valid_identity_claim_exists": "fact"
+    },
     "consequence": {
       "on_nonfulfillment": {
         "consequence_type": "existential",
@@ -193,6 +198,10 @@
   {
     "action_situation": "data_boundary",
     "component_links": {},
+    "condition_types": {
+      "actor_attempts_access_to_protected_internal_resource": "predicate",
+      "explicit_capability_exists_for_actor_action_object_case": "predicate"
+    },
     "consequence": {
       "on_violation": {
         "actions": [
@@ -491,6 +500,10 @@
   {
     "action_situation": "publication",
     "component_links": {},
+    "condition_types": {
+      "all_constituting_properties_must_precede_clearance": "predicate",
+      "clearance_check_requested": "event"
+    },
     "consequence": {
       "on_nonfulfillment": {
         "consequence_type": "existential",
@@ -615,6 +628,10 @@
   {
     "action_situation": "delegation",
     "component_links": {},
+    "condition_types": {
+      "all_constituting_properties_must_precede_delegation": "predicate",
+      "delegation_check_requested": "event"
+    },
     "consequence": {
       "on_nonfulfillment": {
         "consequence_type": "existential",
@@ -749,6 +766,10 @@
   {
     "action_situation": "identity_verification",
     "component_links": {},
+    "condition_types": {
+      "all_constituting_properties_must_precede_identity_claim": "predicate",
+      "identity_review_completed": "event"
+    },
     "consequence": {
       "on_nonfulfillment": {
         "consequence_type": "existential",
@@ -882,6 +903,10 @@
   {
     "action_situation": "disclosure_review",
     "component_links": {},
+    "condition_types": {
+      "all_constituting_properties_must_precede_redaction_validity": "predicate",
+      "redaction_review_requested": "event"
+    },
     "consequence": {
       "on_nonfulfillment": {
         "consequence_type": "existential",
@@ -1006,6 +1031,10 @@
   {
     "action_situation": "boundary_entry",
     "component_links": {},
+    "condition_types": {
+      "all_constituting_properties_must_precede_session_creation": "predicate",
+      "session_creation_requested": "event"
+    },
     "consequence": {
       "on_nonfulfillment": {
         "consequence_type": "existential",
@@ -1127,6 +1156,13 @@
   {
     "action_situation": "eligibility",
     "component_links": {},
+    "condition_types": {
+      "approval_created_by_authorized_public_agent": "predicate",
+      "approval_creation_requested": "event",
+      "approval_references_canonical_case_record": "predicate",
+      "eligibility_decision_is_favorable": "predicate",
+      "no_open_human_review_required": "predicate"
+    },
     "consequence": {
       "on_nonfulfillment": {
         "consequence_type": "existential",
@@ -1336,6 +1372,10 @@
     "action_situation": "disclosure_review",
     "component_links": {
       "valid_redaction_exists": "CONST-REDACTION-001"
+    },
+    "condition_types": {
+      "document_redacted": "fact",
+      "valid_redaction_exists": "fact"
     },
     "consequence": {
       "on_compliance": {
@@ -1624,6 +1664,10 @@
   {
     "action_situation": "records_intake",
     "component_links": {},
+    "condition_types": {
+      "case_scope_defined": "predicate",
+      "records_request_received": "event"
+    },
     "consequence": {
       "on_compliance": {
         "actions": [
@@ -1881,6 +1925,10 @@
     "action_situation": "publication",
     "component_links": {
       "release_clearance_exists": "CONST-CLEARANCE-001"
+    },
+    "condition_types": {
+      "release_approved": "fact",
+      "release_clearance_exists": "fact"
     },
     "consequence": {
       "on_compliance": {
@@ -2141,6 +2189,10 @@
   {
     "action_situation": "disclosure_review",
     "component_links": {},
+    "condition_types": {
+      "records_request_registered": "event",
+      "redaction_log_attached": "predicate"
+    },
     "consequence": {
       "on_compliance": {
         "actions": [
@@ -2398,6 +2450,11 @@
     "action_situation": "application_activation",
     "component_links": {
       "valid_identity_claim_exists": "CONST-IDENTITY-CLAIM-001"
+    },
+    "condition_types": {
+      "application_status_submitted": "predicate",
+      "identity_review_completed": "event",
+      "valid_identity_claim_exists": "fact"
     },
     "consequence": {
       "on_compliance": {
@@ -2717,6 +2774,11 @@
     "component_links": {
       "active_application_exists": "CONST-ACTIVE-APPLICATION-001"
     },
+    "condition_types": {
+      "active_application_exists": "fact",
+      "assistance_approval_requested": "event",
+      "income_eligibility_verified": "predicate"
+    },
     "consequence": {
       "on_compliance": {
         "actions": [
@@ -3004,6 +3066,10 @@
     "action_situation": "application_intake",
     "component_links": {
       "valid_delegation_exists": "CONST-DELEGATION-001"
+    },
+    "condition_types": {
+      "application_submission_requested": "event",
+      "valid_delegation_exists": "fact"
     },
     "consequence": {
       "on_compliance": {
@@ -3295,6 +3361,10 @@
   {
     "action_situation": "identity_verification",
     "component_links": {},
+    "condition_types": {
+      "application_record_exists": "predicate",
+      "identity_check_requested": "event"
+    },
     "consequence": {
       "on_compliance": {
         "actions": [
@@ -3586,6 +3656,11 @@
     "component_links": {
       "scoped_session_exists": "CONST-SESSION-001"
     },
+    "condition_types": {
+      "application_submission_requested": "event",
+      "application_submitted_through_public_interface": "fact",
+      "scoped_session_exists": "fact"
+    },
     "consequence": {
       "on_violation": {
         "actions": [
@@ -3866,6 +3941,11 @@
     "component_links": {
       "scoped_session_exists": "CONST-SESSION-001"
     },
+    "condition_types": {
+      "evidence_belongs_to_case": "predicate",
+      "evidence_upload_requested": "event",
+      "scoped_session_exists": "fact"
+    },
     "consequence": {
       "on_violation": {
         "actions": [
@@ -4144,6 +4224,11 @@
   {
     "action_situation": "identity_verification",
     "component_links": {},
+    "condition_types": {
+      "canonical_record_exists": "predicate",
+      "consent_present_for_case": "predicate",
+      "identity_verification_requested": "event"
+    },
     "consequence": {
       "on_violation": {
         "actions": [
@@ -4391,6 +4476,11 @@
   {
     "action_situation": "evidence_review",
     "component_links": {},
+    "condition_types": {
+      "evidence_belongs_to_case": "predicate",
+      "evidence_bundle_available": "predicate",
+      "evidence_review_requested": "event"
+    },
     "consequence": {
       "on_violation": {
         "actions": [
@@ -4638,6 +4728,12 @@
   {
     "action_situation": "eligibility",
     "component_links": {},
+    "condition_types": {
+      "canonical_record_exists": "predicate",
+      "eligibility_decision_requested": "event",
+      "evidence_complete": "fact",
+      "identity_verified": "fact"
+    },
     "consequence": {
       "on_violation": {
         "actions": [
@@ -4912,6 +5008,11 @@
   {
     "action_situation": "human_review",
     "component_links": {},
+    "condition_types": {
+      "canonical_record_exists": "predicate",
+      "human_review_requested": "event",
+      "vulnerability_flag_active": "predicate"
+    },
     "consequence": {
       "on_violation": {
         "actions": [
@@ -5163,6 +5264,10 @@
     "component_links": {
       "valid_approval_exists_in_canonical_record": "CONST-VALID-APPROVAL-001"
     },
+    "condition_types": {
+      "payment_release_requested": "event",
+      "valid_approval_exists_in_canonical_record": "fact"
+    },
     "consequence": {
       "on_violation": {
         "actions": [
@@ -5413,6 +5518,12 @@
     "action_situation": "appeal",
     "component_links": {
       "scoped_session_exists": "CONST-SESSION-001"
+    },
+    "condition_types": {
+      "appeal_requested": "event",
+      "appeal_window_open": "predicate",
+      "decision_recorded_for_case": "predicate",
+      "scoped_session_exists": "fact"
     },
     "consequence": {
       "on_violation": {

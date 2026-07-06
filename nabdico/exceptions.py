@@ -15,3 +15,7 @@ class RuleResolutionError(NabdicoError):
 
 class RuleCheckError(NabdicoError):
     """Raised when a rule does not conform to the active profile."""
+
+
+class VocabularyError(NabdicoError):
+    """Raised when a controlled vocabulary is itself malformed."""

@@ -3062,325 +3062,433 @@
       "label": "public_agent"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "condition_class::active_application_exists",
       "kind": "condition_class",
       "label": "active_application_exists"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::actor_attempts_access_to_protected_internal_resource",
       "kind": "condition_class",
       "label": "actor_attempts_access_to_protected_internal_resource"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::all_constituting_properties_must_precede_clearance",
       "kind": "condition_class",
       "label": "all_constituting_properties_must_precede_clearance"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::all_constituting_properties_must_precede_delegation",
       "kind": "condition_class",
       "label": "all_constituting_properties_must_precede_delegation"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::all_constituting_properties_must_precede_identity_claim",
       "kind": "condition_class",
       "label": "all_constituting_properties_must_precede_identity_claim"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::all_constituting_properties_must_precede_redaction_validity",
       "kind": "condition_class",
       "label": "all_constituting_properties_must_precede_redaction_validity"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::all_constituting_properties_must_precede_session_creation",
       "kind": "condition_class",
       "label": "all_constituting_properties_must_precede_session_creation"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "condition_class::appeal_requested",
       "kind": "condition_class",
       "label": "appeal_requested"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::appeal_window_open",
       "kind": "condition_class",
       "label": "appeal_window_open"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "condition_class::application_activation_requested",
       "kind": "condition_class",
       "label": "application_activation_requested"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::application_record_exists",
       "kind": "condition_class",
       "label": "application_record_exists"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::application_status_submitted",
       "kind": "condition_class",
       "label": "application_status_submitted"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "condition_class::application_submission_requested",
       "kind": "condition_class",
       "label": "application_submission_requested"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "condition_class::application_submitted_through_public_interface",
       "kind": "condition_class",
       "label": "application_submitted_through_public_interface"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::approval_created_by_authorized_public_agent",
       "kind": "condition_class",
       "label": "approval_created_by_authorized_public_agent"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "condition_class::approval_creation_requested",
       "kind": "condition_class",
       "label": "approval_creation_requested"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::approval_references_canonical_case_record",
       "kind": "condition_class",
       "label": "approval_references_canonical_case_record"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "condition_class::assistance_approval_requested",
       "kind": "condition_class",
       "label": "assistance_approval_requested"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::canonical_record_exists",
       "kind": "condition_class",
       "label": "canonical_record_exists"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::case_scope_defined",
       "kind": "condition_class",
       "label": "case_scope_defined"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "condition_class::clearance_check_requested",
       "kind": "condition_class",
       "label": "clearance_check_requested"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::consent_present_for_case",
       "kind": "condition_class",
       "label": "consent_present_for_case"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::decision_recorded_for_case",
       "kind": "condition_class",
       "label": "decision_recorded_for_case"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "condition_class::delegation_check_requested",
       "kind": "condition_class",
       "label": "delegation_check_requested"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "condition_class::document_redacted",
       "kind": "condition_class",
       "label": "document_redacted"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::eligibility_decision_is_favorable",
       "kind": "condition_class",
       "label": "eligibility_decision_is_favorable"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "condition_class::eligibility_decision_requested",
       "kind": "condition_class",
       "label": "eligibility_decision_requested"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::evidence_belongs_to_case",
       "kind": "condition_class",
       "label": "evidence_belongs_to_case"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::evidence_bundle_available",
       "kind": "condition_class",
       "label": "evidence_bundle_available"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "condition_class::evidence_complete",
       "kind": "condition_class",
       "label": "evidence_complete"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "condition_class::evidence_review_requested",
       "kind": "condition_class",
       "label": "evidence_review_requested"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "condition_class::evidence_upload_requested",
       "kind": "condition_class",
       "label": "evidence_upload_requested"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::explicit_capability_exists_for_actor_action_object_case",
       "kind": "condition_class",
       "label": "explicit_capability_exists_for_actor_action_object_case"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "condition_class::human_review_requested",
       "kind": "condition_class",
       "label": "human_review_requested"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "condition_class::identity_check_requested",
       "kind": "condition_class",
       "label": "identity_check_requested"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "condition_class::identity_review_completed",
       "kind": "condition_class",
       "label": "identity_review_completed"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "condition_class::identity_verification_requested",
       "kind": "condition_class",
       "label": "identity_verification_requested"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "condition_class::identity_verified",
       "kind": "condition_class",
       "label": "identity_verified"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::income_eligibility_verified",
       "kind": "condition_class",
       "label": "income_eligibility_verified"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::no_open_human_review_required",
       "kind": "condition_class",
       "label": "no_open_human_review_required"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "condition_class::payment_release_requested",
       "kind": "condition_class",
       "label": "payment_release_requested"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "condition_class::records_request_received",
       "kind": "condition_class",
       "label": "records_request_received"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "condition_class::records_request_registered",
       "kind": "condition_class",
       "label": "records_request_registered"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::redaction_log_attached",
       "kind": "condition_class",
       "label": "redaction_log_attached"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "condition_class::redaction_review_requested",
       "kind": "condition_class",
       "label": "redaction_review_requested"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "condition_class::release_approved",
       "kind": "condition_class",
       "label": "release_approved"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "condition_class::release_clearance_exists",
       "kind": "condition_class",
       "label": "release_clearance_exists"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "condition_class::scoped_session_exists",
       "kind": "condition_class",
       "label": "scoped_session_exists"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "condition_class::session_creation_requested",
       "kind": "condition_class",
       "label": "session_creation_requested"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "condition_class::valid_approval_exists_in_canonical_record",
       "kind": "condition_class",
       "label": "valid_approval_exists_in_canonical_record"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "condition_class::valid_delegation_exists",
       "kind": "condition_class",
       "label": "valid_delegation_exists"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "condition_class::valid_identity_claim_exists",
       "kind": "condition_class",
       "label": "valid_identity_claim_exists"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "condition_class::valid_redaction_exists",
       "kind": "condition_class",
       "label": "valid_redaction_exists"
     },
     {
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::vulnerability_flag_active",
       "kind": "condition_class",
       "label": "vulnerability_flag_active"
@@ -3471,7 +3579,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::CONST-ACTIVE-APPLICATION-001::C.activation::application_activation_requested",
       "kind": "component",
       "label": "application_activation_requested",
@@ -3481,7 +3591,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::CONST-ACTIVE-APPLICATION-001::C.execution::application_status_submitted",
       "kind": "component",
       "label": "application_status_submitted",
@@ -3491,7 +3603,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "rule::CONST-ACTIVE-APPLICATION-001::C.execution::valid_identity_claim_exists",
       "kind": "component",
       "label": "valid_identity_claim_exists",
@@ -3547,7 +3661,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::CONST-BOUNDARY-001::C.activation::actor_attempts_access_to_protected_internal_resource",
       "kind": "component",
       "label": "actor_attempts_access_to_protected_internal_resource",
@@ -3557,7 +3673,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::CONST-BOUNDARY-001::C.execution::explicit_capability_exists_for_actor_action_object_case",
       "kind": "component",
       "label": "explicit_capability_exists_for_actor_action_object_case",
@@ -3625,7 +3743,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::CONST-CLEARANCE-001::C.activation::clearance_check_requested",
       "kind": "component",
       "label": "clearance_check_requested",
@@ -3635,7 +3755,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::CONST-CLEARANCE-001::C.execution::all_constituting_properties_must_precede_clearance",
       "kind": "component",
       "label": "all_constituting_properties_must_precede_clearance",
@@ -3672,7 +3794,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::CONST-DELEGATION-001::C.activation::delegation_check_requested",
       "kind": "component",
       "label": "delegation_check_requested",
@@ -3682,7 +3806,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::CONST-DELEGATION-001::C.execution::all_constituting_properties_must_precede_delegation",
       "kind": "component",
       "label": "all_constituting_properties_must_precede_delegation",
@@ -3719,7 +3845,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::CONST-IDENTITY-CLAIM-001::C.activation::identity_review_completed",
       "kind": "component",
       "label": "identity_review_completed",
@@ -3729,7 +3857,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::CONST-IDENTITY-CLAIM-001::C.execution::all_constituting_properties_must_precede_identity_claim",
       "kind": "component",
       "label": "all_constituting_properties_must_precede_identity_claim",
@@ -3766,7 +3896,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::CONST-REDACTION-001::C.activation::redaction_review_requested",
       "kind": "component",
       "label": "redaction_review_requested",
@@ -3776,7 +3908,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::CONST-REDACTION-001::C.execution::all_constituting_properties_must_precede_redaction_validity",
       "kind": "component",
       "label": "all_constituting_properties_must_precede_redaction_validity",
@@ -3813,7 +3947,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::CONST-SESSION-001::C.activation::session_creation_requested",
       "kind": "component",
       "label": "session_creation_requested",
@@ -3823,7 +3959,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::CONST-SESSION-001::C.execution::all_constituting_properties_must_precede_session_creation",
       "kind": "component",
       "label": "all_constituting_properties_must_precede_session_creation",
@@ -3860,7 +3998,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::CONST-VALID-APPROVAL-001::C.activation::approval_creation_requested",
       "kind": "component",
       "label": "approval_creation_requested",
@@ -3870,7 +4010,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::CONST-VALID-APPROVAL-001::C.execution::approval_created_by_authorized_public_agent",
       "kind": "component",
       "label": "approval_created_by_authorized_public_agent",
@@ -3880,7 +4022,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::CONST-VALID-APPROVAL-001::C.execution::approval_references_canonical_case_record",
       "kind": "component",
       "label": "approval_references_canonical_case_record",
@@ -3890,7 +4034,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::CONST-VALID-APPROVAL-001::C.execution::eligibility_decision_is_favorable",
       "kind": "component",
       "label": "eligibility_decision_is_favorable",
@@ -3900,7 +4046,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::CONST-VALID-APPROVAL-001::C.execution::no_open_human_review_required",
       "kind": "component",
       "label": "no_open_human_review_required",
@@ -3963,7 +4111,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "rule::DOC-APPROVE-001::C.activation::document_redacted",
       "kind": "component",
       "label": "document_redacted",
@@ -3973,7 +4123,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "rule::DOC-APPROVE-001::C.execution::valid_redaction_exists",
       "kind": "component",
       "label": "valid_redaction_exists",
@@ -4046,7 +4198,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::DOC-INTAKE-001::C.activation::records_request_received",
       "kind": "component",
       "label": "records_request_received",
@@ -4056,7 +4210,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::DOC-INTAKE-001::C.execution::case_scope_defined",
       "kind": "component",
       "label": "case_scope_defined",
@@ -4129,7 +4285,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "rule::DOC-PUBLISH-001::C.activation::release_approved",
       "kind": "component",
       "label": "release_approved",
@@ -4139,7 +4297,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "rule::DOC-PUBLISH-001::C.execution::release_clearance_exists",
       "kind": "component",
       "label": "release_clearance_exists",
@@ -4203,7 +4363,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::DOC-REDACT-001::C.activation::records_request_registered",
       "kind": "component",
       "label": "records_request_registered",
@@ -4213,7 +4375,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::DOC-REDACT-001::C.execution::redaction_log_attached",
       "kind": "component",
       "label": "redaction_log_attached",
@@ -4288,7 +4452,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::OPS-ACTIVATE-APPLICATION-001::C.activation::identity_review_completed",
       "kind": "component",
       "label": "identity_review_completed",
@@ -4298,7 +4464,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::OPS-ACTIVATE-APPLICATION-001::C.execution::application_status_submitted",
       "kind": "component",
       "label": "application_status_submitted",
@@ -4308,7 +4476,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "rule::OPS-ACTIVATE-APPLICATION-001::C.execution::valid_identity_claim_exists",
       "kind": "component",
       "label": "valid_identity_claim_exists",
@@ -4383,7 +4553,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::OPS-APPROVE-ASSISTANCE-001::C.activation::assistance_approval_requested",
       "kind": "component",
       "label": "assistance_approval_requested",
@@ -4393,7 +4565,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "rule::OPS-APPROVE-ASSISTANCE-001::C.execution::active_application_exists",
       "kind": "component",
       "label": "active_application_exists",
@@ -4403,7 +4577,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::OPS-APPROVE-ASSISTANCE-001::C.execution::income_eligibility_verified",
       "kind": "component",
       "label": "income_eligibility_verified",
@@ -4469,7 +4645,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::OPS-SUBMIT-APPLICATION-001::C.activation::application_submission_requested",
       "kind": "component",
       "label": "application_submission_requested",
@@ -4479,7 +4657,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "rule::OPS-SUBMIT-APPLICATION-001::C.execution::valid_delegation_exists",
       "kind": "component",
       "label": "valid_delegation_exists",
@@ -4554,7 +4734,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::OPS-VERIFY-IDENTITY-001::C.activation::identity_check_requested",
       "kind": "component",
       "label": "identity_check_requested",
@@ -4564,7 +4746,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::OPS-VERIFY-IDENTITY-001::C.execution::application_record_exists",
       "kind": "component",
       "label": "application_record_exists",
@@ -4631,7 +4815,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::PBE-01::C.activation::application_submission_requested",
       "kind": "component",
       "label": "application_submission_requested",
@@ -4641,7 +4827,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "rule::PBE-01::C.execution::application_submitted_through_public_interface",
       "kind": "component",
       "label": "application_submitted_through_public_interface",
@@ -4651,7 +4839,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "rule::PBE-01::C.execution::scoped_session_exists",
       "kind": "component",
       "label": "scoped_session_exists",
@@ -4709,7 +4899,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::PBE-02::C.activation::evidence_upload_requested",
       "kind": "component",
       "label": "evidence_upload_requested",
@@ -4719,7 +4911,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::PBE-02::C.execution::evidence_belongs_to_case",
       "kind": "component",
       "label": "evidence_belongs_to_case",
@@ -4729,7 +4923,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "rule::PBE-02::C.execution::scoped_session_exists",
       "kind": "component",
       "label": "scoped_session_exists",
@@ -4787,7 +4983,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::PBE-03::C.activation::identity_verification_requested",
       "kind": "component",
       "label": "identity_verification_requested",
@@ -4797,7 +4995,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::PBE-03::C.execution::canonical_record_exists",
       "kind": "component",
       "label": "canonical_record_exists",
@@ -4807,7 +5007,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::PBE-03::C.execution::consent_present_for_case",
       "kind": "component",
       "label": "consent_present_for_case",
@@ -4865,7 +5067,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::PBE-04::C.activation::evidence_review_requested",
       "kind": "component",
       "label": "evidence_review_requested",
@@ -4875,7 +5079,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::PBE-04::C.execution::evidence_belongs_to_case",
       "kind": "component",
       "label": "evidence_belongs_to_case",
@@ -4885,7 +5091,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::PBE-04::C.execution::evidence_bundle_available",
       "kind": "component",
       "label": "evidence_bundle_available",
@@ -4943,7 +5151,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::PBE-05::C.activation::eligibility_decision_requested",
       "kind": "component",
       "label": "eligibility_decision_requested",
@@ -4953,7 +5163,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::PBE-05::C.execution::canonical_record_exists",
       "kind": "component",
       "label": "canonical_record_exists",
@@ -4963,7 +5175,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "rule::PBE-05::C.execution::evidence_complete",
       "kind": "component",
       "label": "evidence_complete",
@@ -4973,7 +5187,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "rule::PBE-05::C.execution::identity_verified",
       "kind": "component",
       "label": "identity_verified",
@@ -5031,7 +5247,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::PBE-06::C.activation::human_review_requested",
       "kind": "component",
       "label": "human_review_requested",
@@ -5041,7 +5259,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::PBE-06::C.activation::vulnerability_flag_active",
       "kind": "component",
       "label": "vulnerability_flag_active",
@@ -5051,7 +5271,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::PBE-06::C.execution::canonical_record_exists",
       "kind": "component",
       "label": "canonical_record_exists",
@@ -5112,7 +5334,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::PBE-07::C.activation::payment_release_requested",
       "kind": "component",
       "label": "payment_release_requested",
@@ -5122,7 +5346,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "rule::PBE-07::C.execution::valid_approval_exists_in_canonical_record",
       "kind": "component",
       "label": "valid_approval_exists_in_canonical_record",
@@ -5180,7 +5406,9 @@
     },
     {
       "component": "C.activation",
-      "data": {},
+      "data": {
+        "condition_kind": "event"
+      },
       "id": "rule::PBE-08::C.activation::appeal_requested",
       "kind": "component",
       "label": "appeal_requested",
@@ -5190,7 +5418,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::PBE-08::C.execution::appeal_window_open",
       "kind": "component",
       "label": "appeal_window_open",
@@ -5200,7 +5430,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "rule::PBE-08::C.execution::decision_recorded_for_case",
       "kind": "component",
       "label": "decision_recorded_for_case",
@@ -5210,7 +5442,9 @@
     },
     {
       "component": "C.execution",
-      "data": {},
+      "data": {
+        "condition_kind": "fact"
+      },
       "id": "rule::PBE-08::C.execution::scoped_session_exists",
       "kind": "component",
       "label": "scoped_session_exists",

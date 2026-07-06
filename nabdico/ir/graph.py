@@ -142,6 +142,19 @@ def build_component_graph(compilation: SandboxCompilation) -> ComponentGraph:
             for endpoint in (edge["source"], edge["target"]):
                 nodes.setdefault(endpoint["id"], _node_from_endpoint(endpoint))
 
+    # Annotate condition nodes with their vocabulary kind, read from the
+    # compiled rules (never re-derived from labels here).
+    condition_kinds: dict[str, str] = {}
+    for rule in compilation.rules:
+        condition_kinds.update(rule.condition_types)
+    for node in nodes.values():
+        is_condition_component = node.kind == "component" and node.component in (
+            "C.activation",
+            "C.execution",
+        )
+        if (node.kind == "condition_class" or is_condition_component) and node.label in condition_kinds:
+            node.data["condition_kind"] = condition_kinds[node.label]
+
     return ComponentGraph(
         nodes=sorted(nodes.values(), key=lambda node: node.id),
         edges=sorted(edges, key=lambda edge: edge.edge_id),

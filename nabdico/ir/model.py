@@ -18,6 +18,10 @@ class CompiledRule(BaseModel):
     workflow_stage: str | None = None
     iad_rule_type: list[str] = Field(default_factory=list)
     guard: dict[str, Any] = Field(default_factory=dict)
+    # Condition label -> kind (fact | predicate | event), from the grouped
+    # condition vocabulary. Additive companion to guard (like expanded_edges):
+    # consumers that only know guard.activation_conditions are unaffected.
+    condition_types: dict[str, str] = Field(default_factory=dict)
     norm: dict[str, Any] = Field(default_factory=dict)
     consequence: dict[str, Any] = Field(default_factory=dict)
     component_links: dict[str, str] = Field(default_factory=dict)
