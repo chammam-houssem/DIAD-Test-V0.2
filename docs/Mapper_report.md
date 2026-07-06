@@ -132,6 +132,15 @@ here, but several things it flagged as stale or missing have since moved:
 
 ## 4. Open questions about the CIS approach
 
+> **Editor's note (2026-07-06):** question 1 below is resolved. CIS means
+> **Compositional Institutional Semantics** — a project-local binding layer
+> for composing nABDICO statements into reusable institutional modules, not a
+> new grammar or engine. The authoritative definition, manifest schema, and
+> non-goals live in `docs/CIS_DOCTRINE.md`. The remaining questions are
+> addressed by the CIS-aware runtime plan (typed conditions shipped as
+> `CompiledRule.condition_types`; reusable workflows live in
+> `diad-sandbox/cis/workflows/` referenced via `O.consequence_scope: cis`).
+
 These are genuinely unresolved as far as this pass could tell from the
 codebase — the term "CIS" and its supporting model now appear in the runtime
 profile and in three new rule files' provenance (`source.document: "DIAD CIS

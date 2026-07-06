@@ -56,7 +56,8 @@ Three viewers, switchable from the tabs in the top bar:
 ### 1. System Network (CIS overview)
 
 The default view summarizes the selected test structure as roles, institutional
-objects, and reusable CIS coding modules. Roles render in purple on the left,
+objects, and reusable CIS modules (CIS = Compositional Institutional
+Semantics — see `docs/CIS_DOCTRINE.md`). Roles render in purple on the left,
 objects render in red in the next column, and constitutive facts / boundary
 modules render as composed boxes on the right.
 

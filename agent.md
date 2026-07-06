@@ -128,6 +128,22 @@ Always tag the consequence type:
   canonical force** (invalid session, void approval, defective payment). Existential
   consequences must affect canonical state.
 
+### Compose reusable modules with CIS
+
+**CIS — Compositional Institutional Semantics — is DIAD's method for composing
+nABDICO statements into reusable institutional modules.** A CIS module is a
+named, versioned matrix of rules that exposes a stable public meaning, such as
+`scoped_session_exists`, `valid_delegation_exists`, `authorized_tool_access`,
+or `human_review_completed`. Modules may be referenced through **C** as
+validity facts or through **O** as reusable consequence workflows, so an
+operational rule writes `scoped_session_exists` instead of repeating the full
+identity → delegation → scope → session rule chain.
+
+CIS is a binding layer (manifests in `diad-sandbox/cis/`, a runtime registry,
+code-binding decorators), **not** a new grammar and **not** a separate runtime
+engine. The full definition, manifest schema, consequence scopes, and
+non-goals live in `docs/CIS_DOCTRINE.md` — that document is authoritative.
+
 ---
 
 ## 3. Transform a sentence into nABDICO (the core procedure)
@@ -573,6 +589,7 @@ task forces the question, surface it rather than guessing.
 | TBD-09 | How to avoid rule explosion? | Constitutional defaults + collective-choice templates + capability scopes + residual-invalidity detection — not enumeration. |
 | TBD-11 | Is evaluation passive? | Yes; enforcement is one architecture among several. |
 | TBD-12 | When do existential consequences void canonical state? | Treat invalid sessions/approvals/payments as void or procedurally defective; flag for review. |
+| TBD-13 | ~~What does "CIS" stand for?~~ **Resolved 2026-07-06:** Compositional Institutional Semantics — see `docs/CIS_DOCTRINE.md`. Never "Core Identity System" or "Constitutive Institutional Statements". | Doctrine adopted; module manifests in `diad-sandbox/cis/`. |
 
 **Anti–rule-explosion rule:** never try to enumerate every invalid action. Define
 actor classes, object classes, action classes, default-validity rules, capability
