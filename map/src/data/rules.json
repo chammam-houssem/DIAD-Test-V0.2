@@ -5522,7 +5522,7 @@
     "condition_types": {
       "appeal_requested": "event",
       "appeal_window_open": "predicate",
-      "decision_recorded_for_case": "predicate",
+      "decision_recorded_for_case": "fact",
       "scoped_session_exists": "fact"
     },
     "consequence": {

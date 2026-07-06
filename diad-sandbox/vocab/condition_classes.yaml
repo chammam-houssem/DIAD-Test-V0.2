@@ -7,8 +7,10 @@ condition_classes:
     - assistance_approved
     - authorized_tool_access
     - canonical_case_record_updated
+    - decision_recorded_for_case
     - document_redacted
     - evidence_complete
+    - human_review_completed
     - identity_verified
     - release_approved
     - release_clearance_exists
@@ -39,14 +41,12 @@ condition_classes:
     - consent_present_for_case
     - delegation_not_expired
     - delegation_scope_declared
-    - decision_recorded_for_case
     - eligibility_decision_is_favorable
     - eligibility_decision_recorded
     - evidence_belongs_to_case
     - evidence_bundle_available
     - explicit_capability_exists_for_actor_action_object_case
     - fraud_score_below_threshold
-    - human_review_completed
     - identity_check_performed_by_identity_agent
     - identity_evidence_matches_applicant
     - identity_evidence_present

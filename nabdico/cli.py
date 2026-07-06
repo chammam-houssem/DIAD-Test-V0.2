@@ -10,6 +10,7 @@ from nabdico.exceptions import NabdicoError
 from nabdico.frontend.registries import validate_registries
 from nabdico.frontend.resolve import load_vocab
 from nabdico.ir.graph import build_component_graph
+from nabdico.runtime.cis import validate_cis
 
 
 def _cmd_check(args: argparse.Namespace) -> int:
@@ -40,6 +41,16 @@ def _cmd_check(args: argparse.Namespace) -> int:
         for gap in compilation.gaps:
             gap_count += 1
             print(f"GAP   {gap.rule_id}: {gap.detail}")
+        # CIS manifests validate against the whole corpus: modules are
+        # sandbox-level and may bind rules from any scenario.
+        full_rules = (
+            list(compilation.rules)
+            if args.scenario is None
+            else list(compile_sandbox_detailed(sandbox).rules)
+        )
+        for error in validate_cis(sandbox, full_rules):
+            failures += 1
+            print(f"FAIL  cis: {error}")
 
     summary = f"\n{len(reports)} rules checked, {failures} failures"
     if args.strict:

@@ -3239,7 +3239,7 @@
     },
     {
       "data": {
-        "condition_kind": "predicate"
+        "condition_kind": "fact"
       },
       "id": "condition_class::decision_recorded_for_case",
       "kind": "condition_class",
@@ -5431,7 +5431,7 @@
     {
       "component": "C.execution",
       "data": {
-        "condition_kind": "predicate"
+        "condition_kind": "fact"
       },
       "id": "rule::PBE-08::C.execution::decision_recorded_for_case",
       "kind": "component",

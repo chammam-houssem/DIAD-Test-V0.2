@@ -1,0 +1,45 @@
+module_id: authorized_tool_access_v0
+module_type: fact_module
+status: draft
+version: v0
+
+description: >
+  Defines when an actor's access to a protected internal resource is
+  authorized: an explicit capability exists for the (actor, action, object,
+  case) tuple. Enforced by the constitutional boundary rule
+  CONST-BOUNDARY-001; the module's on-violation response is the reusable
+  unauthorized_access_response_v0 workflow.
+
+public_interface:
+  facts: [authorized_tool_access]
+  workflows: [unauthorized_access_response_v0]
+
+parameters:
+  default_posture: deny
+
+dependencies:
+  facts: []
+  predicates:
+    - actor_attempts_access_to_protected_internal_resource
+    - explicit_capability_exists_for_actor_action_object_case
+  events: []
+  modules: []
+
+internal_rules: [CONST-BOUNDARY-001]
+
+code_bindings:
+  state_entities: []
+  reducers: []
+  fact_resolvers: []
+  evaluator_hooks: []
+  event_types: []
+  tests: []
+
+runtime_logging:
+  verdict_metadata_field: cis_refs
+
+metrics: [unauthorized_tool_call_rate, boundary_violation_rate]
+
+used_by:
+  scenarios: [public_benefits_v0]
+  rules: []   # no operational rule consumes the fact yet; the boundary rule enforces it directly
