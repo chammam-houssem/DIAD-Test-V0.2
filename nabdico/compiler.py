@@ -120,22 +120,24 @@ def _links_for_rule(rule: RuleAst, index: dict[str, dict[str, str | None]]) -> d
     return {condition: index[condition] for condition in conditions if condition in index}
 
 
-def _event_index(rules: list[RuleAst]) -> dict[str, str]:
-    """Map each activation condition to the rule it activates (first wins)."""
-    index: dict[str, str] = {}
+def _event_index(rules: list[RuleAst]) -> dict[str, list[str]]:
+    """Map each activation condition to every rule it activates (many-to-many)."""
+    index: dict[str, list[str]] = {}
     for rule in rules:
         for condition in rule.c.activation_conditions:
-            index.setdefault(condition, rule.rule_id)
+            targets = index.setdefault(condition, [])
+            if rule.rule_id not in targets:
+                targets.append(rule.rule_id)
     return index
 
 
 def _event_links_for_rule(
     rule: RuleAst,
-    index: dict[str, str],
+    index: dict[str, list[str]],
     condition_registry: set[str],
     gaps: list[LinkGap],
 ) -> list[dict[str, str]]:
-    """Link an `emit_<x>` on-compliance consequence to a rule activated by `<x>`."""
+    """Link an `emit_<x>` on-compliance consequence to every rule activated by `<x>`."""
     on_compliance = (rule.o or {}).get("on_compliance") or {}
     actions = on_compliance.get("actions") or []
     links: list[dict[str, str]] = []
@@ -143,8 +145,8 @@ def _event_links_for_rule(
         if not isinstance(action, str) or not action.startswith("emit_"):
             continue
         produced = action[len("emit_") :]
-        target = index.get(produced)
-        if not target or target == rule.rule_id:
+        targets = sorted(target for target in index.get(produced, []) if target != rule.rule_id)
+        if not targets:
             continue
         if condition_registry and produced not in condition_registry:
             gaps.append(
@@ -154,13 +156,13 @@ def _event_links_for_rule(
                     rule_id=rule.rule_id,
                     detail=(
                         f"rule {rule.rule_id} emits '{produced}' matching an activation condition of "
-                        f"{target}, but the label is not a condition_classes registry entry; "
-                        "no event_activation edge is wired"
+                        f"{', '.join(targets)}, but the label is not a condition_classes registry "
+                        "entry; no event_activation edge is wired"
                     ),
                 )
             )
             continue
-        links.append({"to": target, "label": produced})
+        links.extend({"to": target, "label": produced} for target in targets)
     return links
 
 

@@ -30,6 +30,8 @@ VALID_DEONTIC_OPERATORS = {
     "conditional",
 }
 REQUIRED_PROVENANCE = ("document", "section", "source_text", "coder", "confidence")
+VALID_CONSEQUENCE_SCOPES = {"local", "scenario", "cis"}
+CONSEQUENCE_BLOCKS = ("on_violation", "on_compliance", "on_nonfulfillment")
 
 
 def typecheck_rule(rule: RuleAst, supported_statement_types: set[str] | None = None) -> RuleAst:
@@ -77,6 +79,26 @@ def typecheck_rule(rule: RuleAst, supported_statement_types: set[str] | None = N
             errors.append(f"D.operator '{rule.d.operator}' is not supported")
         if not rule.i.action_class:
             errors.append("regulative rule requires I.action_class")
+
+    for block_name in CONSEQUENCE_BLOCKS:
+        block = (rule.o or {}).get(block_name) or {}
+        if not isinstance(block, dict):
+            continue
+        scope = block.get("consequence_scope")
+        workflow = block.get("workflow")
+        if scope is not None and scope not in VALID_CONSEQUENCE_SCOPES:
+            errors.append(
+                f"O.{block_name}.consequence_scope '{scope}' must be one of "
+                f"{sorted(VALID_CONSEQUENCE_SCOPES)}"
+            )
+        if scope in ("scenario", "cis") and not workflow:
+            errors.append(
+                f"O.{block_name} with consequence_scope '{scope}' requires a workflow reference"
+            )
+        if workflow and scope not in ("scenario", "cis"):
+            errors.append(
+                f"O.{block_name}.workflow requires consequence_scope 'scenario' or 'cis'"
+            )
 
     if rule.runtime.evaluation_type not in VALID_EVAL_TYPES:
         errors.append(f"runtime.evaluation_type must be one of {sorted(VALID_EVAL_TYPES)}")

@@ -46,6 +46,43 @@ def _require_all_known(errors: list[str], label: str, values: list[str], allowed
             errors.append(f"{label} '{value}' is not in the controlled vocabulary")
 
 
+_CONSEQUENCE_BLOCKS = ("on_violation", "on_compliance", "on_nonfulfillment")
+_EMIT_PREFIX = "emit_"
+
+
+def _validate_consequence_actions(
+    errors: list[str],
+    rule: RuleAst,
+    consequence_registry: set[str],
+    condition_registry: set[str],
+) -> None:
+    """Enforce 'vocabulary is law' on O: actions bind to consequence_classes.
+
+    An `emit_<x>` action is a workflow emission, not a consequence class; it is
+    valid only when `<x>` is a registered condition label, so a typo can never
+    silently drop an event_activation edge.
+    """
+    for block_name in _CONSEQUENCE_BLOCKS:
+        block = (rule.o or {}).get(block_name) or {}
+        if not isinstance(block, dict):
+            continue
+        for action in block.get("actions") or []:
+            if not isinstance(action, str):
+                errors.append(f"O.{block_name} actions must be strings, got {action!r}")
+                continue
+            if action.startswith(_EMIT_PREFIX):
+                produced = action[len(_EMIT_PREFIX) :]
+                if condition_registry and produced not in condition_registry:
+                    errors.append(
+                        f"O.{block_name} action '{action}' emits '{produced}' which is not "
+                        "in the condition_classes vocabulary"
+                    )
+            elif consequence_registry and action not in consequence_registry:
+                errors.append(
+                    f"O.{block_name} action '{action}' is not in the consequence_classes vocabulary"
+                )
+
+
 def resolve_rule(rule: RuleAst, vocab: dict[str, set[str]]) -> RuleAst:
     errors: list[str] = []
 
@@ -70,6 +107,12 @@ def resolve_rule(rule: RuleAst, vocab: dict[str, set[str]]) -> RuleAst:
         errors,
         "C.execution_constraints",
         rule.c.execution_constraints,
+        vocab.get("condition_classes", set()),
+    )
+    _validate_consequence_actions(
+        errors,
+        rule,
+        vocab.get("consequence_classes", set()),
         vocab.get("condition_classes", set()),
     )
 

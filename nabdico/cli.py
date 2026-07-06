@@ -7,12 +7,15 @@ from pathlib import Path
 
 from nabdico.compiler import check_sandbox, compile_sandbox, compile_sandbox_detailed
 from nabdico.exceptions import NabdicoError
+from nabdico.frontend.registries import validate_registries
+from nabdico.frontend.resolve import load_vocab
 from nabdico.ir.graph import build_component_graph
 
 
 def _cmd_check(args: argparse.Namespace) -> int:
+    sandbox = Path(args.sandbox)
     try:
-        reports = check_sandbox(Path(args.sandbox), args.scenario)
+        reports = check_sandbox(sandbox, args.scenario)
     except NabdicoError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
@@ -25,8 +28,24 @@ def _cmd_check(args: argparse.Namespace) -> int:
             print(f"FAIL  {report.rule_id}")
             for error in report.errors:
                 print(f"      error: {error}")
-    print(f"\n{len(reports)} rules checked, {failures} failures")
-    return 1 if failures else 0
+
+    registry_errors = validate_registries(sandbox, load_vocab(sandbox))
+    for error in registry_errors:
+        failures += 1
+        print(f"FAIL  registries: {error}")
+
+    gap_count = 0
+    if args.strict and not failures:
+        compilation = compile_sandbox_detailed(sandbox, args.scenario)
+        for gap in compilation.gaps:
+            gap_count += 1
+            print(f"GAP   {gap.rule_id}: {gap.detail}")
+
+    summary = f"\n{len(reports)} rules checked, {failures} failures"
+    if args.strict:
+        summary += f", {gap_count} link gaps"
+    print(summary)
+    return 1 if failures or gap_count else 0
 
 
 def _cmd_compile(args: argparse.Namespace) -> int:
@@ -61,6 +80,11 @@ def build_parser() -> argparse.ArgumentParser:
     check = subparsers.add_parser("check", help="validate all rule YAML files in a sandbox")
     check.add_argument("sandbox")
     check.add_argument("--scenario", default=None, help=scenario_help)
+    check.add_argument(
+        "--strict",
+        action="store_true",
+        help="also fail on link gaps (unregistered condition labels in cross-rule links)",
+    )
     check.set_defaults(func=_cmd_check)
 
     compile_cmd = subparsers.add_parser("compile", help="compile all sandbox rules to stable IR JSON")

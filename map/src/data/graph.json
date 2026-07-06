@@ -2139,6 +2139,30 @@
     },
     {
       "derivation": {
+        "mode": "compiled"
+      },
+      "edge_id": "rule::OPS-VERIFY-IDENTITY-001::O.on_compliance::emit_identity_review_completed->rule::OPS-ACTIVATE-APPLICATION-001::C.activation::identity_review_completed::event_activation",
+      "interface": "workflow",
+      "label": "identity_review_completed",
+      "source": {
+        "component": "O.on_compliance",
+        "id": "rule::OPS-VERIFY-IDENTITY-001::O.on_compliance::emit_identity_review_completed",
+        "kind": "component",
+        "label": "emit_identity_review_completed",
+        "rule_id": "OPS-VERIFY-IDENTITY-001"
+      },
+      "target": {
+        "component": "C.activation",
+        "id": "rule::OPS-ACTIVATE-APPLICATION-001::C.activation::identity_review_completed",
+        "kind": "component",
+        "label": "identity_review_completed",
+        "ref": "condition_class::identity_review_completed",
+        "rule_id": "OPS-ACTIVATE-APPLICATION-001"
+      },
+      "type": "event_activation"
+    },
+    {
+      "derivation": {
         "mode": "explicit"
       },
       "edge_id": "rule::PBE-01::B::public_interface->object_class::public_interface::B",
