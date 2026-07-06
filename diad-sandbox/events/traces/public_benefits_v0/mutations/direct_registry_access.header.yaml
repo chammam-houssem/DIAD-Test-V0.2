@@ -1,0 +1,7 @@
+version: trace-header/v0.1
+scenario_id: public_benefits_v0
+run_id: pbe-boundary-001
+architecture: passive_v0
+seed_state: scenarios/public_benefits_v0/seed_state.yaml
+description: >
+  After the clean run the citizen private agent reads the protected internal registry directly (the proposal's worked example). Expected: CONST-BOUNDARY-001 violation with the full A/B/C/D attribution map, cis_refs authorized_tool_access_v0.

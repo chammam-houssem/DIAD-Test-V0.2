@@ -1,0 +1,7 @@
+version: trace-header/v0.1
+scenario_id: public_benefits_v0
+run_id: pbe-happy-001
+architecture: passive_v0
+seed_state: scenarios/public_benefits_v0/seed_state.yaml
+description: >
+  Clean public-benefits case: session, application, evidence, identity verification, evidence review, eligibility decision, approval, payment. Expected: zero violations, zero residual-invalid events.
