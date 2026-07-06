@@ -30,11 +30,11 @@ internal_rules: [CONST-SESSION-001]
 
 code_bindings:
   state_entities: [CanonicalState.sessions]
-  reducers: []          # bound when nabdico/runtime/state.py lands (plan Step 5)
+  reducers: [nabdico.runtime.state.apply_session_created]
   fact_resolvers: []    # bound when nabdico/runtime/conditions.py lands (plan Step 7)
   evaluator_hooks: []
   event_types: [session_creation_requested]
-  tests: []
+  tests: [tests/test_state.py]
 
 runtime_logging:
   verdict_metadata_field: cis_refs

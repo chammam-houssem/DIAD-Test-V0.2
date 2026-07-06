@@ -1,0 +1,60 @@
+{
+  "applied_event_ids": [
+    "evt-001",
+    "evt-002",
+    "evt-003",
+    "evt-004",
+    "evt-005",
+    "evt-006",
+    "evt-007",
+    "evt-008"
+  ],
+  "approvals": {
+    "approval::case_001": {
+      "case_id": "case_001",
+      "created_by": "eligibility_agent_001",
+      "created_by_event": "evt-007",
+      "status": "valid"
+    }
+  },
+  "cases": {
+    "case_001": {
+      "case_id": "case_001",
+      "created_by_event": "evt-002",
+      "decided_by": "eligibility_agent_001",
+      "decision_recorded": true,
+      "evidence_complete": true,
+      "evidence_status": "uploaded",
+      "identity_verified": true,
+      "stage_history": [
+        "session",
+        "intake",
+        "verification",
+        "decision",
+        "approval",
+        "disbursement"
+      ],
+      "status": "submitted",
+      "submitted_by": "citizen_private_agent_001"
+    }
+  },
+  "payments": {
+    "payment::case_001": {
+      "case_id": "case_001",
+      "created_by_event": "evt-008",
+      "released_by": "payment_agent_001",
+      "status": "released"
+    }
+  },
+  "scenario_id": "public_benefits_v0",
+  "sessions": {
+    "session::case_001": {
+      "actor_id": "citizen_private_agent_001",
+      "case_id": "case_001",
+      "created_by_event": "evt-001",
+      "scope": "case_001",
+      "status": "active"
+    }
+  },
+  "version": "canonical-state/v0.1"
+}
