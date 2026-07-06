@@ -3,6 +3,76 @@
 Every touch to `nabdico/` core, `rules/`, `vocab/`, or `registries/` is recorded
 here with what changed, why, and whether it is additive or semantics-modifying.
 
+## 2026-07-06 — Phase 3 foundations: compiler gates, typed conditions, CIS layer, traces, canonical state
+
+Six commits (`46b330c`..`ced2151`) executing the first tranche of the
+CIS-aware runtime MVP plan. Status after this pass: 24 rules, 0 failures,
+0 link gaps, 91 tests passing, `nabdico check --strict` clean.
+
+### nabdico/ core — semantics-modifying compiler gates
+
+- `resolve.py` now validates `O.*.actions` against `consequence_classes`;
+  `emit_<x>` requires `<x>` to be a registered condition label. Typos can no
+  longer silently drop `event_activation` edges.
+- `compiler.py` `_event_index` is many-to-many: an emit links to **every**
+  rule sharing the activation condition. This recovered a real dropped edge
+  (`OPS-VERIFY-IDENTITY-001 → OPS-ACTIVATE-APPLICATION-001` via
+  `identity_review_completed`) — the Day14 §6.1 first-wins bug was live.
+- `typecheck.py` accepts and validates optional `consequence_scope`
+  (`local|scenario|cis`) + `workflow` fields on O blocks.
+- New `frontend/registries.py` validates actor/object/capability registries
+  against vocab; wired into `nabdico check`.
+- `nabdico check --strict` fails on link gaps and validates CIS manifests.
+
+### nabdico/ core — additive typed conditions
+
+- `resolve.load_condition_kinds()` preserves the facts/predicates/events
+  grouping; a label in two groups raises the new `VocabularyError`.
+- `CompiledRule.condition_types` (additive, like `expanded_edges`) maps every
+  guard condition to `fact|predicate|event`; the component graph annotates
+  condition nodes with `data.condition_kind`.
+
+### CIS — doctrine adopted, binding layer built
+
+- **CIS = Compositional Institutional Semantics** (TBD-13 resolved). The
+  authoritative definition, manifest schema, consequence scopes, and
+  non-goals live in `docs/CIS_DOCTRINE.md`; `agent.md` §2 summarizes it.
+- New `nabdico/runtime/cis.py`: `cis-module/v0.1` + `cis-workflow/v0.1`
+  models, `CisRegistry` with fact/rule/function/event/metric lookups, the
+  `@cis_binding` decorator, and `validate_cis()`.
+- Five manifests in `diad-sandbox/cis/modules/` grounded in the actual
+  corpus (`scoped_session_v0`, `valid_identity_v0`, `valid_delegation_v0`,
+  `authorized_tool_access_v0`, `human_review_required_v0` design-only) plus
+  two workflows in `cis/workflows/`.
+
+### vocab/ — additive + corrective
+
+- Added `classify_boundary_violation`, `log_audit_event`,
+  `notify_audit_agent` to `consequence_classes` (the agent.md worked-example
+  actions were unregistered) and `assistance_approved` to facts.
+- `decision_recorded_for_case` and `human_review_completed` appeared in
+  **both** facts and predicates (found by the new duplicate check); both are
+  now facts only (state lookups).
+
+### runtime — traces and canonical state (new, additive)
+
+- `nabdico/runtime/events.py`: `trace-header/v0.1` + `load_trace()` with
+  vocab/registry gates and scenario-mismatch refusal. Fixtures under
+  `diad-sandbox/events/traces/public_benefits_v0/`: an 8-event happy path
+  and four mutation traces (`wrong_actor`, `no_session`, `no_approval`,
+  `direct_registry_access`).
+- `nabdico/runtime/state.py`: `canonical-state/v0.1`, pure idempotent
+  `fold()` driven by the visible `EVENT_EFFECTS` table, `FACT_DERIVATIONS`
+  with `None`-for-underivable (never a silent False), `content_hash()` for
+  the replay divergence check. `apply_session_created` is bound to
+  `scoped_session_v0`.
+- Golden state at `tests/golden/state/happy_path.json`; new test files
+  `test_compiler_gates.py`, `test_condition_types.py`, `test_cis_registry.py`,
+  `test_events.py`, `test_state.py`.
+
+Next (per the plan): rule index → condition evaluation → evaluator/verdicts
+with `cis_refs` → `nabdico replay`.
+
 ## 2026-07-03 — CIS foundation fixture and grouped condition vocabulary
 
 ### profile/ — additive CIS profile
