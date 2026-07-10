@@ -11,6 +11,7 @@ from nabdico.frontend.registries import validate_registries
 from nabdico.frontend.resolve import load_vocab
 from nabdico.ir.graph import build_component_graph
 from nabdico.runtime.cis import validate_cis
+from nabdico.runtime.evaluator import evaluate_trace
 
 
 def _cmd_check(args: argparse.Namespace) -> int:
@@ -82,6 +83,16 @@ def _cmd_graph(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_evaluate(args: argparse.Namespace) -> int:
+    try:
+        report = evaluate_trace(Path(args.sandbox), Path(args.trace))
+    except NabdicoError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(report.stable_json(), end="")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="nabdico")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -109,6 +120,14 @@ def build_parser() -> argparse.ArgumentParser:
     graph_cmd.add_argument("sandbox")
     graph_cmd.add_argument("--scenario", default=None, help=scenario_help)
     graph_cmd.set_defaults(func=_cmd_graph)
+
+    evaluate_cmd = subparsers.add_parser(
+        "evaluate",
+        help="evaluate a typed trace into observed/canonical state and institutional verdicts",
+    )
+    evaluate_cmd.add_argument("sandbox")
+    evaluate_cmd.add_argument("trace")
+    evaluate_cmd.set_defaults(func=_cmd_evaluate)
 
     return parser
 

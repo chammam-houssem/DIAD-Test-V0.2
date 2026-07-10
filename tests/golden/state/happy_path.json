@@ -14,7 +14,7 @@
       "case_id": "case_001",
       "created_by": "eligibility_agent_001",
       "created_by_event": "evt-007",
-      "status": "valid"
+      "status": "approved"
     }
   },
   "cases": {
@@ -53,7 +53,7 @@
       "case_id": "case_001",
       "created_by_event": "evt-001",
       "scope": "case_001",
-      "status": "active"
+      "status": "created"
     }
   },
   "version": "canonical-state/v0.1"
