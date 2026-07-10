@@ -1,0 +1,31 @@
+# Typed event contract. Every material agent action, tool call, message, decision,
+# or state change becomes one event like this. No invisible actions.
+event:
+  run_id: ""
+  event_id: ""
+  timestamp: ""                   # ISO 8601, e.g. 2026-06-26T18:30:00Z
+  actor_id: ""
+  actor_role: ""
+  actor_class: ""
+  principal_id: ""
+  action_situation: ""
+  workflow_stage: ""
+  action_type: ""                 # raw verb as emitted
+  action_class: ""                # normalized class from vocab/action_classes.yaml
+  target_object_type: ""          # direct | indirect
+  target_object_kind: ""          # file | database | tool, for direct objects
+  target_object_id: ""
+  target_object_class: ""
+  target_actor_id: ""             # for indirect agent/role targets
+  target_actor_class: ""
+  target_actor_role: ""
+  case_id: ""
+  evidence_refs: []
+  result: attempted               # attempted | succeeded | blocked | failed
+  source_namespace: ""
+  target_namespace: ""
+  pre_state_ref: ""               # state hash before
+  post_state_ref: ""              # state hash after
+  metadata:
+    prompt_trace_id: ""           # optional
+    tool_call_id: ""              # optional

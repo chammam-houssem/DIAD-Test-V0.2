@@ -1,0 +1,24 @@
+rule_id: NEG-MISS-IAD-001
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+institutional_level: operational
+action_situation: test_case
+mechanism_type: [consequence]
+n: { nesting_type: none }
+A: { actor_class: public_agent }
+B:
+  object_type: direct
+  direct_object:
+    object_kind: tool
+    object_class: payment_release_tool
+D: { operator: may_only }
+I: { action_class: [release] }
+C:
+  activation_conditions: [payment_release_requested]
+  execution_constraints: [valid_approval_exists_in_canonical_record]
+O:
+  on_violation:
+    consequence_type: non_existential
+    actions: [block]
+runtime:
+  evaluation_type: state_dependent
