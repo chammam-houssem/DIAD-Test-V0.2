@@ -191,3 +191,37 @@ anything after 2026-06-28.
   are left intact as dated ledger prose.
 - This entry records the agent action for the documentation-audit pass requested
   on 2026-07-10. Core/runtime changes themselves are in `NABDICO_CHANGES_LOG.md`.
+
+## 2026-07-10 - Plan ledgers created; agent.md rebased on the implemented system
+
+- Ingested two external planning documents supplied by the user
+  (`DIAD_Stepped_Plan_v0.2.md` — concept note, repo verdict, scenario
+  portfolio; `DIAD_PRC_Python_Trace_Compiler_Spec_v2_OTel.docx.md` — the
+  trace-compiler implementation spec) and captured them as two living goal
+  ledgers:
+  - `docs/Plan_conceptual.md` — DIAD thesis, nABDICO v0.2 commitments, the
+    repository verdict, semantic gaps, the baseline + two flagship scenarios
+    with their CIS modules/mutations/metrics, scoped CIS fact instances, the
+    9-step implementation order, and the MVP line. Checkbox convention with
+    dated `✔ / ◐ / ✗` notes; evaluator + observed/canonical items pre-ticked
+    against commit `f9c9782`.
+  - `docs/Plan_technical.md` — the full PRC spec (event envelope, state
+    domains, fact registry, policy evaluation, findings/metrics/run bundle,
+    OTel-first adapters), a reconciliation table against the existing
+    `nabdico/` runtime, the 10-step build plan and definition of done as
+    checkboxes, and the packaging open decision (TBD-16).
+- Rewrote `agent.md` to match the implemented system and current goals: flat
+  B schema, real typecheck enums, §5.1 vocabulary tables (actor classes/roles,
+  action classes, object kinds/classes/properties), §5.2 direct-vs-indirect B
+  doctrine (indirect blocked on new TBD-14), §6 worked examples transcribed
+  from the actual corpus files, §7 real folder tree, §8 the shipped evaluator
+  and two-tier state, §10 register extended (TBD-14/15/16), and new §12 making
+  log updates + plan-checkbox ticking mandatory every pass, with the MVP line
+  defined.
+- Fixed two stale enum comments in `templates/rule_regulative.yaml`
+  (`logical_operator`, `statement_role`) to match `typecheck.py`.
+- Verification: `python -m pytest -q` → 107 passed;
+  `nabdico check diad-sandbox --strict` → 24 rules, 0 failures, 0 link gaps.
+- Also recorded in `NABDICO_CHANGES_LOG.md` (2026-07-10 manual-rebase entry)
+  because this pass closes divergences that ledger had tracked open since
+  2026-07-02/03.

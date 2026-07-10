@@ -3,6 +3,45 @@
 Every touch to `nabdico/` core, `rules/`, `vocab/`, or `registries/` is recorded
 here with what changed, why, and whether it is additive or semantics-modifying.
 
+## 2026-07-10 — Governing manual rebased on the implemented system; plan ledgers created
+
+No `nabdico/` core, `rules/`, `vocab/`, or `registries/` change. Recorded here
+because this pass resolves manual/corpus divergences this ledger has tracked
+since 2026-07-02/03, and installs the goal-tracking discipline future entries
+will reference.
+
+- **`agent.md` rewritten to match the implemented system.** The two
+  long-flagged divergences are resolved in the manual's favor of the corpus:
+  §6.1 now shows the actual `CONST-BOUNDARY-001`
+  (`object_class: protected_internal_resource`, flat B) and §7 shows the real
+  scenario-first layout (`rules/<scenario>/{constitutional,operational}/`,
+  `cis/`, `views/`, profile v0.1+v0.2, header+jsonl traces). Further: §5's
+  skeleton now uses the **flat implemented B shape** (the nested
+  `direct_object:` form never matched `frontend/model.py`); real enum values
+  from `typecheck.py` (`logical_operator: all|any|before|after|none`,
+  `statement_role: …|supporting`, normalized deontics, `consequence_scope`);
+  new §5.1 vocabulary tables (5 actor classes, 14 roles, 23 action classes,
+  13 object classes, 9 direct kinds); new §5.2 direct-vs-indirect B doctrine;
+  §8 rewritten around the shipped evaluator (verdict statuses, obligations,
+  two-tier state, `cis_refs`, `EVENT_LABELS` adapters); §12 added (logging +
+  plan-checklist duty, MVP line).
+- **Open-decision register extended, not silently resolved:** TBD-14
+  (indirect-B semantics: agent/role target vs Concept Note v0.2 mediating
+  surface — no indirect rule may be authored until settled), TBD-15
+  (`typed-event/v0.2` adoption), TBD-16 (PRC `diad_trace_compiler/` packaging
+  vs `nabdico/runtime/` evolution). TBD-03/05/09/11/12 defaults refreshed to
+  current reality.
+- **`docs/Plan_conceptual.md` and `docs/Plan_technical.md` created** from the
+  DIAD Concept Note + Stepped Plan v0.2 and the PRC Trace Compiler Spec v0.1
+  (OTel edition) respectively — living goal ledgers with checkbox+dated-note
+  convention; evaluator and observed/canonical-split items pre-ticked with
+  `f9c9782` evidence.
+- **`templates/rule_regulative.yaml`** — two stale enum comments corrected to
+  the typechecker's actual sets (`logical_operator`, `statement_role`).
+  Comments only; no field changes; templates are not compiled.
+- Validation: `python -m pytest -q` → 107 passed;
+  `nabdico check diad-sandbox --strict` → 24 rules, 0 failures, 0 link gaps.
+
 ## 2026-07-10 — Phase 3 v0.2: the passive evaluator and two-tier observed/canonical state
 
 Commit `f9c9782` ("phase 3 v0.2"). This is the pass where the runtime stops

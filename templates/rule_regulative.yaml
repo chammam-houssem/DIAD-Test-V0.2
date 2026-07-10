@@ -17,8 +17,8 @@ iad_rule_type: []                 # position | boundary | choice | aggregation |
 mechanism_type: []                # monitoring | compliance | consequence | collective_choice_rulemaking
 n:
   nesting_type: none              # none | horizontal | vertical | component_level
-  logical_operator: null          # and | or | xor | not | null
-  statement_role: none            # monitored | consequential | monitoring | none
+  logical_operator: null          # all | any | before | after | none | null
+  statement_role: none            # none | monitored | consequential | supporting
 A:
   actor_class: ""
   actor_role: ""                  # optional
