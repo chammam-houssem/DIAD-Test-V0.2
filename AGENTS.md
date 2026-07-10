@@ -15,7 +15,8 @@ open design decisions.
   `nabdico check`.
 - `nabdico/` — the compiler package: `frontend/` (load/resolve/typecheck),
   `ir/` (lowering, component graph), `events/` (typed event contract),
-  `compiler.py`, `cli.py`.
+  `runtime/` (CIS registry, canonical/observed state, and the Phase 3 passive
+  `evaluator`), `compiler.py`, `cli.py`.
 - `diad-sandbox/rules/<scenario>/{constitutional,operational}/` — the rule
   corpus, split per scenario (`public_benefits_v0`,
   `simple_identity_activation_v0`, `document_disclosure_v0`). One rule per
@@ -36,10 +37,14 @@ open design decisions.
   IR JSON (`--scenario <id>` scopes to one scenario).
 - `python -m nabdico.cli graph diad-sandbox`: emit the global component graph
   JSON (component/event links, link gaps).
+- `python -m nabdico.cli evaluate diad-sandbox <trace.jsonl>`: run the Phase 3
+  passive evaluator over a typed trace and emit the stable
+  `evaluation-report/v0.1` JSON (verdicts, obligations, observed/canonical
+  state, divergences, `cis_refs`).
 - `python scripts/validate_rules.py diad-sandbox`: legacy wrapper equivalent
   to `nabdico check`.
 - `python -m pytest -q`: run the full test suite (compiler, IR/graph,
-  scenario scoping, golden-output diffs).
+  scenario scoping, runtime state, evaluator, golden-output diffs).
 - `cd map && npm install && npm run regen-data && npm run dev`: regenerate the
   mapper's compiled data (full library — `rules.json`, `graph.json`,
   `views.json`) and start the dev server.
@@ -58,8 +63,9 @@ grouped by scenario then institutional level, e.g.
 
 ## Testing Guidelines
 
-`pytest` is the primary regression check (30 tests as of this writing,
-including golden-output diffs and per-scenario compile tests). After changing
+`pytest` is the primary regression check (107 tests as of this writing,
+including golden-output diffs, per-scenario compile tests, runtime state, and
+evaluator tests). After changing
 `nabdico/` core or moving rule files, run `python -m pytest -q` and confirm
 `git diff tests/golden/*.json` is empty unless the change is intentionally
 semantic. For script changes, also run

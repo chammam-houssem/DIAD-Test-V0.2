@@ -3,6 +3,78 @@
 Every touch to `nabdico/` core, `rules/`, `vocab/`, or `registries/` is recorded
 here with what changed, why, and whether it is additive or semantics-modifying.
 
+## 2026-07-10 — Phase 3 v0.2: the passive evaluator and two-tier observed/canonical state
+
+Commit `f9c9782` ("phase 3 v0.2"). This is the pass where the runtime stops
+being only reducers and becomes an actual **trace evaluator** that produces
+institutional verdicts. Status after this pass: 24 rules, 0 failures, 0 link
+gaps, `nabdico check --strict` clean, **107 tests passing** (was 91).
+
+### nabdico/runtime/evaluator.py — new module (the Phase 3 core)
+
+- `evaluate_trace(sandbox, trace) -> EvaluationReport`: the pure passive
+  evaluator over frozen compiled rules + a typed trace. Versioned output
+  (`evaluation-report/v0.1`), `stable_json()` for byte-stable reports.
+- **Rule index with tiered matching.** `RuleIndex` scores candidate rules
+  against each event by anchor dimensions (`action_situation`, `action_class`,
+  `object_class`, actor); `MatchDiagnostics`/`NearMiss` record why a rule was or
+  was not selected. No rule match → `residual_unclassified` (the matrix-gap
+  signal agent.md §8 requires), never a silent pass.
+- **Condition evaluation by kind.** `resolve_condition()` dispatches on the
+  compiled `condition_types` kind: `event` labels via reviewed protocol adapters
+  (`EVENT_LABELS`, keyed by `(situation, action, object_class)` — never inferred
+  from `_requested`/`_exists` suffixes), `fact` labels via canonical state, and
+  `predicate` labels via registered resolvers (e.g. `_capability_exists` over the
+  capability registry). Unresolvable → `not_evaluable`, never silent false.
+- **Verdicts.** `RuleVerdict` carries status
+  (`valid|invalid|not_evaluable|not_applicable|residual_unclassified`), failed
+  nABDICO dimensions, failed/unresolved condition labels, failure labels, and
+  **`cis_refs`** (the CIS modules owning any failed public fact, via
+  `CisRegistry`). `EventEvaluation` aggregates per-event; `EvaluationReport`
+  adds observed/canonical state, state hashes, `divergences`, and an
+  `EvaluationSummary` (invalid/not-evaluable/residual rates).
+- **Obligations.** `ObligationTracker` + explicit `OBLIGATION_SPECS` implement
+  temporal "must happen before milestone" duties for `PBE-03`, `PBE-04`, and
+  `PBE-06` (identity-before-eligibility, evidence-review-before-eligibility,
+  human-review-before-approval). Specs are reviewed and keyed by rule id, not
+  inferred — the frozen IR has no independent trigger/milestone field, and this
+  scoped debt is documented inline.
+
+### nabdico/runtime/state.py — two-tier observed vs canonical projection (semantics-modifying)
+
+- Split the single `fold()` into **two projections**: `OBSERVED_EVENT_EFFECTS`
+  (folds on technical `result: succeeded`) and `CANONICAL_EVENT_EFFECTS`
+  (verdict-gated institutional force — overrides session/approval creation with
+  the validity reducers `apply_session_created`/`apply_approval_created`).
+- New `EvaluationState` (observed + canonical + divergences), `StateDivergence`,
+  `observe_event()` (technical fold), `resolve_event()` (promotes a `valid`
+  event to canonical, else records a divergence), `fold_observed()`,
+  `promote_canonical()`, `load_evaluation_state()`.
+- This **resolves the open Layer-6 question** the Phase 3 state doc raised
+  ("should state fold all succeeded events, or should verdicts gate canonical
+  state?"): observed folds on technical success; canonical is verdict-gated.
+- Backward-compatible: `fold()`/`fold_trace()` now mean observed-only folding,
+  so pre-existing state callers keep working. Golden `happy_path.json` changed
+  by 4 lines (the observed projection differs from the old blended fold).
+
+### nabdico/cli.py — additive
+
+- New subcommand `nabdico evaluate <sandbox> <trace.jsonl>`: loads the trace,
+  runs `evaluate_trace`, prints the stable `EvaluationReport` JSON. `check`,
+  `compile`, `graph` unchanged.
+
+### tests — additive
+
+- New `tests/test_evaluator.py` (rule index, verdicts, obligations, residual
+  classification, determinism). `tests/test_state.py` expanded for the two-tier
+  model. Suite total 91 → 107.
+
+### docs
+
+- `docs/nABDICO_State_Phase3.md` and `docs/CIS_MODULE_INVENTORY.md` were added
+  in this commit but written against the 2026-07-06 pre-evaluator state; the
+  2026-07-10 doc-audit pass reconciled them with the shipped evaluator.
+
 ## 2026-07-06 — Phase 3 foundations: compiler gates, typed conditions, CIS layer, traces, canonical state
 
 Six commits (`46b330c`..`ced2151`) executing the first tranche of the

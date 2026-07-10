@@ -1,18 +1,27 @@
 # CIS Core Module Binding Inventory
 
 Generated 2026-07-06 for the five core CIS module manifests in
-`diad-sandbox/cis/modules/`.
+`diad-sandbox/cis/modules/`. **Refreshed 2026-07-10** for phase 3 v0.2.
 
 This inventory follows the source-of-truth order in `docs/CIS_DOCTRINE.md`:
 module manifests define CIS meaning, `@cis_binding` decorators are
 implementation evidence, and declared tests/trace fixtures verify the binding.
 
-## Validation Snapshot
+> **2026-07-10 (phase 3 v0.2).** The binding gaps below are unchanged — no new
+> `@cis_binding` fact resolvers were added — but the evaluator now *consumes*
+> CIS: `nabdico/runtime/evaluator.py` emits `cis_refs` on a `RuleVerdict` when a
+> failed public fact is owned by a module (via `CisRegistry`). The state
+> dispatch tables were also renamed: the single `EVENT_EFFECTS` became the
+> two-tier `OBSERVED_EVENT_EFFECTS` / `CANONICAL_EVENT_EFFECTS`; the code
+> references below are updated to match. See `NABDICO_CHANGES_LOG.md`
+> (2026-07-10) and `docs/nABDICO_State_Phase3.md` §20.
+
+## Validation Snapshot (refreshed 2026-07-10)
 
 - `python -m nabdico.cli check diad-sandbox --strict`
   - Result: 24 rules checked, 0 failures, 0 link gaps.
 - `python -m pytest tests/test_cis_registry.py tests/test_state.py -q`
-  - Result: 23 passed.
+  - Result: 27 passed (was 23 at the 2026-07-06 pass).
 
 ## Summary Matrix
 
@@ -20,7 +29,7 @@ implementation evidence, and declared tests/trace fixtures verify the binding.
 |---|---|---|---|---|---|---|---|
 | `authorized_tool_access_v0` | `authorized_tool_access` | `CONST-BOUNDARY-001` | none | none | none | none | none |
 | `human_review_required_v0` | `human_review_completed` | none | none | none, `status: design_only` | none | unbound `apply_human_review_completed`; unbound `FACT_DERIVATIONS["human_review_completed"]` | none |
-| `scoped_session_v0` | `scoped_session_exists` | `CONST-SESSION-001` | `PBE-01`, `PBE-02`, `PBE-08` | reducer `nabdico.runtime.state.apply_session_created`; event type `session_creation_requested` | `nabdico.runtime.state.apply_session_created` as `state_reducer` | `EVENT_EFFECTS[("boundary_entry", "invoke", "public_interface")]`; `FACT_DERIVATIONS["scoped_session_exists"]` | `tests/test_state.py` |
+| `scoped_session_v0` | `scoped_session_exists` | `CONST-SESSION-001` | `PBE-01`, `PBE-02`, `PBE-08` | reducer `nabdico.runtime.state.apply_session_created`; event type `session_creation_requested` | `nabdico.runtime.state.apply_session_created` as `state_reducer` | `CANONICAL_EVENT_EFFECTS[("boundary_entry", "invoke", "public_interface")]`; `FACT_DERIVATIONS["scoped_session_exists"]` | `tests/test_state.py` |
 | `valid_delegation_v0` | `valid_delegation_exists` | `CONST-DELEGATION-001` | `OPS-SUBMIT-APPLICATION-001` | event type `delegation_check_requested`; no reducer/resolver | none | none | none |
 | `valid_identity_v0` | `valid_identity_claim_exists` | `CONST-IDENTITY-CLAIM-001`, `OPS-VERIFY-IDENTITY-001` | `OPS-ACTIVATE-APPLICATION-001`, `CONST-ACTIVE-APPLICATION-001` | event type `identity_review_completed`; no reducer/resolver | none | unbound `apply_identity_verified` derives different fact `identity_verified`, not this public fact | none |
 
@@ -66,8 +75,11 @@ Python binding:
   - Stores `case_id`, `actor_id`, case scope, active status, and source event id.
   - Calls `_stage(state, event)`.
 - Dispatch:
-  - `EVENT_EFFECTS[("boundary_entry", "invoke", "public_interface")] = apply_session_created`.
-  - `fold()` invokes the reducer only for succeeded events.
+  - `CANONICAL_EVENT_EFFECTS[("boundary_entry", "invoke", "public_interface")] = apply_session_created`
+    (the canonical, verdict-gated tier; the observed tier uses
+    `observe_session_created`).
+  - `promote_canonical()` invokes the reducer only for succeeded events that the
+    evaluator scored `valid`.
 - Public fact derivation:
   - `FACT_DERIVATIONS["scoped_session_exists"] = _session_active`.
   - This is the actual fact resolver used by `CanonicalState.has_fact()` and `CanonicalState.facts_for()`.

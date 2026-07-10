@@ -8,9 +8,10 @@ renders them in the mapper. It is **not** a test agent.
 
 - **`agent.md`** is the skill/manual (grammar, procedure, rule format, open
   decisions) — read it first.
-- **`nabdico/`** is the working compiler: YAML → AST → resolve → typecheck →
-  IR, with a CLI (`nabdico check|compile|graph`) and 32 passing tests
-  (`pytest`).
+- **`nabdico/`** is the working compiler **and Phase 3 passive evaluator**:
+  YAML → AST → resolve → typecheck → IR → (typed trace → observed/canonical
+  state → verdicts), with a CLI (`nabdico check|compile|graph|evaluate`) and
+  107 passing tests (`pytest`).
 - **`diad-sandbox/`** is the data: a 24-rule corpus split into
   **scenario-scoped rule sets** under `diad-sandbox/rules/<scenario>/` (see
   below), controlled vocabularies, registries, and view manifests.
@@ -32,7 +33,8 @@ renders them in the mapper. It is **not** a test agent.
     vocabulary, profile, example rules, and three architecture profiles.
   - `validate_rules.py <sandbox>` — compatibility wrapper over `nabdico check`.
 - **`nabdico/`** — the compiler package (frontend load/resolve/typecheck, IR
-  lowering + component graph, events contract, CLI).
+  lowering + component graph, events contract, `runtime/` CIS registry +
+  observed/canonical state + the Phase 3 passive evaluator, CLI).
 - **`diad-sandbox/`** — the rule corpus, vocab, registries, scenarios, and
   view manifests. See `diad-sandbox/README.md`.
 - **`map/`** — the read-only mapper (React + React Flow). See `map/README.md`
@@ -67,6 +69,7 @@ python -m nabdico.cli check diad-sandbox
 python -m nabdico.cli check diad-sandbox --scenario document_disclosure_v0
 python -m nabdico.cli compile diad-sandbox
 python -m nabdico.cli graph diad-sandbox
+python -m nabdico.cli evaluate diad-sandbox diad-sandbox/events/traces/public_benefits_v0/happy_path.jsonl
 
 cd map && npm install && npm run regen-data && npm run dev
 ```

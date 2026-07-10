@@ -450,8 +450,9 @@ Our system is intentionally different in shape: one **YAML file per rule**
 (`RuleGraph.jsx`/`transform.js`, `NestedGraph.jsx`/`nestedTransform.js`,
 `StatementGraph.jsx`/`statementTransform.js`). As documented in
 `docs/MAPPER_VIEWS.md`, "the mapper is read-only... it renders the compiled
-graph; it cannot edit it," and `docs/Day14.md` explicitly defers the
-roadmap's Phase-2 "editing path (map ⇄ YAML)". **Everything below is a
+graph; it cannot edit it," and the roadmap
+(`DIAD_Technical_MVP_Roadmap_v0.1.md`) explicitly defers its Phase-2 "editing
+path (map ⇄ YAML)". **Everything below is a
 forward-looking design note for that deferred Phase-2 editing path — it does
 not change today's read-only behavior, and is not being implemented now.**
 
@@ -591,7 +592,8 @@ shortcut, not something that runs automatically on every drag tick).
 This section is **only a design note**. Our system stays fully read-only for
 now — no code in `map/src/` should be changed as a result of this document.
 It exists so that if/when the roadmap's deferred Phase-2 "editing path (map ⇄
-YAML)" is picked up (per `docs/Day14.md`), the two most reusable ideas from
+YAML)" is picked up (per `DIAD_Technical_MVP_Roadmap_v0.1.md`), the two most
+reusable ideas from
 INA-Mapper-Raw — (a) a shared-store table/form editor that regenerates network
 nodes via a subscription rather than a bespoke sync step, and (b)
 `parentId`/`extent:"parent"` subflow nodes with a mutable position store and

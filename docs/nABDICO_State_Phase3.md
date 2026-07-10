@@ -1,12 +1,23 @@
 # nABDICO State in the Repository - Phase 3 Implementation Update
 
-Generated: 2026-07-06
+Generated: 2026-07-06 · **Updated: 2026-07-10 (phase 3 v0.2 — evaluator shipped)**
 
-This report records the current implementation state of nABDICO in this
-repository and lays out the Phase 3 alignment work needed before the evaluator
-becomes the main integration surface. It is grounded in the current repo:
-24 rules, 3 scenarios, the grouped condition vocabulary, CIS manifests, typed
-event traces, canonical state reducers, and the compiler/IR code.
+> **2026-07-10 status update.** This report was written on 2026-07-06 as the
+> alignment map *before* the evaluator existed; it described §16 Layers 3–7 and
+> the verdict shape as pending. Commit `f9c9782` ("phase 3 v0.2") then shipped
+> the passive evaluator (`nabdico/runtime/evaluator.py`), a two-tier
+> observed/canonical state model in `nabdico/runtime/state.py`, and the
+> `nabdico evaluate` CLI command. **See §20 at the end for what actually
+> landed.** The intersection catalogue (§14), the alignment map (§15), and the
+> layered plan (§16) below remain accurate as the design intent; where the text
+> still says "pending"/"planned", read §20 for the current status. See
+> `NABDICO_CHANGES_LOG.md` (2026-07-10) for the full change record.
+
+This report records the implementation state of nABDICO in this repository and
+the Phase 3 alignment work behind the evaluator integration surface. It is
+grounded in the current repo: 24 rules, 3 scenarios, the grouped condition
+vocabulary, CIS manifests, typed event traces, canonical state reducers, the
+passive evaluator, and the compiler/IR code.
 
 Companion documents:
 
@@ -14,12 +25,14 @@ Companion documents:
 - `docs/CIS_DOCTRINE.md` is authoritative for CIS.
 - `docs/CIS_MODULE_INVENTORY.md` inventories current CIS module bindings.
 
-Validation snapshot:
+Validation snapshot (refreshed 2026-07-10):
 
 - `python -m nabdico.cli check diad-sandbox --strict`
   - 24 rules checked, 0 failures, 0 link gaps.
 - `python -m pytest -q`
-  - 91 passed.
+  - 107 passed (was 91 at the 2026-07-06 foundations pass).
+- `python -m nabdico.cli evaluate diad-sandbox <trace.jsonl>`
+  - emits a stable `evaluation-report/v0.1` JSON.
 
 ## 1. Phase 3 Goal
 
@@ -744,13 +757,16 @@ Verdicts should include:
 
 State folding should remain deterministic and idempotent.
 
-Open design question:
+Open design question — **resolved in phase 3 v0.2 (2026-07-10):**
 
 - Should state fold all succeeded events first and evaluate after, or should
   evaluator verdicts gate which events are canonical?
 
-Current implementation folds succeeded events independent of verdicts. Phase 3
-should make this explicit and document when an event becomes canonical.
+Resolved with a **two-tier projection**: the *observed* projection folds every
+`result: succeeded` event (`OBSERVED_EVENT_EFFECTS`, via `observe_event()`); the
+*canonical* projection is verdict-gated (`CANONICAL_EVENT_EFFECTS`, via
+`resolve_event()` — a `valid` verdict promotes the event, otherwise a
+`StateDivergence` is recorded). See §20 and `nabdico/runtime/state.py`.
 
 ### Layer 7: Metrics and Reports
 
@@ -774,9 +790,14 @@ Metrics should aggregate from rule and CIS metadata:
 7. `valid_identity_claim_exists` and `valid_delegation_exists` are graph-level
    facts but not canonical-state facts yet.
 8. `n` is represented and mapped, but not yet evaluated as temporal or
-   sequence semantics.
+   sequence semantics. **(Partly closed 2026-07-10:** the evaluator's
+   `ObligationTracker` now enforces a small set of reviewed before-milestone
+   obligations for `PBE-03`/`PBE-04`/`PBE-06`; general `n`-driven sequencing is
+   still not derived from the IR.)
 9. Profile checking is pooled across profiles, not strict per named profile.
-10. The evaluator verdict shape is still pending.
+10. ~~The evaluator verdict shape is still pending.~~ **Resolved 2026-07-10:**
+    `RuleVerdict`/`ObligationVerdict`/`EventEvaluation`/`EvaluationReport` ship
+    in `nabdico/runtime/evaluator.py` (`evaluation-report/v0.1`). See §20.
 
 ## 18. What Is Already Working
 
@@ -816,3 +837,75 @@ explicit system joins:
 Once those joins are closed, the evaluator can stay simple: a pure, auditable
 function over compiled rules, scenario context, CIS registry, typed traces, and
 canonical state.
+
+## 20. Phase 3 v0.2 — what shipped (2026-07-10)
+
+Commit `f9c9782` turned the plan above into a running evaluator. The pieces:
+
+### The passive evaluator (`nabdico/runtime/evaluator.py`)
+
+`evaluate_trace(sandbox, trace) -> EvaluationReport` is the pure `(compiled
+rules, scenario, CIS registry, typed trace, state) -> verdicts` function §19
+called for. It stays passive: it never blocks, only scores. Output is versioned
+`evaluation-report/v0.1` with a byte-stable `stable_json()`.
+
+- **Layer 3 (rule index) — done.** `RuleIndex` returns scored candidates per
+  event by anchor dimensions (`action_situation`, `action_class`,
+  `object_class`, actor); `MatchDiagnostics`/`NearMiss` explain each selection.
+  No candidate → `residual_unclassified` (the matrix-improvement signal), never
+  a silent pass.
+- **Layer 4 (condition evaluation by kind) — done.** `resolve_condition()`
+  dispatches on the compiled `condition_types` kind:
+  - `event` → reviewed protocol adapters (`EVENT_LABELS`, keyed by
+    `(situation, action, object_class)`), never inferred from label suffixes;
+  - `fact` → canonical state via `CanonicalState.has_fact()` /
+    `FACT_DERIVATIONS`;
+  - `predicate` → registered resolvers (e.g. `_capability_exists` over the
+    capability registry).
+  Unresolvable conditions return `not_evaluable`, never a silent false.
+- **Layer 5 (verdicts and attribution) — done.** `RuleVerdict` carries status
+  (`valid | invalid | not_evaluable | not_applicable | residual_unclassified`),
+  failed nABDICO dimensions, failed/unresolved condition labels, failure
+  labels, and **`cis_refs`** — the CIS modules that own any failed public fact,
+  resolved through `CisRegistry`. `EventEvaluation` aggregates per event;
+  `EvaluationReport` adds the observed/canonical states, their content hashes,
+  `divergences`, and an `EvaluationSummary` (invalid / not-evaluable / residual
+  rates, pending obligations). This closes intersection **I17** (failed facts →
+  CIS verdict attribution).
+- **Obligations (partial `n`/temporal, I18).** `ObligationTracker` +
+  `OBLIGATION_SPECS` enforce reviewed before-milestone duties for `PBE-03`
+  (identity before eligibility), `PBE-04` (evidence review before eligibility),
+  and `PBE-06` (human review before approval). The specs are explicit and keyed
+  by rule id — the frozen IR exposes no independent trigger/milestone field, so
+  this is documented scoped debt rather than inference.
+
+### Two-tier observed/canonical state (`nabdico/runtime/state.py`)
+
+The Layer-6 open question is resolved (see §16):
+
+- `OBSERVED_EVENT_EFFECTS` folds every `result: succeeded` event
+  (`observe_event()` / `fold_observed()`) — the technical projection.
+- `CANONICAL_EVENT_EFFECTS` is verdict-gated (`resolve_event()`): a `valid`
+  verdict calls `promote_canonical()`; anything else records a
+  `StateDivergence` (with observed/canonical hashes) instead of mutating
+  canonical state. Session and approval creation use the validity reducers
+  (`apply_session_created`, `apply_approval_created`) only in the canonical tier.
+- `EvaluationState` bundles observed + canonical + divergences.
+- Backward compatibility: `fold()` / `fold_trace()` now mean observed-only
+  folding, so older state callers keep working. This closes intersection
+  **I11** for the session/approval facts.
+
+### CLI
+
+`nabdico evaluate <sandbox> <trace.jsonl>` loads the trace and prints the stable
+report. `check` / `compile` / `graph` are unchanged.
+
+### Still open after v0.2
+
+Gaps 1–3, 4–5 (CIS fact resolvers / `authorized_tool_access` consumption), 7
+(`valid_identity_claim_exists` / `valid_delegation_exists` not yet canonical
+facts), and 9 (per-profile checking) from §17 remain. General `n`-driven
+temporal/sequence evaluation beyond the three reviewed obligation specs is still
+not derived from the IR. Metrics/reporting (§16 Layer 7) is limited to the
+`EvaluationSummary` rates; module-level and architecture-comparison aggregation
+is not built yet.

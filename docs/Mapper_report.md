@@ -3,6 +3,16 @@
 **Date:** 2026-07-03 · **Branch:** `reorganization` · **Tests:** 32/32 passing
 (`python -m pytest -q`) · **Rules:** 24 compiled, 0 failures, 0 link gaps
 
+> **Note (2026-07-10):** This is a dated mapper-subsystem status report; the
+> mapper was not touched by the later runtime work, so it is kept as-is. Two
+> docs it cites — `docs/Day14.md` and `docs/REORGANIZATION_REPORT_2026-07-03.md`
+> — were removed in the 2026-07-10 doc audit (preserved in git history; their
+> content lives in `NABDICO_CHANGES_LOG.md`). Those citations below are
+> historical references, not live links. For the current repo state see
+> `README.md`, `docs/nABDICO_State_Phase3.md`, and `NABDICO_CHANGES_LOG.md`.
+> Note also that the test count (32) predates the runtime work — the suite is
+> now 107; the mapper-relevant numbers in this report are unchanged.
+
 This is a living status document for the mapper (`map/`) and the compiler
 substrate it renders (`nabdico/`, `diad-sandbox/`). It compares the current
 codebase against the goals recorded in [`fix_mapper.md`](fix_mapper.md) —

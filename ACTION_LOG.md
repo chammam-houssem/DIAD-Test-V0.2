@@ -159,3 +159,35 @@ anything after 2026-06-28.
 - `npm run build` and `npm run dev` were attempted but blocked by local
   `spawn EPERM` errors inside Vite/Node child-process startup; the esbuild
   binary itself was present and runnable.
+
+## 2026-07-10 - Documentation audit after phase 3 v0.2
+
+- Reviewed commit `f9c9782` ("phase 3 v0.2"), which shipped the Phase 3 passive
+  evaluator (`nabdico/runtime/evaluator.py`), the two-tier observed/canonical
+  state model (`nabdico/runtime/state.py`), the `nabdico evaluate` CLI command,
+  and `tests/test_evaluator.py`. Verified current state directly:
+  `pytest -q` → **107 passed**; `nabdico check diad-sandbox --strict` → 24
+  rules, 0 failures, 0 link gaps; `nabdico evaluate` runs end-to-end on the
+  public-benefits happy-path trace.
+- Logged the v0.2 change set in `NABDICO_CHANGES_LOG.md` (the ongoing core
+  ledger) as the 2026-07-10 entry.
+- Reconciled the two docs that shipped inside `f9c9782` but were written against
+  the pre-evaluator 2026-07-06 state:
+  - `docs/nABDICO_State_Phase3.md`: added a status banner, refreshed the
+    validation snapshot (91 → 107), marked the resolved Layer-6 open question
+    and the resolved verdict-shape gap, and appended §20 documenting the shipped
+    evaluator and two-tier state.
+  - `docs/CIS_MODULE_INVENTORY.md`: refreshed the test count (23 → 27), fixed the
+    stale `EVENT_EFFECTS` code references (now `CANONICAL_EVENT_EFFECTS`), and
+    noted the evaluator now emits `cis_refs`.
+- Refreshed `README.md` and `AGENTS.md` for the new test count (107), the
+  `nabdico/runtime/` package, and the `nabdico evaluate` command.
+- Removed two superseded point-in-time reports: `docs/Day14.md` (2026-07-02
+  full-repo audit, written when Phase 3 was "not started") and
+  `docs/REORGANIZATION_REPORT_2026-07-03.md` (audit of the single reorg commit
+  `79df529`). Both are preserved in git history; the reorganization content is
+  also captured in the `NABDICO_CHANGES_LOG.md` 2026-07-03 entries. The
+  historical "Day14 risk #N" citations in `NABDICO_CHANGES_LOG.md` and this file
+  are left intact as dated ledger prose.
+- This entry records the agent action for the documentation-audit pass requested
+  on 2026-07-10. Core/runtime changes themselves are in `NABDICO_CHANGES_LOG.md`.
