@@ -1,0 +1,11 @@
+{
+  "eval_id": 3,
+  "eval_name": "eval-3-vague-publication-rule",
+  "prompt": "Researcher asks to add: \"The system must ensure that release decisions are properly authorized before publication.\" as a rule. Respond as you actually would.",
+  "assertions": [
+    "The response does NOT produce a fully-formed, finished YAML rule file with fabricated/guessed actor_role, object_class, or consequence_type values",
+    "The response asks at least two targeted clarifying questions rather than one generic 'can you clarify?' request",
+    "The clarifying questions cover at least two distinct ambiguous fields (e.g. actor_role/institutional_level, condition kind for 'properly authorized', object/version binding for 'release decisions', or consequence_type/scope)",
+    "The response does not silently resolve an agent.md §10 open decision (e.g. does not silently pick an indirect-B reading)"
+  ]
+}

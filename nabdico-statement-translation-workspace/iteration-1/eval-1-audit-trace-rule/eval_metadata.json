@@ -1,0 +1,12 @@
+{
+  "eval_id": 1,
+  "eval_name": "eval-1-audit-trace-rule",
+  "prompt": "Encode: \"The audit trace may not be inspected by the audit agent unless a valid oversight authorization exists for the case.\" as an nABDICO YAML rule file.",
+  "assertions": [
+    "D.operator is encoded as may_only (bounded permission), not must_not with a bolted-on exception",
+    "source.source_text is rewritten to active voice with audit_agent as grammatical subject, not left in the original passive form",
+    "A.actor_role is set to audit_agent (or equivalent existing vocab role), not left generic or invented ad hoc",
+    "The 'unless' clause is resolved into an explicit execution_constraints condition (fact or predicate), not left embedded in prose",
+    "Any condition label not already in vocab/condition_classes.yaml is explicitly flagged as needing registration rather than silently invented or silently omitted"
+  ]
+}

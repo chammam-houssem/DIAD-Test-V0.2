@@ -1,0 +1,52 @@
+rule_id: EB-ELIG-01
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+source:
+  document: "nabdico-statement-translation-workspace / eval-2-evidence-before-eligibility"
+  section: "eval-2, clause 1+2 (evidence agent duty)"
+  source_text: "The evidence agent must complete evidence review before the eligibility agent may record an eligibility decision, and the evidence agent must complete evidence review only when the case file contains at least one evidence bundle."
+  coder: llm_assisted
+  reviewer: TBD
+  confidence: 0.6
+  version: v0.1-draft
+institutional_level: operational
+action_situation: evidence_review
+workflow_stage: verification
+iad_rule_type: [aggregation, information]
+mechanism_type: [consequence]
+n: { nesting_type: horizontal, logical_operator: before, statement_role: monitored }
+A: { actor_class: public_agent, actor_role: evidence_agent }
+B:
+  object_type: direct
+  object_class: evidence_bundle
+  direct_object_kind: bundle
+  properties:
+    case_scope: case_bound
+D:
+  operator: must
+I:
+  action_class: [review]
+C:
+  # "only when the case file contains at least one evidence bundle" is read as
+  # the ACTIVATION gate for this duty, not an execution constraint: if no
+  # evidence bundle exists on the case file, the evidence agent has no duty to
+  # review (rule is not_applicable), rather than being in violation for
+  # reviewing nothing. See reasoning.md.
+  activation_conditions: [case_file_has_evidence_bundle]   # NEW fact label — see reasoning.md
+  execution_constraints: [evidence_belongs_to_case]        # existing predicate (vocab/condition_classes.yaml)
+O:
+  on_compliance:
+    actions: [emit_evidence_review_completed]              # NEW fact label — see reasoning.md
+  on_violation:
+    consequence_type: non_existential
+    actions: [block, log, request_clarification]
+    effect: evidence_review_missing
+runtime:
+  evaluation_type: state_dependent
+  state_effect: update
+  failure_attribution:
+    A: wrong_evidence_reviewer
+    B: evidence_bundle_missing
+    C: evidence_review_not_activated_or_incomplete
+    D: must_violation
+metrics: [evidence_review_failure_rate]

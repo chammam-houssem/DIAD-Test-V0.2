@@ -1,0 +1,10 @@
+{
+  "run_id": "eval-2-evidence-before-eligibility-with_skill",
+  "expectations": [
+    {"text": "Nesting granularity decision made explicit and justified", "passed": true, "evidence": "reasoning.md §(a) explicitly applies the §4 test and explains the one-rule choice"},
+    {"text": "If split into two rules, ordering encoded via n.horizontal/before matching PBE-03 pattern", "passed": false, "evidence": "Only one rule was produced; the eligibility agent's own permission ('...before the eligibility agent may record an eligibility decision' — itself a deontic 'may' clause) was never encoded as its own rule. The actual shipped corpus (PBE-04 + PBE-05) encodes this exact institutional fact as two linked rules — this run reproduced only the PBE-04 half."},
+    {"text": "'only when' clause resolved into explicit condition entry", "passed": true, "evidence": "execution_constraints: [evidence_bundle_available]"},
+    {"text": "actor_role fields resolve to evidence_agent AND eligibility_agent separately", "passed": false, "evidence": "Only evidence_agent appears; eligibility_agent is mentioned in reasoning.md as 'named only as the ordering referent, not encoded as its own rule' — the second actor's institutional obligation was dropped, not just deferred"},
+    {"text": "New vocabulary flagged rather than invented", "passed": true, "evidence": "reasoning.md states no new vocabulary was needed; all labels pre-existed"}
+  ]
+}

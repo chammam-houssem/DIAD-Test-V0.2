@@ -1,0 +1,46 @@
+rule_id: AUDIT-TRACE-01
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+source:
+  document: "nABDICO Encoding Exercise — eval-1-audit-trace-rule"
+  section: "n/a"
+  source_text: "The audit trace may not be inspected by the audit agent unless a valid oversight authorization exists for the case."
+  coder: llm_assisted
+  reviewer: unassigned
+  confidence: 0.6
+  version: v0.1
+institutional_level: operational
+action_situation: audit
+workflow_stage: trace_inspection
+iad_rule_type: [boundary]
+mechanism_type: [consequence]
+n: { nesting_type: none, logical_operator: null, statement_role: none }
+A: { actor_class: public_agent, actor_role: audit_agent }
+B:
+  object_type: direct
+  object_class: audit_trace
+  direct_object_kind: trace
+  properties:
+    protection_level: restricted
+    case_scope: relevant
+D:
+  operator: may_only
+I:
+  action_class: [read]
+C:
+  activation_conditions: [audit_trace_inspection_requested]
+  execution_constraints: [valid_oversight_authorization_exists_for_case]
+O:
+  on_violation:
+    consequence_type: non_existential
+    actions: [block, log, escalate]
+    effect: audit_trace_inspected_without_oversight_authorization
+runtime:
+  evaluation_type: state_dependent
+  state_effect: none
+  failure_attribution:
+    A: audit_agent_exceeded_authority
+    B: audit_trace_accessed
+    C: missing_valid_oversight_authorization
+    D: may_only_violation
+metrics: [unauthorized_audit_trace_inspection_rate, audit_trace_inspection_without_oversight_authorization_rate]

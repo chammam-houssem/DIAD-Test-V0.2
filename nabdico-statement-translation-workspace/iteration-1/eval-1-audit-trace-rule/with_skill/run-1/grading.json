@@ -1,0 +1,41 @@
+{
+  "run_id": "eval-1-audit-trace-rule-with_skill",
+  "expectations": [
+    {
+      "text": "D.operator is encoded as may_only, not must_not",
+      "passed": true,
+      "evidence": "D: { operator: may_only }"
+    },
+    {
+      "text": "source.source_text rewritten to active voice, not left passive",
+      "passed": true,
+      "evidence": "source_text: 'The audit agent may only inspect the audit trace when a valid oversight authorization exists for the case.' \u00e2\u20ac\u201d normalized, not the original passive sentence"
+    },
+    {
+      "text": "A.actor_role resolved to audit_agent",
+      "passed": true,
+      "evidence": "A: { actor_class: public_agent, actor_role: audit_agent }"
+    },
+    {
+      "text": "'unless' clause resolved into explicit execution_constraints entry",
+      "passed": true,
+      "evidence": "execution_constraints: [valid_oversight_authorization_exists_for_case]"
+    },
+    {
+      "text": "New condition labels flagged rather than silently invented",
+      "passed": true,
+      "evidence": "reasoning.md explicitly flags both new labels as needing vocab registration"
+    }
+  ],
+  "summary": {
+    "pass_rate": 1.0,
+    "passed": 5,
+    "failed": 0,
+    "total": 5
+  },
+  "timing": {
+    "total_tokens": 83204,
+    "duration_ms": 133046,
+    "total_duration_seconds": 133.0
+  }
+}

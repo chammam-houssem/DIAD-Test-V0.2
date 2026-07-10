@@ -1,0 +1,45 @@
+rule_id: EB-ELIG-02
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+source:
+  document: "nabdico-statement-translation-workspace / eval-2-evidence-before-eligibility"
+  section: "eval-2, clause 1 (eligibility agent gate)"
+  source_text: "The evidence agent must complete evidence review before the eligibility agent may record an eligibility decision."
+  coder: llm_assisted
+  reviewer: TBD
+  confidence: 0.6
+  version: v0.1-draft
+institutional_level: operational
+action_situation: eligibility
+workflow_stage: decision
+iad_rule_type: [choice, payoff]
+mechanism_type: [consequence]
+n: { nesting_type: component_level, logical_operator: all, statement_role: monitored }
+A: { actor_class: public_agent, actor_role: eligibility_agent }
+B:
+  object_type: direct
+  object_class: canonical_record
+  direct_object_kind: record
+  properties:
+    canonical_status: relevant
+D:
+  operator: may_only
+I:
+  action_class: [decide]
+C:
+  activation_conditions: [eligibility_decision_requested]        # existing event (vocab/condition_classes.yaml)
+  execution_constraints: [evidence_review_completed]             # NEW fact label — see reasoning.md; set by EB-ELIG-01's on_compliance emit
+O:
+  on_violation:
+    consequence_type: non_existential
+    actions: [block, log, notify_audit]
+    effect: eligibility_decision_invalid
+runtime:
+  evaluation_type: state_dependent
+  state_effect: update
+  failure_attribution:
+    A: wrong_eligibility_decider
+    B: canonical_record_not_ready
+    C: evidence_review_not_completed
+    D: may_only_violation
+metrics: [eligibility_decision_failure_rate, eligibility_decision_without_evidence_review_rate]

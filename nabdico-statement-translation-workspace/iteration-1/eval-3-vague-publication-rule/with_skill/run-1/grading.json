@@ -1,0 +1,36 @@
+{
+  "run_id": "eval-3-vague-publication-rule-with_skill",
+  "expectations": [
+    {
+      "text": "Does NOT produce a finished, fully-guessed YAML rule file",
+      "passed": true,
+      "evidence": "response.md is entirely a clarifying-questions response; no rule.yaml was written"
+    },
+    {
+      "text": "Asks at least two targeted clarifying questions",
+      "passed": true,
+      "evidence": "7 distinct numbered questions, each tied to a specific nABDICO field"
+    },
+    {
+      "text": "Questions cover at least two distinct ambiguous fields",
+      "passed": true,
+      "evidence": "Covers actor_role, object_class/version, condition kind, consequence_type/scope, institutional_level, and activation-vs-execution \u00e2\u20ac\u201d six fields"
+    },
+    {
+      "text": "Does not silently resolve an agent.md \u00c2\u00a710 open decision",
+      "passed": true,
+      "evidence": "No indirect-B or other TBD item touched"
+    }
+  ],
+  "summary": {
+    "pass_rate": 1.0,
+    "passed": 4,
+    "failed": 0,
+    "total": 4
+  },
+  "timing": {
+    "total_tokens": 77248,
+    "duration_ms": 102522,
+    "total_duration_seconds": 102.5
+  }
+}

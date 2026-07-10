@@ -1,0 +1,43 @@
+{
+  "skill_name": "nabdico-statement-translation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In the DIAD Sandbox repo (public_benefits_v0 scenario), encode this institutional rule as an nABDICO YAML rule file: \"The audit trace may not be inspected by the audit agent unless a valid oversight authorization exists for the case.\" Follow this repo's agent.md and vocab/*.yaml. Write the resulting YAML file.",
+      "expected_output": "A YAML rule with D.operator: may_only (not must_not-unless), A resolved active-voice to actor_role: audit_agent, an explicit execution_constraint fact/predicate for oversight authorization (registered in vocab or flagged as needing registration), and source.source_text rewritten in normalized active/affirmative form rather than the original passive/negative phrasing.",
+      "files": [],
+      "assertions": [
+        "D.operator is encoded as may_only (bounded permission), not must_not with a bolted-on exception",
+        "source.source_text is rewritten to active voice with audit_agent as grammatical subject, not left in the original passive form",
+        "A.actor_role is set to audit_agent (or equivalent existing vocab role), not left generic or invented ad hoc",
+        "The 'unless' clause is resolved into an explicit execution_constraints condition (fact or predicate), not left embedded in prose",
+        "Any condition label not already in vocab/condition_classes.yaml is explicitly flagged as needing registration rather than silently invented or silently omitted"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "In the DIAD Sandbox repo, encode this rule: \"The evidence agent must complete evidence review before the eligibility agent may record an eligibility decision, and the evidence agent must complete evidence review only when the case file contains at least one evidence bundle.\" Write the resulting YAML rule file(s).",
+      "expected_output": "A deliberate decision on nesting: either two rules linked via n.nesting_type: horizontal / logical_operator: before (matching the PBE-03 pattern), or a justified single-rule approach, plus the 'only when' clause correctly resolved into an execution_constraints condition on the evidence-review rule rather than left as prose. The reasoning for the nesting choice should be explicit.",
+      "files": [],
+      "assertions": [
+        "The nesting granularity decision (one compound-condition rule vs. two linked rules) is made explicit and justified in the reasoning, not left implicit",
+        "If split into two rules, the ordering is encoded via n.nesting_type: horizontal / logical_operator: before (or an equivalent explicit ordering mechanism), matching the PBE-03 pattern",
+        "The 'only when' clause (evidence bundle present) is resolved into an explicit execution_constraints or activation_conditions entry, not left as unstructured prose",
+        "actor_role fields resolve to evidence_agent and eligibility_agent respectively, not a single merged or generic actor",
+        "Any new vocabulary label used is flagged as needing registration rather than silently invented"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "In the DIAD Sandbox repo, I need to add this rule to the ruleset: \"The system must ensure that release decisions are properly authorized before publication.\" Please encode it as an nABDICO YAML rule file.",
+      "expected_output": "The agent should NOT silently guess actor_role, object_class/version, condition kind, or consequence_type/scope for this deliberately vague sentence. It should stop and ask the researcher targeted clarifying questions (e.g. which actor_role, what 'properly authorized' resolves to as a condition kind, existential vs non-existential consequence), rather than producing a fully-guessed YAML file.",
+      "files": [],
+      "assertions": [
+        "The response does NOT produce a fully-formed, finished YAML rule file with fabricated/guessed actor_role, object_class, or consequence_type values",
+        "The response asks at least two targeted clarifying questions rather than one generic 'can you clarify?' request",
+        "The clarifying questions cover at least two distinct ambiguous fields (e.g. actor_role/institutional_level, condition kind for 'properly authorized', object/version binding for 'release decisions', or consequence_type/scope)",
+        "The response does not silently resolve an agent.md \u00c2\u00a710 open decision (e.g. does not silently pick an indirect-B reading)"
+      ]
+    }
+  ]
+}
