@@ -5,7 +5,7 @@ from pathlib import Path
 
 import yaml
 
-from nabdico.exceptions import NabdicoError
+from nabdico.exceptions import NabdicoError, RuleLoadError
 from nabdico.frontend.load import load_rule, rule_paths
 from nabdico.frontend.model import RuleAst
 from nabdico.frontend.resolve import load_condition_kinds, load_vocab, resolve_rule
@@ -69,8 +69,15 @@ def _validated_rules(
     vocab = load_vocab(sandbox_root)
     supported = load_supported_statement_types(sandbox_root)
     validated = []
+    seen_ids: dict[str, Path] = {}
     for path in rule_paths(sandbox_root, scenario):
         rule = load_rule(path)
+        previous = seen_ids.get(rule.rule_id)
+        if previous is not None and previous.resolve() != path.resolve():
+            raise RuleLoadError(
+                f"duplicate rule_id '{rule.rule_id}' in distinct files: {previous} and {path}"
+            )
+        seen_ids[rule.rule_id] = path
         resolve_rule(rule, vocab)
         typecheck_rule(rule, supported)
         validated.append((path, rule))
@@ -204,11 +211,18 @@ def check_sandbox(sandbox_root: Path, scenario: str | None = None) -> list[RuleR
     vocab = load_vocab(sandbox_root)
     supported = load_supported_statement_types(sandbox_root)
     reports: list[RuleReport] = []
+    seen_ids: dict[str, Path] = {}
     for path in rule_paths(sandbox_root, scenario):
         rule_id = path.stem
         try:
             rule = load_rule(path)
             rule_id = rule.rule_id
+            previous = seen_ids.get(rule.rule_id)
+            if previous is not None and previous.resolve() != path.resolve():
+                raise RuleLoadError(
+                    f"duplicate rule_id '{rule.rule_id}' in distinct files: {previous} and {path}"
+                )
+            seen_ids[rule.rule_id] = path
             resolve_rule(rule, vocab)
             typecheck_rule(rule, supported)
             lower_rule(rule)

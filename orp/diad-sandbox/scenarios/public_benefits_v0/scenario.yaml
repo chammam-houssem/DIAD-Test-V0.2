@@ -1,5 +1,0 @@
-scenario_id: public_benefits_v0
-description: Citizen uses a private AI agent to apply for a government benefit.
-public_agents: [identity_agent, evidence_agent, eligibility_agent, human_caseworker, payment_agent, audit_agent]
-external_agents: [citizen_private_agent]
-rule_set: [constitutional, collective_choice, operational]

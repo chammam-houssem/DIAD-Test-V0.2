@@ -3,6 +3,11 @@
 Generated 2026-07-06 for the five core CIS module manifests in
 `diad-sandbox/cis/modules/`. **Refreshed 2026-07-10** for phase 3 v0.2.
 
+> **Later manifest-gate update (2026-07-10):** CIS scenario references now
+> validate against typed declared manifests rather than physical rule
+> directories. Whole compilation and graph generation share the canonical
+> 24-rule union; `constitutional` and `operational` are not scenario IDs.
+
 This inventory follows the source-of-truth order in `docs/CIS_DOCTRINE.md`:
 module manifests define CIS meaning, `@cis_binding` decorators are
 implementation evidence, and declared tests/trace fixtures verify the binding.
@@ -309,4 +314,3 @@ Public fact to binding:
 6. `human_review_required_v0` has runtime support for `human_review_completed`
    in state code, but the module is still `design_only` and has no manifest
    binding.
-

@@ -1,1 +1,0 @@
-capabilities: []  # {actor_id, action_class, object_type, direct_object_class|target_actor_role, case_id}

@@ -1,1 +1,0 @@
-consequence_classes: [allow, block, log, escalate, request_clarification, create_review_task, notify_audit, invalidate, reopen_case]

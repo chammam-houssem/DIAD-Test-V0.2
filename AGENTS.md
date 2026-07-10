@@ -9,10 +9,9 @@ open design decisions.
 
 - `templates/` — root-level YAML templates (`rule_regulative.yaml`,
   `rule_constitutive.yaml`, `event_schema.yaml`, `architecture_profile.yaml`).
-- `scripts/scaffold.py [target]` — generates a working `diad-sandbox/` (profile,
-  vocab, rules, registries, scenarios, architectures, events, evaluation).
-- `scripts/validate_rules.py <sandbox>` — compatibility wrapper over
-  `nabdico check`.
+- `scripts/scaffold.py [target] [--force]` — generates a working
+  `diad-sandbox/` (profile, vocab, rules, registries, scenarios, architectures,
+  events, evaluation); refuses non-empty targets unless forced.
 - `nabdico/` — the compiler package: `frontend/` (load/resolve/typecheck),
   `ir/` (lowering, component graph), `events/` (typed event contract),
   `runtime/` (CIS registry, canonical/observed state, and the Phase 3 passive
@@ -33,6 +32,8 @@ open design decisions.
 - `python -m nabdico.cli check diad-sandbox`: validate all rule YAML files
   (vocabulary membership, provenance, runtime evaluability). Add
   `--scenario <id>` to check one scenario's rule set only.
+- `python -m nabdico.cli scenarios list diad-sandbox`: list validated scenario
+  manifests; physical rule directories are not scenario identifiers.
 - `python -m nabdico.cli compile diad-sandbox`: compile the corpus to stable
   IR JSON (`--scenario <id>` scopes to one scenario).
 - `python -m nabdico.cli graph diad-sandbox`: emit the global component graph
@@ -41,8 +42,6 @@ open design decisions.
   passive evaluator over a typed trace and emit the stable
   `evaluation-report/v0.1` JSON (verdicts, obligations, observed/canonical
   state, divergences, `cis_refs`).
-- `python scripts/validate_rules.py diad-sandbox`: legacy wrapper equivalent
-  to `nabdico check`.
 - `python -m pytest -q`: run the full test suite (compiler, IR/graph,
   scenario scoping, runtime state, evaluator, golden-output diffs).
 - `cd map && npm install && npm run regen-data && npm run dev`: regenerate the
@@ -63,13 +62,13 @@ grouped by scenario then institutional level, e.g.
 
 ## Testing Guidelines
 
-`pytest` is the primary regression check (107 tests as of this writing,
+`pytest` is the primary regression check (122 tests as of this writing,
 including golden-output diffs, per-scenario compile tests, runtime state, and
 evaluator tests). After changing
 `nabdico/` core or moving rule files, run `python -m pytest -q` and confirm
 `git diff tests/golden/*.json` is empty unless the change is intentionally
 semantic. For script changes, also run
-`python -m py_compile scripts/scaffold.py scripts/validate_rules.py`. When
+`python -m py_compile scripts/scaffold.py`. When
 adding rule examples, include enough typed event or runtime metadata for
 `runtime.evaluation_type` to pass validation.
 

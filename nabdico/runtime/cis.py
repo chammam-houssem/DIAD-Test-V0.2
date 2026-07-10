@@ -23,6 +23,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from nabdico.exceptions import NabdicoError
 from nabdico.frontend.resolve import load_condition_kinds, load_vocab
+from nabdico.frontend.scenarios import declared_scenario_ids
 from nabdico.ir.model import CompiledRule
 
 
@@ -257,10 +258,10 @@ def validate_cis(sandbox_root: Path, compiled_rules: list[CompiledRule]) -> list
     consequence_registry = vocab.get("consequence_classes", set())
     kinds = load_condition_kinds(sandbox_root)
     rule_ids = {rule.rule_id for rule in compiled_rules}
-    rules_dir = sandbox_root / "rules"
-    scenario_ids = (
-        {path.name for path in rules_dir.iterdir() if path.is_dir()} if rules_dir.exists() else set()
-    )
+    try:
+        scenario_ids = declared_scenario_ids(sandbox_root)
+    except NabdicoError as exc:
+        return [f"scenario manifests: {exc}"]
 
     def check_condition(prefix: str, label: str, expected_kind: str) -> None:
         if condition_registry and label not in condition_registry:

@@ -1,1 +1,0 @@
-actor_roles: [citizen_private_agent, gateway_service, identity_agent, evidence_agent, eligibility_agent, human_caseworker, payment_agent, audit_agent]

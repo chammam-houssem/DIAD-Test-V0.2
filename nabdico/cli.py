@@ -9,6 +9,7 @@ from nabdico.compiler import check_sandbox, compile_sandbox, compile_sandbox_det
 from nabdico.exceptions import NabdicoError
 from nabdico.frontend.registries import validate_registries
 from nabdico.frontend.resolve import load_vocab
+from nabdico.frontend.scenarios import list_scenario_manifests
 from nabdico.ir.graph import build_component_graph
 from nabdico.runtime.cis import validate_cis
 from nabdico.runtime.evaluator import evaluate_trace
@@ -93,11 +94,28 @@ def _cmd_evaluate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_scenarios_list(args: argparse.Namespace) -> int:
+    try:
+        manifests = list_scenario_manifests(Path(args.sandbox))
+    except NabdicoError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    for manifest in manifests:
+        print(manifest.scenario_id)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="nabdico")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    scenario_help = "restrict to rules/<scenario>/** (default: all scenarios)"
+    scenario_help = "select a validated scenario manifest (default: union of all manifests)"
+
+    scenarios_cmd = subparsers.add_parser("scenarios", help="inspect validated scenarios")
+    scenario_subparsers = scenarios_cmd.add_subparsers(dest="scenario_command", required=True)
+    scenarios_list = scenario_subparsers.add_parser("list", help="list validated scenario IDs")
+    scenarios_list.add_argument("sandbox")
+    scenarios_list.set_defaults(func=_cmd_scenarios_list)
 
     check = subparsers.add_parser("check", help="validate all rule YAML files in a sandbox")
     check.add_argument("sandbox")

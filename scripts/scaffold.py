@@ -4,16 +4,14 @@ Scaffold a DIAD Sandbox repository with the nABDICO folder structure, the MVP
 controlled vocabulary, an example profile, example rules, and an architecture set.
 
 Usage:
-    python scripts/scaffold.py [target_dir]      # default: ./diad-sandbox
+    python scripts/scaffold.py [target_dir] [--force]  # default: ./diad-sandbox
 
 The orchestrator should run this once per sandbox instead of hand-building folders.
 Vocabulary and the example rules are taken from the nABDICO Guide v0.1 MVP.
 """
-import sys
+import argparse
 import textwrap
 from pathlib import Path
-
-ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("diad-sandbox")
 
 DIRS = [
     "profile",
@@ -229,7 +227,24 @@ public_agents: [identity_agent, evidence_agent, eligibility_agent, human_casewor
 external_agents: [citizen_private_agent]
 rule_set: public_benefits_v0
 """,
-    "scenarios/public_benefits_v0/seed_state.yaml": "canonical_state: { cases: {}, approvals: {}, sessions: {} }\n",
+    "scenarios/public_benefits_v0/seed_state.yaml": """\
+canonical_state:
+  cases:
+    case_001:
+      case_id: case_001
+      status: open
+      stage_history: []
+      citizen_identity_verified: true
+      private_agent_authorized: true
+      citizen_consent_present: true
+      purpose_declared: true
+      case_scope_defined: true
+      consent_present: true
+      eligibility_decision_is_favorable: true
+  sessions: {}
+  approvals: {}
+  payments: {}
+""",
     # --- architectures ---
     "architectures/passive_v0.yaml": """\
 architecture_profile:
@@ -334,6 +349,8 @@ PHASE_1B_SEED_FILES = [
     "rules/public_benefits_v0/operational/PBE-06.yaml",
     "rules/public_benefits_v0/operational/PBE-07.yaml",
     "rules/public_benefits_v0/operational/PBE-08.yaml",
+    "scenarios/public_benefits_v0/scenario.yaml",
+    "scenarios/public_benefits_v0/seed_state.yaml",
 ]
 
 # scripts/scaffold.py -> repo root -> diad-sandbox (the live corpus this seeds from)
@@ -344,16 +361,26 @@ for rel in PHASE_1B_SEED_FILES:
         FILES[rel] = seed_path.read_text(encoding="utf-8")
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("target", nargs="?", type=Path, default=Path("diad-sandbox"))
+    parser.add_argument(
+        "--force", action="store_true", help="overwrite generated files in a non-empty target"
+    )
+    args = parser.parse_args(argv)
+    root = args.target
+    if root.exists() and any(root.iterdir()) and not args.force:
+        parser.error(f"target is not empty: {root}; pass --force to overwrite generated files")
     for d in DIRS:
-        (ROOT / d).mkdir(parents=True, exist_ok=True)
+        (root / d).mkdir(parents=True, exist_ok=True)
     for rel, content in FILES.items():
-        path = ROOT / rel
+        path = root / rel
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(textwrap.dedent(content))
-    print(f"Scaffolded DIAD Sandbox at: {ROOT.resolve()}")
+        path.write_text(textwrap.dedent(content), encoding="utf-8")
+    print(f"Scaffolded DIAD Sandbox at: {root.resolve()}")
     print(f"  {len(DIRS)} directories, {len(FILES)} seed files")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -269,3 +269,60 @@ anything after 2026-06-28.
   `PO-OPEN-11` because no code/rule/test compatibility policy was authorized.
   `NABDICO_CHANGES_LOG.md` was intentionally not changed because no `nabdico/`
   core, rules, vocabulary, or registries were touched.
+
+## 2026-07-10 - Repository architecture and terminal-operations audit
+
+- Executed the user-supplied repository audit brief against the current
+  checkout before making any architectural change. Read `agent.md`, traced the
+  CLI/compiler/runtime/mapper code paths, inspected Git history, and ran the
+  mandated full and focused checks.
+- Verified the clean current baseline: Python 3.13.5, pytest 9.1.1; strict
+  check reports 27 physical rule files, 0 failures, and 0 link gaps; focused
+  tests confirm 103 passes and 9 legacy-layout/compatibility failures already
+  registered as `PO-OPEN-11`.
+- Reproduced the user's upstream vocabulary failure safely on a temporary copy:
+  rerunning `scripts/scaffold.py` over a populated sandbox overwrites the newer
+  actor-role/object vocabularies and makes 8 current scenario rules fail. A
+  fresh empty target still validates its intended 11-rule minimal seed.
+- Verified scenario scoping and its limitation: check/compile/graph selectors
+  work for 11/7/6-rule folders, but `scenario.yaml` is not read; legacy
+  `constitutional` and `operational` directories are therefore accidentally
+  accepted as scenarios. Whole compile emits 27 records/24 unique rule IDs,
+  while the graph collapses to 24 rule nodes.
+- Ran deterministic evaluation of the stored public-benefits trace. The base
+  empty seed yields 1 valid, 4 invalid, 3 not-evaluable events and 7
+  divergences, contradicting the fixture's “happy path” description; tests
+  prove an all-valid path only with a richer temporary seed.
+- Used the browser-control skill for local web verification. Vite built
+  successfully outside the restricted process sandbox; the mapper served at
+  `http://127.0.0.1:5173/`, rendered the 24-rule committed snapshot, and its
+  Document Disclosure selector showed 6 rules. The server was stopped after
+  verification.
+- Created the five requested deliverables:
+  `docs/REPOSITORY_USER_GUIDE.md`,
+  `docs/REPOSITORY_ARCHITECTURE_AUDIT.md`,
+  `docs/SCENARIO_OPERATIONS_GUIDE.md`,
+  `docs/TECHNICAL_DEBT_REGISTER.md`, and
+  `docs/TERMINAL_COMMANDS.md`.
+- Updated the conceptual plan only where documentation classification moved:
+  public benefits is now explicitly treated as a runtime regression fixture;
+  identity activation and document disclosure are explicitly treated as
+  compiler/mapper demonstrations. No core, rule, vocabulary, registry, golden,
+  or broad architectural change was made, so `NABDICO_CHANGES_LOG.md` was not
+  changed.
+
+## 2026-07-10 — Legacy cleanup, seed repair, and scenario manifest gate
+
+- Archived the three duplicate root rules under `examples/legacy/root_rules/`
+  and removed the obsolete `orp/` prototype, raw inspector, validation wrapper,
+  obsolete compatibility tests, and Phase 2 status document.
+- Added typed manifest-controlled discovery, safe/non-empty rule-set and role
+  validation, unowned-directory and duplicate-ID gates, CIS manifest IDs, and
+  `python -m nabdico.cli scenarios list diad-sandbox`.
+- Repaired the stored public-benefits initial state; its happy trace now yields
+  8 valid events, zero invalid/not-evaluable/residual events, zero divergences,
+  and satisfied obligations. Regenerated only the state happy-path golden.
+- Made scaffold refuse non-empty targets unless `--force` is explicit and added
+  focused manifest/scaffold regressions.
+- Verification: strict check 24/0/0; 122 tests pass; mapper regeneration/build
+  and final diff/golden checks recorded with this maintenance pass.

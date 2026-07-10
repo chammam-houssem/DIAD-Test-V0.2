@@ -20,12 +20,19 @@
   "cases": {
     "case_001": {
       "case_id": "case_001",
+      "case_scope_defined": true,
+      "citizen_consent_present": true,
+      "citizen_identity_verified": true,
+      "consent_present": true,
       "created_by_event": "evt-002",
       "decided_by": "eligibility_agent_001",
       "decision_recorded": true,
+      "eligibility_decision_is_favorable": true,
       "evidence_complete": true,
       "evidence_status": "uploaded",
       "identity_verified": true,
+      "private_agent_authorized": true,
+      "purpose_declared": true,
       "stage_history": [
         "session",
         "intake",

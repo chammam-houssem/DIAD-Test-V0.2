@@ -11,7 +11,7 @@ renders them in the mapper. It is **not** a test agent.
 - **`nabdico/`** is the working compiler **and Phase 3 passive evaluator**:
   YAML → AST → resolve → typecheck → IR → (typed trace → observed/canonical
   state → verdicts), with a CLI (`nabdico check|compile|graph|evaluate`) and
-  107 passing tests (`pytest`).
+  122 passing tests (`pytest`).
 - **`diad-sandbox/`** is the data: a 24-rule corpus split into
   **scenario-scoped rule sets** under `diad-sandbox/rules/<scenario>/` (see
   below), controlled vocabularies, registries, and view manifests.
@@ -29,9 +29,9 @@ renders them in the mapper. It is **not** a test agent.
   - `rule_regulative.yaml`, `rule_constitutive.yaml`
   - `event_schema.yaml`, `architecture_profile.yaml`
 - **`scripts/`**
-  - `scaffold.py [target]` — generate a working `diad-sandbox/` repo with the MVP
-    vocabulary, profile, example rules, and three architecture profiles.
-  - `validate_rules.py <sandbox>` — compatibility wrapper over `nabdico check`.
+  - `scaffold.py [target] [--force]` — generate a working `diad-sandbox/` repo
+    with the MVP vocabulary, profile, example rules, and three architecture
+    profiles. Non-empty targets are refused unless `--force` is explicit.
 - **`nabdico/`** — the compiler package (frontend load/resolve/typecheck, IR
   lowering + component graph, events contract, `runtime/` CIS registry +
   observed/canonical state + the Phase 3 passive evaluator, CLI).
@@ -55,17 +55,19 @@ diad-sandbox/rules/
   document_disclosure_v0/          (6 rules: 2 constitutional + 4 operational)
 ```
 
-Each scenario has a `diad-sandbox/scenarios/<id>/scenario.yaml` manifest. The
-compiler can compile the whole sandbox (default) or one scenario at a time via
-`--scenario <id>` — see [`docs/MAPPER_VIEWS.md`](docs/MAPPER_VIEWS.md) and
-`nabdico/compiler.py`.
+Each scenario has a validated `diad-sandbox/scenarios/<id>/scenario.yaml`
+manifest. The manifest controls its rule set and declared agent roles. Whole
+operations use the deduplicated union of declared rule sets and reject unowned
+rule directories; scoped operations resolve the manifest before loading rules.
+Use `python -m nabdico.cli scenarios list diad-sandbox` to list valid IDs.
 
 ## Quick start
 
 ```bash
-python scripts/scaffold.py diad-sandbox
+python scripts/scaffold.py diad-sandbox-new
 python -m pytest -q
-python -m nabdico.cli check diad-sandbox
+python -m nabdico.cli scenarios list diad-sandbox
+python -m nabdico.cli check diad-sandbox --strict
 python -m nabdico.cli check diad-sandbox --scenario document_disclosure_v0
 python -m nabdico.cli compile diad-sandbox
 python -m nabdico.cli graph diad-sandbox

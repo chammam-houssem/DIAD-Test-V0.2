@@ -168,6 +168,11 @@ controls important failures in realistic multi-principal systems.
 > compatibility/count/golden tests still expect the earlier layout and command
 > paths. This is recorded as `PO-OPEN-11` in the proof-obligations register; do
 > not cite the historical 107-green/24-rule snapshot as current evidence.
+> **Verification update (2026-07-10):** `PO-OPEN-11` is resolved. The three
+> duplicate root rules are archived outside compiler discovery, obsolete
+> compatibility surfaces are removed, and validated scenario manifests own the
+> canonical 24-rule union. Strict checking reports 24 rules, zero failures and
+> zero link gaps; the full suite passes 122 tests.
 
 ### Repository repositioning
 
@@ -176,9 +181,13 @@ review required by the proof-obligations register is completed. Their current
 ordering is a design hypothesis, not a settled portfolio.
 
 - [ ] Keep `public_benefits_v0` as a **regression fixture**, not the flagship.
+  — ◐ 2026-07-10: the repository operating audit now labels it explicitly as
+  the only current runtime regression fixture; its manifest is executable and
+  its stored happy-path seed now produces eight valid events with no divergence.
 - [ ] Reclassify `simple_identity_activation_v0` and `document_disclosure_v0`
   as **compiler/mapper demonstrations** (scenario manifests + docs should say
-  so explicitly).
+  so explicitly). — ◐ 2026-07-10: the new repository/scenario/user guides now
+  use this classification; the scenario manifests themselves remain unchanged.
 - [ ] Build one executable baseline: **MCP-governed emergency software change**
   (§5 below).
 - [ ] Make the main scientific contribution the two multi-principal flagship

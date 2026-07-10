@@ -502,3 +502,26 @@ additive at the compiler/IR/mapper layers.
   `object_class: protected_registry`; the repo rule binds
   `protected_internal_resource`. Left as-is (rules/ untouched); noted in
   `tests/test_component_graph.py`.
+
+## 2026-07-10 — Manifest-owned scenario corpus and truthful seed
+
+### Compiler and runtime contract
+
+- Added a typed, forward-compatible `ScenarioManifest` gate. Scoped operations
+  resolve manifests before rule loading; whole operations use the deduplicated
+  union of declared rule sets and reject unowned top-level rule content.
+- Scenario IDs, safe/existing/non-empty rule sets, controlled agent roles, and
+  rule-ID uniqueness across distinct files now fail loudly when invalid.
+- CIS scenario references now resolve against declared manifest IDs. Added the
+  `scenarios list` CLI command.
+
+### Corpus and fixture semantics
+
+- Archived three duplicate pre-reorganization rules outside the sandbox scan,
+  restoring one canonical 24-rule corpus without changing compiled-rule or
+  component-graph goldens.
+- Replaced the empty public-benefits seed with the valid declared initial case
+  facts. This intentionally changes only `tests/golden/state/happy_path.json`;
+  compiled-rule and graph semantics are unchanged.
+- Scaffold now carries the repaired seed and refuses non-empty targets by
+  default; `--force` is required for generated-file overwrites.

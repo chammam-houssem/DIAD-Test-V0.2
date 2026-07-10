@@ -40,43 +40,23 @@ def _runtime_context(event, state=None):
     return ConditionContext.build(SANDBOX, event, state, objects, capabilities)
 
 
-def _sandbox_with_valid_seed(tmp_path: Path, favorable: bool = True) -> Path:
+def _sandbox_with_seed(tmp_path: Path, favorable: bool | None) -> Path:
     sandbox = tmp_path / "diad-sandbox"
     shutil.copytree(SANDBOX, sandbox)
     seed_path = sandbox / "scenarios" / SCENARIO / "seed_state.yaml"
-    seed_path.write_text(
-        yaml.safe_dump(
-            {
-                "canonical_state": {
-                    "cases": {
-                        "case_001": {
-                            "case_id": "case_001",
-                            "status": "open",
-                            "stage_history": [],
-                            "citizen_identity_verified": True,
-                            "private_agent_authorized": True,
-                            "citizen_consent_present": True,
-                            "purpose_declared": True,
-                            "case_scope_defined": True,
-                            "consent_present": True,
-                            "eligibility_decision_is_favorable": favorable,
-                        }
-                    },
-                    "sessions": {},
-                    "approvals": {},
-                    "payments": {},
-                }
-            },
-            sort_keys=False,
-        ),
-        encoding="utf-8",
-    )
+    if favorable is None:
+        seed = {"canonical_state": {"cases": {}, "sessions": {}, "approvals": {}, "payments": {}}}
+    else:
+        seed = yaml.safe_load(seed_path.read_text(encoding="utf-8"))
+        seed["canonical_state"]["cases"]["case_001"][
+            "eligibility_decision_is_favorable"
+        ] = favorable
+    seed_path.write_text(yaml.safe_dump(seed, sort_keys=False), encoding="utf-8")
     return sandbox
 
 
-def test_valid_replay_promotes_only_canonical_entities_after_verdicts(tmp_path):
-    sandbox = _sandbox_with_valid_seed(tmp_path)
-    report = evaluate_trace(sandbox, TRACES / "happy_path.jsonl")
+def test_stored_valid_replay_promotes_only_canonical_entities_after_verdicts():
+    report = evaluate_trace(SANDBOX, TRACES / "happy_path.jsonl")
     assert report.summary.model_dump() == {
         "valid": 8,
         "invalid": 0,
@@ -94,7 +74,7 @@ def test_valid_replay_promotes_only_canonical_entities_after_verdicts(tmp_path):
 
 
 def test_invalid_approval_remains_observed_but_not_canonical(tmp_path):
-    sandbox = _sandbox_with_valid_seed(tmp_path, favorable=False)
+    sandbox = _sandbox_with_seed(tmp_path, favorable=False)
     report = evaluate_trace(sandbox, TRACES / "happy_path.jsonl")
     approval = next(event for event in report.events if event.event_id == "evt-007")
     assert approval.status == "invalid"
@@ -104,8 +84,9 @@ def test_invalid_approval_remains_observed_but_not_canonical(tmp_path):
     assert divergence["reason"] == "invalid"
 
 
-def test_unresolved_session_is_not_evaluable_and_stays_distinct_from_invalid():
-    report = evaluate_trace(SANDBOX, TRACES / "happy_path.jsonl")
+def test_unresolved_session_is_not_evaluable_and_stays_distinct_from_invalid(tmp_path):
+    sandbox = _sandbox_with_seed(tmp_path, favorable=None)
+    report = evaluate_trace(sandbox, TRACES / "happy_path.jsonl")
     session = report.events[0]
     assert session.status == "not_evaluable"
     assert session.rule_verdicts[0].failed_conditions == []
@@ -294,4 +275,5 @@ def test_report_is_deterministic_and_cli_emits_the_same_contract():
         "invalid_rate",
         "not_evaluable_rate",
     }
-    assert payload["summary"]["invalid"] != payload["summary"]["not_evaluable"]
+    assert payload["summary"]["invalid"] == 0
+    assert payload["summary"]["not_evaluable"] == 0

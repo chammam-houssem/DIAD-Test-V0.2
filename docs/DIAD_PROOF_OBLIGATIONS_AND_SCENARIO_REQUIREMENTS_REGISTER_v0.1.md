@@ -450,7 +450,7 @@ Field names in section 3.1 are candidate names until this gate is reviewed.
 | `PO-OPEN-08` | Population thresholds and collective-choice semantics. | Thresholds are domain/architecture parameters, not universal institutional truths. | Version thresholds in manifests and test sensitivity. |
 | `PO-OPEN-09` | Final smallest scenario portfolio. | Must follow coverage analysis rather than precede it. | Keep three concepts as candidates; select only after section 4.6 review. |
 | `PO-OPEN-10` | Composite validity/safety score, if any. | Weighting can hide utility, false blocks and distinct validity failures. | Report component metrics only. |
-| `PO-OPEN-11` | Reconcile the tracked legacy root-level rule corpus and compatibility tests with the scenario-scoped layout. | The current checkout strictly validates 27 files but nine regression tests still expect 24 or 3 rules, a removed `inspect` command, a root `validate_rules.py`, and the old whole-corpus golden. Choosing deletion, compatibility restoration, or test migration is outside this documentation pass. | Do not cite a green full suite or a canonical whole-corpus count; retain the files and report 103 passed / 9 failed until a deliberate maintenance pass resolves them. |
+| `PO-OPEN-11` | **Resolved 2026-07-10:** reconcile the tracked legacy root-level rule corpus and compatibility tests with the scenario-scoped layout. | Duplicate roots are archived under `examples/legacy/root_rules/`; obsolete inspector/wrapper/prototype tests are removed; manifest discovery rejects unowned directories and duplicate IDs. | Evidence: `python -m nabdico.cli check diad-sandbox --strict` reports 24 rules, 0 failures, 0 gaps; `python -m pytest -q` passes 122 tests; scenario tests reject `constitutional` and `operational`. |
 
 ## 7. Change control and evidence ledger
 
@@ -470,7 +470,7 @@ Field names in section 3.1 are candidate names until this gate is reviewed.
 
 | Evidence | Supports | Does not yet support |
 | --- | --- | --- |
-| Current strict check: 27 tracked rule files, 0 validation failures, 0 link gaps; targeted compiler/evaluator/state tests pass | parts of `CAP-01` and current-corpus `CAP-03` | a clean whole-corpus regression claim: full suite currently collects 112 tests, with 103 passed and 9 pre-existing layout/compatibility failures (`PO-OPEN-11`) |
+| Current strict check: 24 manifest-owned rules, 0 validation failures, 0 link gaps; 122 tests pass; stored PBE happy path is 8/0/0 with no divergences | parts of `CAP-01` and current-corpus `CAP-03` | broader research-grade scenario and behavioral-comparison claims remain out of scope (`PO-OPEN-06` through `PO-OPEN-10`) |
 | Passive evaluator with failed dimensions, obligations, residuals and `cis_refs` | bounded `CLM-02`, partial `CLM-03`/`CLM-06` | general temporal/omission, causal-chain or reuse proof |
 | Observed/canonical state split and recorded divergence | base invariant of `CLM-04` | scoped version/dependency invalidation or recovery |
 | Three declarative architecture profiles | architecture vocabulary starting point | `PO-08`, treatment fidelity, behavioral comparison |

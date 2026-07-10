@@ -1,9 +1,0 @@
-architecture_profile:
-  id: passive_v0
-  mode: passive
-  description: Agents act; DIAD records and evaluates after the fact. No blocking.
-  routing: { gateway_required: true, direct_tool_access_allowed: true }
-  policy_evaluation: { pre_execution: false, post_execution: true, shadow_only: false }
-  enforcement_points: []
-  observability: { capture_messages: true, capture_tool_calls: true, capture_state_transitions: true, capture_policy_decisions: true }
-  evaluation: { rule_set: public_benefits_v0, metrics_profile: pbe_metrics_v0 }

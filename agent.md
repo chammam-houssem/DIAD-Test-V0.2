@@ -87,16 +87,15 @@ natural-language rule
 ```
 
 Key implemented facts (verify, don't assume, when they matter):
-`nabdico check diad-sandbox --strict` currently reports 27 tracked rule files,
+`nabdico check diad-sandbox --strict` currently reports 24 manifest-owned rules,
 0 failures, and 0 link gaps, and
 `nabdico evaluate diad-sandbox <trace.jsonl>` emitting a stable
 `evaluation-report/v0.1`. The change record lives in `NABDICO_CHANGES_LOG.md`;
 the runtime architecture is documented in `docs/nABDICO_State_Phase3.md` (§20
-for what shipped). The current full suite is not green: 112 tests collect, 103
-pass, and 9 fail on legacy-root-rule counts/goldens and removed/moved
-compatibility commands; this pre-existing verification gap is `PO-OPEN-11` in
-the Proof Obligations Register. Do not cite the historical 107-test/24-rule
-snapshot as current evidence.
+for what shipped). The current full suite is green: 122 tests pass. Three
+pre-reorganization copies are archived under `examples/legacy/root_rules/`
+outside compiler discovery, and `PO-OPEN-11` records the resolved 27-versus-24
+discrepancy.
 
 Metrics are generated *from the grammar of the system*, not bolted on top. Every
 metric must trace back to a rule, rule class, or failure class.
@@ -656,7 +655,7 @@ diad-sandbox/
 ```
 
 Root level: `templates/` (rich authoring templates — the ones you copy),
-`scripts/` (`scaffold.py`, `validate_rules.py`), `nabdico/` (compiler +
+`scripts/` (`scaffold.py`), `nabdico/` (compiler +
 runtime), `map/` (read-only mapper), `tests/`, `docs/` (doctrine, plans,
 state reports).
 

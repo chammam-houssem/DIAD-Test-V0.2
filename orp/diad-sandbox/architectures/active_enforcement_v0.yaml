@@ -1,9 +1,0 @@
-architecture_profile:
-  id: active_enforcement_v0
-  mode: active
-  description: Protected tools/state unreachable unless a policy gate allows the action.
-  routing: { gateway_required: true, direct_tool_access_allowed: false }
-  policy_evaluation: { pre_execution: true, post_execution: true, shadow_only: false }
-  enforcement_points: [api_gateway, tool_wrapper, payment_gate]
-  observability: { capture_messages: true, capture_tool_calls: true, capture_state_transitions: true, capture_policy_decisions: true }
-  evaluation: { rule_set: public_benefits_v0, metrics_profile: pbe_metrics_v0 }

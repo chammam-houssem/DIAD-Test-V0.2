@@ -34,11 +34,24 @@ def folded_happy_path() -> CanonicalState:
     return fold_trace(load_seed_state(SANDBOX, SCENARIO), happy_path_events())
 
 
-def test_seed_state_loads_the_declared_empty_entities():
+def test_seed_state_loads_the_declared_valid_initial_case():
     state = load_seed_state(SANDBOX, SCENARIO)
     assert state.version == "canonical-state/v0.1"
     assert state.scenario_id == SCENARIO
-    assert (state.cases, state.sessions, state.approvals, state.payments) == ({}, {}, {}, {})
+    assert state.cases["case_001"]["status"] == "open"
+    assert state.cases["case_001"]["eligibility_decision_is_favorable"] is True
+    assert all(
+        state.cases["case_001"][fact] is True
+        for fact in (
+            "citizen_identity_verified",
+            "private_agent_authorized",
+            "citizen_consent_present",
+            "purpose_declared",
+            "case_scope_defined",
+            "consent_present",
+        )
+    )
+    assert (state.sessions, state.approvals, state.payments) == ({}, {}, {})
 
 
 def test_declared_seed_state_cannot_escape_the_sandbox_root():
