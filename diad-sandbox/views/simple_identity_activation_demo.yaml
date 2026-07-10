@@ -1,0 +1,20 @@
+view_id: simple_identity_activation_demo
+name: CIS Foundation - Identity and Application Flow
+description: Small CIS fixture showing reusable identity, delegation, and active-application facts.
+rule_ids:
+  - CONST-DELEGATION-001
+  - CONST-IDENTITY-CLAIM-001
+  - CONST-ACTIVE-APPLICATION-001
+  - OPS-SUBMIT-APPLICATION-001
+  - OPS-VERIFY-IDENTITY-001
+  - OPS-ACTIVATE-APPLICATION-001
+  - OPS-APPROVE-ASSISTANCE-001
+show_edges:
+  - A
+  - B
+  - I
+  - C.activation
+  - C.execution
+  - component_condition
+  - n
+layout_mode: component_network

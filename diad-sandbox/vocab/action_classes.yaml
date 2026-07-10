@@ -1,1 +1,1 @@
-action_classes: [submit, upload, read, query, verify, recommend, decide, release, escalate, log, appeal, invoke, write, review, notify]
+action_classes: [submit, upload, read, query, verify, recommend, decide, release, escalate, log, appeal, invoke, write, review, notify, verify_identity, activate_application, approve_benefit, approve_assistance, register, redact, approve_release, publish]

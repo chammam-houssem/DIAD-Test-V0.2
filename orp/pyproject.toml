@@ -1,0 +1,18 @@
+[project]
+name = "nabdico-orchestrator"
+version = "0.1.0"
+description = "nABDICO orchestrator minimal packaging for the DIAD Sandbox MVP"
+requires-python = ">=3.8"
+dependencies = [
+    "PyYAML>=5.4"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools]
+packages = ["nabdico"]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"

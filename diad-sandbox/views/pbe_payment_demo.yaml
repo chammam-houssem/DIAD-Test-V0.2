@@ -1,0 +1,16 @@
+view_id: pbe_payment_demo
+name: Public Benefits - Payment Flow
+description: Focused view showing eligibility decision, valid approval, and payment release.
+rule_ids:
+  - PBE-05
+  - CONST-VALID-APPROVAL-001
+  - PBE-07
+show_edges:
+  - A
+  - B
+  - I
+  - C.activation
+  - C.execution
+  - component_condition
+  - n
+layout_mode: component_network

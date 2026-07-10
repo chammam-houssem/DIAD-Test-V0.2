@@ -1,0 +1,5 @@
+scenario_id: simple_identity_activation_v0
+description: "CIS foundation demo: identity, delegation, active application, and approval."
+public_agents: [identity_agent, verification_agent, case_agent]
+external_agents: [citizen_private_agent]
+rule_set: simple_identity_activation_v0

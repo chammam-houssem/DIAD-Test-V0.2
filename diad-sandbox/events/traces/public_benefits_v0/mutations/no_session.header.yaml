@@ -1,0 +1,7 @@
+version: trace-header/v0.1
+scenario_id: public_benefits_v0
+run_id: pbe-no-session-001
+architecture: passive_v0
+seed_state: scenarios/public_benefits_v0/seed_state.yaml
+description: >
+  The session-creation event is missing; the citizen acts without a scoped session. Expected: PBE-01 violation attributed to C (missing_scoped_session), cis_refs scoped_session_v0.

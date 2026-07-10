@@ -1,0 +1,9 @@
+workflow_id: session_denial_response_v0
+version: v0
+
+description: >
+  Reusable institutional response when an action is attempted without a valid
+  scoped session: block the action, log it, ask the actor to establish a
+  session, and notify the applicant when a case is affected.
+
+actions: [block, log, request_clarification, notify_applicant]

@@ -18,10 +18,17 @@ class CompiledRule(BaseModel):
     workflow_stage: str | None = None
     iad_rule_type: list[str] = Field(default_factory=list)
     guard: dict[str, Any] = Field(default_factory=dict)
+    # Condition label -> kind (fact | predicate | event), from the grouped
+    # condition vocabulary. Additive companion to guard (like expanded_edges):
+    # consumers that only know guard.activation_conditions are unaffected.
+    condition_types: dict[str, str] = Field(default_factory=dict)
     norm: dict[str, Any] = Field(default_factory=dict)
     consequence: dict[str, Any] = Field(default_factory=dict)
     component_links: dict[str, str] = Field(default_factory=dict)
     map_edges: list[dict[str, str]] = Field(default_factory=list)
+    # Endpoint-enriched edges with stable component ids ("rule::<id>::<component>::<label>").
+    # Additive companion to map_edges; consumers that only know map_edges are unaffected.
+    expanded_edges: list[dict[str, Any]] = Field(default_factory=list)
     runtime: dict[str, Any] = Field(default_factory=dict)
     failure_attribution: dict[str, str] = Field(default_factory=dict)
     metrics: list[str] = Field(default_factory=list)

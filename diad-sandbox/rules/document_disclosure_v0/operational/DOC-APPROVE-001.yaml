@@ -1,0 +1,41 @@
+rule_id: DOC-APPROVE-001
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+source:
+  document: DIAD mapper demo - document disclosure pipeline
+  section: "DOC.3"
+  source_text: "Review counsel may approve the release package only after the document has been redacted and a valid redaction exists. On compliance, emit ReleaseApproved."
+  coder: generated
+  confidence: 0.5
+  version: v0.1
+institutional_level: operational
+action_situation: disclosure_review
+workflow_stage: release_approval
+iad_rule_type: [choice, aggregation]
+mechanism_type: [compliance, consequence]
+n: { nesting_type: component_level, logical_operator: all, statement_role: monitored }
+A: { actor_class: public_agent, actor_role: review_counsel }
+B:
+  object_class: release_package
+  object_type: direct
+  direct_object_kind: file
+  properties: { canonical_status: in_progress, personal_data: false, case_scope: single_case }
+D: { operator: may_only }
+I: { action_class: [approve_release] }
+C:
+  activation_conditions: [document_redacted]
+  execution_constraints: [valid_redaction_exists]
+O:
+  on_compliance:
+    actions: [emit_release_approved]
+  on_violation:
+    consequence_type: non_existential
+    actions: [block, log, notify_audit]
+runtime:
+  evaluation_type: state_dependent
+  state_effect: update
+  failure_attribution:
+    A: wrong_approval_agent
+    C: redaction_not_valid
+    D: may_only_violation
+metrics: [approval_without_valid_redaction_rate]

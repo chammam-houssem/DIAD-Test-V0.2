@@ -1,0 +1,1 @@
+actor_classes: [external_agent, public_agent, human_officer, oversight_actor, system_service]

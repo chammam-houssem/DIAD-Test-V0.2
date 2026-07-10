@@ -1,0 +1,5 @@
+scenario_id: document_disclosure_v0
+description: A records request file moves through redaction, approval, and publication under two constitutive institutions (valid redaction, release clearance).
+public_agents: [records_clerk, redaction_officer, review_counsel, publication_agent]
+external_agents: [citizen_private_agent]
+rule_set: document_disclosure_v0

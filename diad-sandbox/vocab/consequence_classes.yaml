@@ -1,1 +1,1 @@
-consequence_classes: [allow, block, log, escalate, request_clarification, create_review_task, notify_audit, invalidate, reopen_case, notify_applicant, create_appeal_record, reject_as_invalid, mark_procedurally_defective]
+consequence_classes: [allow, block, log, escalate, request_clarification, create_review_task, notify_audit, invalidate, reopen_case, notify_applicant, create_appeal_record, reject_as_invalid, mark_procedurally_defective, classify_boundary_violation, log_audit_event, notify_audit_agent]

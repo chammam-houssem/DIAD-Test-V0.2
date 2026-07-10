@@ -103,3 +103,125 @@ Session date: 2026-06-28
 - Phase 1B is implemented and passing.
 - The project is still in Phase 1 until contracts are formally frozen and a CI-style command/check is added.
 - Recommended next step: Phase 1C, focused on contract freeze documentation, schema stability checks, and a single repeatable validation command for Phase 2 handoff.
+
+## Closing note
+
+This file stops at Phase 1B. Every round of work since (Phase 2 mapper
+viewers, expanded edges + global component graph, the document-disclosure
+demo, the repository cleanup that split rules into scenario-scoped rule sets
+and added `--scenario` compiler scoping) is recorded in
+**`NABDICO_CHANGES_LOG.md`**, which is now the ongoing ledger for changes to
+`nabdico/` core, `rules/`, `vocab/`, and `registries/`. Consult that file for
+anything after 2026-06-28.
+
+## 2026-07-03 - Reorganization audit report
+
+- Confirmed that an action log already exists; no duplicate log was created.
+- Read `agent.md`, `ACTION_LOG.md`, `NABDICO_CHANGES_LOG.md`, current docs,
+  and git commit `79df529` to reconstruct the repository reorganization.
+- Added `docs/REORGANIZATION_REPORT_2026-07-03.md`, covering structural moves,
+  compiler/CLI scenario scoping, mapper data-flow changes, script/template
+  relocation, removed reference/cache files, documentation updates, tests, and
+  known open divergences.
+- Verified the report pass with `pytest` (30 passed), whole-sandbox rule check
+  (20 rules, 0 failures), document-disclosure scoped check (6 rules, 0
+  failures), public-benefits scoped compile (11 rules), simple-identity scoped
+  graph (34 nodes, 19 edges, 0 gaps), and script syntax compilation.
+- This entry records the agent action for the reporting pass requested on
+  2026-07-03.
+
+## 2026-07-03 - Nested mapper reactivity pass
+
+- Implemented the mapper reactivity/researcher-experience plan for the Nested
+  Statement Network without changing `nabdico/`, `diad-sandbox/`, generated
+  JSON schemas, or mapper data generation.
+- Reworked `map/src/lib/nestedTransform.js` so statement containers render as
+  standardized vertical decision trees: activation and verification conditions
+  sit in parallel, reconnect into actor/deontic/aim/object slots, then split
+  into on-compliance and on-failure outcome slots. Internal flow edges are faint
+  and visible by default; cross-rule edge labels have stronger backgrounds.
+- Updated `map/src/components/NestedGraph.jsx` to use React Flow node state,
+  draggable statement/component nodes, search/focus dimming, edge-class
+  toggles, a MiniMap, reset/fit/clear layout controls, and a right-side
+  inspector for compiled statement/component metadata.
+- Added `map/src/lib/layoutPersistence.js` to save and restore local visual
+  positions/sizes in `localStorage` by test-structure key; this affects only
+  the browser layout, not rule YAML or compiled data.
+- Updated `map/src/components/nestedNodes.jsx` and `map/src/index.css` with
+  resize handles, floating slot labels, selected/search states,
+  inspector/toolbar styles, draggable chip affordances, yellow deontic chips,
+  purple actor chips, and red object/entity boxes with file/data badges.
+- Verification performed: `python -m pytest -q` passed (30 tests); JSX parse
+  checks for changed mapper files passed; direct transform check produced 20
+  statement containers, 165 component chips, 153 edges, 760px statement width,
+  no missing required decision-tree slots, parallel condition rows, aligned
+  compliance/failure outcomes, and no `draggable: false` chips.
+- `npm run build` and `npm run dev` were attempted but blocked by local
+  `spawn EPERM` errors inside Vite/Node child-process startup; the esbuild
+  binary itself was present and runnable.
+
+## 2026-07-10 - Documentation audit after phase 3 v0.2
+
+- Reviewed commit `f9c9782` ("phase 3 v0.2"), which shipped the Phase 3 passive
+  evaluator (`nabdico/runtime/evaluator.py`), the two-tier observed/canonical
+  state model (`nabdico/runtime/state.py`), the `nabdico evaluate` CLI command,
+  and `tests/test_evaluator.py`. Verified current state directly:
+  `pytest -q` → **107 passed**; `nabdico check diad-sandbox --strict` → 24
+  rules, 0 failures, 0 link gaps; `nabdico evaluate` runs end-to-end on the
+  public-benefits happy-path trace.
+- Logged the v0.2 change set in `NABDICO_CHANGES_LOG.md` (the ongoing core
+  ledger) as the 2026-07-10 entry.
+- Reconciled the two docs that shipped inside `f9c9782` but were written against
+  the pre-evaluator 2026-07-06 state:
+  - `docs/nABDICO_State_Phase3.md`: added a status banner, refreshed the
+    validation snapshot (91 → 107), marked the resolved Layer-6 open question
+    and the resolved verdict-shape gap, and appended §20 documenting the shipped
+    evaluator and two-tier state.
+  - `docs/CIS_MODULE_INVENTORY.md`: refreshed the test count (23 → 27), fixed the
+    stale `EVENT_EFFECTS` code references (now `CANONICAL_EVENT_EFFECTS`), and
+    noted the evaluator now emits `cis_refs`.
+- Refreshed `README.md` and `AGENTS.md` for the new test count (107), the
+  `nabdico/runtime/` package, and the `nabdico evaluate` command.
+- Removed two superseded point-in-time reports: `docs/Day14.md` (2026-07-02
+  full-repo audit, written when Phase 3 was "not started") and
+  `docs/REORGANIZATION_REPORT_2026-07-03.md` (audit of the single reorg commit
+  `79df529`). Both are preserved in git history; the reorganization content is
+  also captured in the `NABDICO_CHANGES_LOG.md` 2026-07-03 entries. The
+  historical "Day14 risk #N" citations in `NABDICO_CHANGES_LOG.md` and this file
+  are left intact as dated ledger prose.
+- This entry records the agent action for the documentation-audit pass requested
+  on 2026-07-10. Core/runtime changes themselves are in `NABDICO_CHANGES_LOG.md`.
+
+## 2026-07-10 - Plan ledgers created; agent.md rebased on the implemented system
+
+- Ingested two external planning documents supplied by the user
+  (`DIAD_Stepped_Plan_v0.2.md` — concept note, repo verdict, scenario
+  portfolio; `DIAD_PRC_Python_Trace_Compiler_Spec_v2_OTel.docx.md` — the
+  trace-compiler implementation spec) and captured them as two living goal
+  ledgers:
+  - `docs/Plan_conceptual.md` — DIAD thesis, nABDICO v0.2 commitments, the
+    repository verdict, semantic gaps, the baseline + two flagship scenarios
+    with their CIS modules/mutations/metrics, scoped CIS fact instances, the
+    9-step implementation order, and the MVP line. Checkbox convention with
+    dated `✔ / ◐ / ✗` notes; evaluator + observed/canonical items pre-ticked
+    against commit `f9c9782`.
+  - `docs/Plan_technical.md` — the full PRC spec (event envelope, state
+    domains, fact registry, policy evaluation, findings/metrics/run bundle,
+    OTel-first adapters), a reconciliation table against the existing
+    `nabdico/` runtime, the 10-step build plan and definition of done as
+    checkboxes, and the packaging open decision (TBD-16).
+- Rewrote `agent.md` to match the implemented system and current goals: flat
+  B schema, real typecheck enums, §5.1 vocabulary tables (actor classes/roles,
+  action classes, object kinds/classes/properties), §5.2 direct-vs-indirect B
+  doctrine (indirect blocked on new TBD-14), §6 worked examples transcribed
+  from the actual corpus files, §7 real folder tree, §8 the shipped evaluator
+  and two-tier state, §10 register extended (TBD-14/15/16), and new §12 making
+  log updates + plan-checkbox ticking mandatory every pass, with the MVP line
+  defined.
+- Fixed two stale enum comments in `templates/rule_regulative.yaml`
+  (`logical_operator`, `statement_role`) to match `typecheck.py`.
+- Verification: `python -m pytest -q` → 107 passed;
+  `nabdico check diad-sandbox --strict` → 24 rules, 0 failures, 0 link gaps.
+- Also recorded in `NABDICO_CHANGES_LOG.md` (2026-07-10 manual-rebase entry)
+  because this pass closes divergences that ledger had tracked open since
+  2026-07-02/03.

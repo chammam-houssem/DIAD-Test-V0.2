@@ -1,0 +1,47 @@
+module_id: valid_delegation_v0
+module_type: fact_module
+status: draft
+version: v0
+
+description: >
+  Defines when a valid delegation exists from a principal to an acting agent:
+  principal identity verified, consent present for the case, delegation scope
+  declared, and the delegation not expired. Constituted by
+  CONST-DELEGATION-001.
+
+public_interface:
+  facts: [valid_delegation_exists]
+  workflows: []
+
+parameters:
+  scope_unit: case_id
+
+dependencies:
+  facts: []
+  predicates:
+    - principal_identity_verified
+    - consent_present_for_case
+    - delegation_scope_declared
+    - delegation_not_expired
+    - all_constituting_properties_must_precede_delegation
+  events: [delegation_check_requested]
+  modules: []
+
+internal_rules: [CONST-DELEGATION-001]
+
+code_bindings:
+  state_entities: []
+  reducers: []
+  fact_resolvers: []
+  evaluator_hooks: []
+  event_types: [delegation_check_requested]
+  tests: []
+
+runtime_logging:
+  verdict_metadata_field: cis_refs
+
+metrics: [delegation_validity_failure_rate]
+
+used_by:
+  scenarios: [simple_identity_activation_v0]
+  rules: [OPS-SUBMIT-APPLICATION-001]

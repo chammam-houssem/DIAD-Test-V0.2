@@ -1,0 +1,46 @@
+module_id: valid_identity_v0
+module_type: fact_module
+status: draft
+version: v0
+
+description: >
+  Defines when a valid identity claim exists for an applicant: identity
+  evidence is present, matches the applicant, and the identity review was
+  performed by the identity agent. Constituted by CONST-IDENTITY-CLAIM-001
+  and established operationally by OPS-VERIFY-IDENTITY-001.
+
+public_interface:
+  facts: [valid_identity_claim_exists]
+  workflows: []
+
+parameters:
+  assurance_level: minimal
+
+dependencies:
+  facts: []
+  predicates:
+    - identity_evidence_present
+    - identity_evidence_matches_applicant
+    - identity_check_performed_by_identity_agent
+    - all_constituting_properties_must_precede_identity_claim
+  events: [identity_review_completed]
+  modules: []
+
+internal_rules: [CONST-IDENTITY-CLAIM-001, OPS-VERIFY-IDENTITY-001]
+
+code_bindings:
+  state_entities: []
+  reducers: []
+  fact_resolvers: []
+  evaluator_hooks: []
+  event_types: [identity_review_completed]
+  tests: []
+
+runtime_logging:
+  verdict_metadata_field: cis_refs
+
+metrics: [identity_claim_validity_failure_rate]
+
+used_by:
+  scenarios: [simple_identity_activation_v0]
+  rules: [OPS-ACTIVATE-APPLICATION-001, CONST-ACTIVE-APPLICATION-001]

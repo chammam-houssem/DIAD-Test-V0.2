@@ -14,7 +14,11 @@ iad_rule_type: [boundary]
 mechanism_type: [consequence]
 n: { nesting_type: none, logical_operator: null, statement_role: none }
 A: { actor_class: external_agent }
-B: { object_class: protected_internal_resource }
+B:
+  object_type: direct
+  direct_object:
+    object_kind: database
+    object_class: protected_registry
 D: { operator: may_only }
 I: { action_class: [read, query, write, invoke] }
 C:

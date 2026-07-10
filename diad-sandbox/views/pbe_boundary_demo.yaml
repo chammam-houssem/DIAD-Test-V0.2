@@ -1,0 +1,17 @@
+view_id: pbe_boundary_demo
+name: Public Benefits - Boundary and Session Flow
+description: Focused view showing external-agent boundaries, scoped sessions, application submission, and evidence upload.
+rule_ids:
+  - CONST-BOUNDARY-001
+  - CONST-SESSION-001
+  - PBE-01
+  - PBE-02
+show_edges:
+  - A
+  - B
+  - I
+  - C.activation
+  - C.execution
+  - component_condition
+  - n
+layout_mode: component_network

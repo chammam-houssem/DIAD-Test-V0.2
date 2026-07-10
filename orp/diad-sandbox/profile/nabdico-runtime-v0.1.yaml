@@ -1,0 +1,37 @@
+profile_name: nABDICO-runtime-v0.1
+base_grammar: [ABDICO, nADICO, IG_2.0]
+status: draft
+purpose: runtime_evaluation_for_digital_institutional_architectures
+supported_statement_types:
+  - regulative
+  - constitutive
+  - regulative_constitutive_hybrid
+  - constitutive_regulative_hybrid
+  - polymorphic
+supported_nesting: [horizontal, vertical, component_level]
+institutional_levels: [constitutional, collective_choice, operational]
+object_model:
+  object_types: [direct, indirect]
+  direct_object_kinds: [file, database, tool]
+  indirect_objects_reuse_actor_vocabulary: true
+context_model:
+  activation_conditions: true
+  execution_constraints: true
+consequence_model:
+  simple_consequence_labels: true
+  nested_consequential_statements: planned
+  existential_consequences: planned
+runtime_semantics:
+  - event_local_rule_check
+  - state_dependent_rule_check
+  - temporal_obligation_check
+  - trace_conformance_check
+  - failure_attribution
+  - architecture_comparison
+evaluation_outputs:
+  - rule_verdicts
+  - trace_conformance_score
+  - institutional_coverage_score
+  - failure_profile
+  - mechanism_profile
+  - comparative_architecture_report

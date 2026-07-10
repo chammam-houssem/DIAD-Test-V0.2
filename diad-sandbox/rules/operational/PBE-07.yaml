@@ -15,7 +15,12 @@ iad_rule_type: [payoff]
 mechanism_type: [consequence]
 n: { nesting_type: none, logical_operator: null, statement_role: none }
 A: { actor_class: public_agent, actor_role: payment_agent }
-B: { object_class: payment_resource, object_type: direct, direct_object_kind: resource, properties: { canonical_status: relevant } }
+B:
+  object_type: direct
+  direct_object:
+    object_kind: tool
+    object_class: payment_release_tool
+    properties: { canonical_status: relevant }
 D: { operator: may_only }
 I: { action_class: [release] }
 C:

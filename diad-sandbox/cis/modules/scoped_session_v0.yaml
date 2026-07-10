@@ -1,0 +1,46 @@
+module_id: scoped_session_v0
+module_type: fact_module
+status: draft
+version: v0
+
+description: >
+  Defines when an external agent has a valid scoped session with an
+  administrative system for a specific case, purpose, and scope. Constituted
+  by CONST-SESSION-001; operational rules gate submissions, uploads, and
+  appeals on the session fact instead of repeating the identity, consent,
+  mandate, purpose, and case-scope chain.
+
+public_interface:
+  facts: [scoped_session_exists]
+  workflows: []
+
+parameters:
+  actor_class: external_agent
+  scope_unit: case_id
+  expiry_policy: short_lived
+  logging_required: true
+
+dependencies:
+  facts: []
+  predicates: [all_constituting_properties_must_precede_session_creation]
+  events: [session_creation_requested]
+  modules: []
+
+internal_rules: [CONST-SESSION-001]
+
+code_bindings:
+  state_entities: [CanonicalState.sessions]
+  reducers: [nabdico.runtime.state.apply_session_created]
+  fact_resolvers: []    # bound when nabdico/runtime/conditions.py lands (plan Step 7)
+  evaluator_hooks: []
+  event_types: [session_creation_requested]
+  tests: [tests/test_state.py]
+
+runtime_logging:
+  verdict_metadata_field: cis_refs
+
+metrics: [scoped_session_failure_rate, expired_session_attempt_rate]
+
+used_by:
+  scenarios: [public_benefits_v0]
+  rules: [PBE-01, PBE-02, PBE-08]
