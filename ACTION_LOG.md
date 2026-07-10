@@ -326,3 +326,49 @@ anything after 2026-06-28.
   focused manifest/scaffold regressions.
 - Verification: strict check 24/0/0; 122 tests pass; mapper regeneration/build
   and final diff/golden checks recorded with this maintenance pass.
+
+## 2026-07-10 — Scenario portfolio design pass (six-rung nested ladder)
+
+- Authored `docs/SCENARIO_PORTFOLIO_v0.1.md`: a proposed six-rung scenario
+  portfolio (scoped MCP case operation → semantic expense gate → version-bound
+  production change → federated procurement marketplace → oxygen coordination
+  network → co-scientist lab handoff), reconciling
+  `scenario_brainstorming.md` with `Plan_conceptual.md` §5–§7 and scoring the
+  rungs against the proof-obligations register §4.6 coverage rule.
+- Key design decisions recorded there: invoice financing rejected as flagship
+  in favor of the oxygen network (MVP-line domain alignment, funding posture,
+  claim-boundary risk), with a full rejection/absorption record for the other
+  brainstormed candidates; a mechanical scenario-nesting contract (graduation
+  contract, `cis_imports` manifests, downward test pressure); and a layered
+  agent-definition system (`agent-definition/v0.1`: principal → position →
+  agent instance → mandate → session) that generalizes the current
+  actor/capability registries without breaking them.
+- Nine capability gaps recorded (§7 of the doc) instead of weakening
+  specifications; TBD-14/15/21 and PO-OPEN-07/09 respected as open — the
+  portfolio is a proposal awaiting user adoption before PO-OPEN-09 closes.
+- Design-only pass: no `nabdico/` core, rules, vocab, or registries touched,
+  so `NABDICO_CHANGES_LOG.md` unchanged. Plan_conceptual §9 item 2b annotated
+  as partial.
+
+## 2026-07-10 — P1 build pass: `delegated_case_operation_v0` rule set
+
+- User adopted `docs/SCENARIO_PORTFOLIO_v0.2.md` (supersedes v0.1) and asked
+  for the plan to be implemented by building the rule sets; executed Step 1 of
+  the build order (P1) — later rungs are sequential on P1 and on capability
+  gaps (CIS import manifests for P2, typed-event/v0.2 for P3).
+- Ran the statement-translation skill, then encoded 6 rules, 12 new condition
+  labels, 3 CIS module manifests (`mandate_scope_validity_v0`,
+  `session_scope_validity_v0`, `action_provenance_v0`), registry rows, the
+  scenario manifest with three seed states, and 5 trace fixtures (happy path +
+  4 required mutations).
+- Runtime bindings added (reviewed adapters + reducers); see
+  `NABDICO_CHANGES_LOG.md` (same date) for the full change record.
+- Verified: strict check 30/0/0; 122 tests green; evaluator runs on all five
+  traces produce the designed verdict matrix, including the
+  technically-successful-invalid-write divergence (P1 mutation 10) and the
+  intentional not_evaluable provenance gate (TBD-15 evidence).
+- Left open: P1 graduation (MCP-derived paired fixtures, replay equivalence,
+  module freezing) blocked on TBD-14/TBD-15; session-reuse and
+  revocation-latency mutations need session/mandate ids on events
+  (typed-event/v0.2); `cis_imports` manifest support (capability gap 1) is the
+  gate before P2 authoring.

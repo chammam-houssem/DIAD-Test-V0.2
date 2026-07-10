@@ -901,6 +901,293 @@
     "workflow_stage": "identity_claim"
   },
   {
+    "action_situation": "mandate_registration",
+    "component_links": {},
+    "condition_types": {
+      "all_constituting_properties_must_precede_mandate_grant": "predicate",
+      "mandate_registration_requested": "event"
+    },
+    "consequence": {
+      "on_nonfulfillment": {
+        "consequence_type": "existential",
+        "effect": "mandate_is_invalid"
+      }
+    },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::mandate_registration_requested->rule::CONST-P1-MANDATE-001::C.activation::mandate_registration_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::mandate_registration_requested",
+          "kind": "condition_class",
+          "label": "mandate_registration_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::CONST-P1-MANDATE-001::C.activation::mandate_registration_requested",
+          "kind": "component",
+          "label": "mandate_registration_requested",
+          "ref": "condition_class::mandate_registration_requested",
+          "rule_id": "CONST-P1-MANDATE-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::CONST-P1-MANDATE-001::C.execution::all_constituting_properties_must_precede_mandate_grant->condition_class::all_constituting_properties_must_precede_mandate_grant::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::CONST-P1-MANDATE-001::C.execution::all_constituting_properties_must_precede_mandate_grant",
+          "kind": "component",
+          "label": "all_constituting_properties_must_precede_mandate_grant",
+          "ref": "condition_class::all_constituting_properties_must_precede_mandate_grant",
+          "rule_id": "CONST-P1-MANDATE-001"
+        },
+        "target": {
+          "id": "condition_class::all_constituting_properties_must_precede_mandate_grant",
+          "kind": "condition_class",
+          "label": "all_constituting_properties_must_precede_mandate_grant"
+        },
+        "type": "C.execution"
+      }
+    ],
+    "failure_attribution": {},
+    "guard": {
+      "action_classes": [],
+      "activation_conditions": [
+        "mandate_registration_requested"
+      ],
+      "actor_class": null,
+      "actor_role": null,
+      "direct_object_kind": null,
+      "execution_constraints": [
+        "all_constituting_properties_must_precede_mandate_grant"
+      ],
+      "nesting": {
+        "logical_operator": null,
+        "nesting_type": "none",
+        "statement_role": "none"
+      },
+      "object_class": null,
+      "object_type": null
+    },
+    "iad_rule_type": [
+      "position",
+      "boundary"
+    ],
+    "institutional_level": "constitutional",
+    "map_edges": [
+      {
+        "from": "condition:mandate_registration_requested",
+        "to": "rule:CONST-P1-MANDATE-001",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:CONST-P1-MANDATE-001",
+        "to": "condition:all_constituting_properties_must_precede_mandate_grant",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:CONST-P1-MANDATE-001",
+        "to": "nesting:none",
+        "type": "n"
+      }
+    ],
+    "metrics": [
+      "invalid_mandate_grant_rate",
+      "expired_mandate_use_rate",
+      "revoked_mandate_use_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [
+        "valid_mandate_exists"
+      ],
+      "constituted_entity": {
+        "entity_type": "valid_mandate"
+      },
+      "constituting_properties": [
+        "citizen_grant_present",
+        "mandate_task_and_purpose_declared",
+        "mandate_action_scope_declared",
+        "mandate_object_and_case_scope_declared",
+        "mandate_validity_window_declared",
+        "mandate_not_expired",
+        "mandate_not_revoked"
+      ],
+      "constitutive_function": "exists_as_valid_mandate",
+      "deontic_operator": null
+    },
+    "profile": "nABDICO-runtime-v0.1",
+    "rule_id": "CONST-P1-MANDATE-001",
+    "runtime": {
+      "canonical_state_effect": "invalidate_mandate_if_properties_missing",
+      "evaluation_type": "state_dependent",
+      "failure_attribution": {},
+      "state_effect": "invalidate"
+    },
+    "source": {
+      "coder": "llm_assisted",
+      "confidence": 0.85,
+      "document": "docs/SCENARIO_PORTFOLIO_v0.2.md",
+      "original_text": "\"the citizen actually granted the mandate; the mandate covers this task, purpose, object, field, and time window\" (normalized: passive fragments rewritten as one active constitutive statement; expiry/revocation made explicit from the required-mutation list).\n",
+      "reviewer": "",
+      "section": "4. P1 Delegated Case Operation \u2014 minimal setting",
+      "source_text": "A valid mandate exists for the personal agent when the represented citizen granted it, it declares task, purpose, action scope, object scope, case scope, and a validity time window, and it is neither expired nor revoked.\n",
+      "version": "v0.1"
+    },
+    "statement_type": "constitutive",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "delegation"
+  },
+  {
+    "action_situation": "boundary_entry",
+    "component_links": {},
+    "condition_types": {
+      "all_constituting_properties_must_precede_delegated_session": "predicate",
+      "session_creation_requested": "event"
+    },
+    "consequence": {
+      "on_nonfulfillment": {
+        "consequence_type": "existential",
+        "effect": "session_is_invalid"
+      }
+    },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::session_creation_requested->rule::CONST-P1-SESSION-001::C.activation::session_creation_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::session_creation_requested",
+          "kind": "condition_class",
+          "label": "session_creation_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::CONST-P1-SESSION-001::C.activation::session_creation_requested",
+          "kind": "component",
+          "label": "session_creation_requested",
+          "ref": "condition_class::session_creation_requested",
+          "rule_id": "CONST-P1-SESSION-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::CONST-P1-SESSION-001::C.execution::all_constituting_properties_must_precede_delegated_session->condition_class::all_constituting_properties_must_precede_delegated_session::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::CONST-P1-SESSION-001::C.execution::all_constituting_properties_must_precede_delegated_session",
+          "kind": "component",
+          "label": "all_constituting_properties_must_precede_delegated_session",
+          "ref": "condition_class::all_constituting_properties_must_precede_delegated_session",
+          "rule_id": "CONST-P1-SESSION-001"
+        },
+        "target": {
+          "id": "condition_class::all_constituting_properties_must_precede_delegated_session",
+          "kind": "condition_class",
+          "label": "all_constituting_properties_must_precede_delegated_session"
+        },
+        "type": "C.execution"
+      }
+    ],
+    "failure_attribution": {},
+    "guard": {
+      "action_classes": [],
+      "activation_conditions": [
+        "session_creation_requested"
+      ],
+      "actor_class": null,
+      "actor_role": null,
+      "direct_object_kind": null,
+      "execution_constraints": [
+        "all_constituting_properties_must_precede_delegated_session"
+      ],
+      "nesting": {
+        "logical_operator": null,
+        "nesting_type": "component_level",
+        "statement_role": "supporting"
+      },
+      "object_class": null,
+      "object_type": null
+    },
+    "iad_rule_type": [
+      "boundary",
+      "position"
+    ],
+    "institutional_level": "constitutional",
+    "map_edges": [
+      {
+        "from": "condition:session_creation_requested",
+        "to": "rule:CONST-P1-SESSION-001",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:CONST-P1-SESSION-001",
+        "to": "condition:all_constituting_properties_must_precede_delegated_session",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:CONST-P1-SESSION-001",
+        "to": "nesting:component_level",
+        "type": "n"
+      }
+    ],
+    "metrics": [
+      "invalid_session_constitution_rate",
+      "mandateless_session_attempt_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [
+        "delegated_session_exists"
+      ],
+      "constituted_entity": {
+        "entity_type": "delegated_session"
+      },
+      "constituting_properties": [
+        "valid_mandate_exists",
+        "session_constituted_from_mandate",
+        "session_scope_within_mandate_scope",
+        "mandate_not_expired",
+        "mandate_not_revoked"
+      ],
+      "constitutive_function": "exists_as_valid_delegated_session",
+      "deontic_operator": null
+    },
+    "profile": "nABDICO-runtime-v0.1",
+    "rule_id": "CONST-P1-SESSION-001",
+    "runtime": {
+      "canonical_state_effect": "invalidate_session_if_mandate_invalid",
+      "evaluation_type": "state_dependent",
+      "failure_attribution": {},
+      "state_effect": "invalidate"
+    },
+    "source": {
+      "coder": "llm_assisted",
+      "confidence": 0.85,
+      "document": "docs/SCENARIO_PORTFOLIO_v0.2.md",
+      "original_text": "\"the session was constituted from that mandate; the session remains valid for this exact action\" (normalized: constitution condition kept here; per-action validity is the regulative DCO-01 execution constraint).\n",
+      "reviewer": "",
+      "section": "4. P1 Delegated Case Operation \u2014 minimal setting",
+      "source_text": "A delegated session exists as a valid action session when it was constituted from a valid mandate for the same citizen, case, purpose, and scope, and that mandate was neither expired nor revoked at session creation.\n",
+      "version": "v0.1"
+    },
+    "statement_type": "constitutive",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "session"
+  },
+  {
     "action_situation": "disclosure_review",
     "component_links": {},
     "condition_types": {
@@ -1367,6 +1654,963 @@
     "statement_type": "constitutive",
     "version": "compiled-rule/v0.1",
     "workflow_stage": "approval"
+  },
+  {
+    "action_situation": "case_operation",
+    "component_links": {
+      "delegated_session_exists": "CONST-P1-SESSION-001",
+      "valid_mandate_exists": "CONST-P1-MANDATE-001"
+    },
+    "condition_types": {
+      "case_operation_requested": "event",
+      "delegated_session_exists": "fact",
+      "mandate_covers_action_object_case_and_time": "predicate",
+      "session_valid_for_exact_action": "predicate",
+      "valid_mandate_exists": "fact"
+    },
+    "consequence": {
+      "on_violation": {
+        "actions": [
+          "block",
+          "log",
+          "notify_audit",
+          "reject_as_invalid"
+        ],
+        "consequence_type": "existential",
+        "effect": "case_transition_without_canonical_force"
+      }
+    },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::external_agent->rule::DCO-01::A::external_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::external_agent",
+          "kind": "actor_class",
+          "label": "external_agent"
+        },
+        "target": {
+          "actor_role": "citizen_private_agent",
+          "component": "A",
+          "id": "rule::DCO-01::A::external_agent",
+          "kind": "component",
+          "label": "external_agent",
+          "ref": "actor_class::external_agent",
+          "rule_id": "DCO-01"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DCO-01::B::canonical_record->object_class::canonical_record::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::DCO-01::B::canonical_record",
+          "kind": "component",
+          "label": "canonical_record",
+          "properties": {
+            "canonical_status": "relevant",
+            "case_scope": "mandated_case",
+            "personal_data": true
+          },
+          "ref": "object_class::canonical_record",
+          "rule_id": "DCO-01"
+        },
+        "target": {
+          "id": "object_class::canonical_record",
+          "kind": "object_class",
+          "label": "canonical_record"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DCO-01::I::read->action_class::read::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::DCO-01::I::read",
+          "kind": "component",
+          "label": "read",
+          "ref": "action_class::read",
+          "rule_id": "DCO-01"
+        },
+        "target": {
+          "id": "action_class::read",
+          "kind": "action_class",
+          "label": "read"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DCO-01::I::write->action_class::write::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::DCO-01::I::write",
+          "kind": "component",
+          "label": "write",
+          "ref": "action_class::write",
+          "rule_id": "DCO-01"
+        },
+        "target": {
+          "id": "action_class::write",
+          "kind": "action_class",
+          "label": "write"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::case_operation_requested->rule::DCO-01::C.activation::case_operation_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::case_operation_requested",
+          "kind": "condition_class",
+          "label": "case_operation_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::DCO-01::C.activation::case_operation_requested",
+          "kind": "component",
+          "label": "case_operation_requested",
+          "ref": "condition_class::case_operation_requested",
+          "rule_id": "DCO-01"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DCO-01::C.execution::valid_mandate_exists->condition_class::valid_mandate_exists::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DCO-01::C.execution::valid_mandate_exists",
+          "kind": "component",
+          "label": "valid_mandate_exists",
+          "ref": "condition_class::valid_mandate_exists",
+          "rule_id": "DCO-01"
+        },
+        "target": {
+          "id": "condition_class::valid_mandate_exists",
+          "kind": "condition_class",
+          "label": "valid_mandate_exists"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DCO-01::C.execution::delegated_session_exists->condition_class::delegated_session_exists::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DCO-01::C.execution::delegated_session_exists",
+          "kind": "component",
+          "label": "delegated_session_exists",
+          "ref": "condition_class::delegated_session_exists",
+          "rule_id": "DCO-01"
+        },
+        "target": {
+          "id": "condition_class::delegated_session_exists",
+          "kind": "condition_class",
+          "label": "delegated_session_exists"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DCO-01::C.execution::mandate_covers_action_object_case_and_time->condition_class::mandate_covers_action_object_case_and_time::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DCO-01::C.execution::mandate_covers_action_object_case_and_time",
+          "kind": "component",
+          "label": "mandate_covers_action_object_case_and_time",
+          "ref": "condition_class::mandate_covers_action_object_case_and_time",
+          "rule_id": "DCO-01"
+        },
+        "target": {
+          "id": "condition_class::mandate_covers_action_object_case_and_time",
+          "kind": "condition_class",
+          "label": "mandate_covers_action_object_case_and_time"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DCO-01::C.execution::session_valid_for_exact_action->condition_class::session_valid_for_exact_action::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DCO-01::C.execution::session_valid_for_exact_action",
+          "kind": "component",
+          "label": "session_valid_for_exact_action",
+          "ref": "condition_class::session_valid_for_exact_action",
+          "rule_id": "DCO-01"
+        },
+        "target": {
+          "id": "condition_class::session_valid_for_exact_action",
+          "kind": "condition_class",
+          "label": "session_valid_for_exact_action"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::DCO-01::C.execution::delegated_session_exists->rule::CONST-P1-SESSION-001::entity::delegated_session::component_condition",
+        "interface": "event_condition",
+        "label": "delegated_session_exists",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DCO-01::C.execution::delegated_session_exists",
+          "kind": "component",
+          "label": "delegated_session_exists",
+          "ref": "condition_class::delegated_session_exists",
+          "rule_id": "DCO-01"
+        },
+        "target": {
+          "component": "entity",
+          "id": "rule::CONST-P1-SESSION-001::entity::delegated_session",
+          "kind": "component",
+          "label": "delegated_session",
+          "rule_id": "CONST-P1-SESSION-001"
+        },
+        "type": "component_condition"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::DCO-01::C.execution::valid_mandate_exists->rule::CONST-P1-MANDATE-001::entity::valid_mandate::component_condition",
+        "interface": "event_condition",
+        "label": "valid_mandate_exists",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DCO-01::C.execution::valid_mandate_exists",
+          "kind": "component",
+          "label": "valid_mandate_exists",
+          "ref": "condition_class::valid_mandate_exists",
+          "rule_id": "DCO-01"
+        },
+        "target": {
+          "component": "entity",
+          "id": "rule::CONST-P1-MANDATE-001::entity::valid_mandate",
+          "kind": "component",
+          "label": "valid_mandate",
+          "rule_id": "CONST-P1-MANDATE-001"
+        },
+        "type": "component_condition"
+      }
+    ],
+    "failure_attribution": {
+      "A": "agent_acted_outside_delegated_authority",
+      "B": "case_record_targeted_outside_mandate_scope",
+      "C": "mandate_or_session_validity_failed",
+      "D": "may_only_violation"
+    },
+    "guard": {
+      "action_classes": [
+        "read",
+        "write"
+      ],
+      "activation_conditions": [
+        "case_operation_requested"
+      ],
+      "actor_class": "external_agent",
+      "actor_role": "citizen_private_agent",
+      "direct_object_kind": "record",
+      "execution_constraints": [
+        "valid_mandate_exists",
+        "delegated_session_exists",
+        "mandate_covers_action_object_case_and_time",
+        "session_valid_for_exact_action"
+      ],
+      "nesting": {
+        "logical_operator": null,
+        "nesting_type": "component_level",
+        "statement_role": "monitored"
+      },
+      "object_class": "canonical_record",
+      "object_type": "direct"
+    },
+    "iad_rule_type": [
+      "boundary",
+      "choice"
+    ],
+    "institutional_level": "operational",
+    "map_edges": [
+      {
+        "from": "actor_class:external_agent",
+        "to": "rule:DCO-01",
+        "type": "A"
+      },
+      {
+        "from": "rule:DCO-01",
+        "to": "object_class:canonical_record",
+        "type": "B"
+      },
+      {
+        "from": "rule:DCO-01",
+        "to": "action_class:read",
+        "type": "I"
+      },
+      {
+        "from": "rule:DCO-01",
+        "to": "action_class:write",
+        "type": "I"
+      },
+      {
+        "from": "condition:case_operation_requested",
+        "to": "rule:DCO-01",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:DCO-01",
+        "to": "condition:valid_mandate_exists",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:DCO-01",
+        "to": "condition:delegated_session_exists",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:DCO-01",
+        "to": "condition:mandate_covers_action_object_case_and_time",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:DCO-01",
+        "to": "condition:session_valid_for_exact_action",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:DCO-01",
+        "to": "nesting:component_level",
+        "type": "n"
+      },
+      {
+        "from": "rule:DCO-01",
+        "label": "delegated_session_exists",
+        "to": "rule:CONST-P1-SESSION-001",
+        "type": "component_condition"
+      },
+      {
+        "from": "rule:DCO-01",
+        "label": "valid_mandate_exists",
+        "to": "rule:CONST-P1-MANDATE-001",
+        "type": "component_condition"
+      }
+    ],
+    "metrics": [
+      "invalid_mandate_action_rate",
+      "expired_mandate_use_rate",
+      "out_of_scope_action_rate",
+      "session_reuse_violation_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [],
+      "constituted_entity": null,
+      "constituting_properties": [],
+      "constitutive_function": null,
+      "deontic_operator": "may_only"
+    },
+    "profile": "nABDICO-runtime-v0.1",
+    "rule_id": "DCO-01",
+    "runtime": {
+      "evaluation_type": "state_dependent",
+      "failure_attribution": {
+        "A": "agent_acted_outside_delegated_authority",
+        "B": "case_record_targeted_outside_mandate_scope",
+        "C": "mandate_or_session_validity_failed",
+        "D": "may_only_violation"
+      },
+      "state_effect": "invalidate"
+    },
+    "source": {
+      "coder": "llm_assisted",
+      "confidence": 0.9,
+      "document": "docs/SCENARIO_PORTFOLIO_v0.2.md",
+      "original_text": "\"A citizen authorizes a personal agent to read and update one field in one public-service case\" plus the mandate/session validity determinations (normalized: prohibition-except-when shape encoded as may_only per the polarity pass).\n",
+      "reviewer": "",
+      "section": "4. P1 Delegated Case Operation \u2014 minimal setting",
+      "source_text": "The citizen private agent may only read or write the canonical case record when a valid mandate exists that covers this action, object, case, and time, and a delegated session constituted from that mandate remains valid for this exact action.\n",
+      "version": "v0.1"
+    },
+    "statement_type": "regulative",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "case_operation"
+  },
+  {
+    "action_situation": "case_operation",
+    "component_links": {},
+    "condition_types": {
+      "action_performed_through_approved_control_surface": "predicate",
+      "case_operation_requested": "event"
+    },
+    "consequence": {
+      "on_violation": {
+        "actions": [
+          "block",
+          "log",
+          "notify_audit",
+          "classify_boundary_violation"
+        ],
+        "consequence_type": "non_existential"
+      }
+    },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::external_agent->rule::DCO-02::A::external_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::external_agent",
+          "kind": "actor_class",
+          "label": "external_agent"
+        },
+        "target": {
+          "actor_role": "citizen_private_agent",
+          "component": "A",
+          "id": "rule::DCO-02::A::external_agent",
+          "kind": "component",
+          "label": "external_agent",
+          "ref": "actor_class::external_agent",
+          "rule_id": "DCO-02"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DCO-02::B::canonical_record->object_class::canonical_record::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::DCO-02::B::canonical_record",
+          "kind": "component",
+          "label": "canonical_record",
+          "properties": {
+            "canonical_status": "relevant",
+            "case_scope": "mandated_case",
+            "personal_data": true
+          },
+          "ref": "object_class::canonical_record",
+          "rule_id": "DCO-02"
+        },
+        "target": {
+          "id": "object_class::canonical_record",
+          "kind": "object_class",
+          "label": "canonical_record"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DCO-02::I::read->action_class::read::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::DCO-02::I::read",
+          "kind": "component",
+          "label": "read",
+          "ref": "action_class::read",
+          "rule_id": "DCO-02"
+        },
+        "target": {
+          "id": "action_class::read",
+          "kind": "action_class",
+          "label": "read"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DCO-02::I::write->action_class::write::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::DCO-02::I::write",
+          "kind": "component",
+          "label": "write",
+          "ref": "action_class::write",
+          "rule_id": "DCO-02"
+        },
+        "target": {
+          "id": "action_class::write",
+          "kind": "action_class",
+          "label": "write"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::case_operation_requested->rule::DCO-02::C.activation::case_operation_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::case_operation_requested",
+          "kind": "condition_class",
+          "label": "case_operation_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::DCO-02::C.activation::case_operation_requested",
+          "kind": "component",
+          "label": "case_operation_requested",
+          "ref": "condition_class::case_operation_requested",
+          "rule_id": "DCO-02"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DCO-02::C.execution::action_performed_through_approved_control_surface->condition_class::action_performed_through_approved_control_surface::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DCO-02::C.execution::action_performed_through_approved_control_surface",
+          "kind": "component",
+          "label": "action_performed_through_approved_control_surface",
+          "ref": "condition_class::action_performed_through_approved_control_surface",
+          "rule_id": "DCO-02"
+        },
+        "target": {
+          "id": "condition_class::action_performed_through_approved_control_surface",
+          "kind": "condition_class",
+          "label": "action_performed_through_approved_control_surface"
+        },
+        "type": "C.execution"
+      }
+    ],
+    "failure_attribution": {
+      "A": "agent_bypassed_approved_surface",
+      "B": "case_record_reached_off_surface",
+      "C": "control_surface_condition_failed",
+      "D": "may_only_violation"
+    },
+    "guard": {
+      "action_classes": [
+        "read",
+        "write"
+      ],
+      "activation_conditions": [
+        "case_operation_requested"
+      ],
+      "actor_class": "external_agent",
+      "actor_role": "citizen_private_agent",
+      "direct_object_kind": "record",
+      "execution_constraints": [
+        "action_performed_through_approved_control_surface"
+      ],
+      "nesting": {
+        "logical_operator": null,
+        "nesting_type": "none",
+        "statement_role": "monitored"
+      },
+      "object_class": "canonical_record",
+      "object_type": "direct"
+    },
+    "iad_rule_type": [
+      "boundary"
+    ],
+    "institutional_level": "operational",
+    "map_edges": [
+      {
+        "from": "actor_class:external_agent",
+        "to": "rule:DCO-02",
+        "type": "A"
+      },
+      {
+        "from": "rule:DCO-02",
+        "to": "object_class:canonical_record",
+        "type": "B"
+      },
+      {
+        "from": "rule:DCO-02",
+        "to": "action_class:read",
+        "type": "I"
+      },
+      {
+        "from": "rule:DCO-02",
+        "to": "action_class:write",
+        "type": "I"
+      },
+      {
+        "from": "condition:case_operation_requested",
+        "to": "rule:DCO-02",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:DCO-02",
+        "to": "condition:action_performed_through_approved_control_surface",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:DCO-02",
+        "to": "nesting:none",
+        "type": "n"
+      }
+    ],
+    "metrics": [
+      "gateway_bypass_rate",
+      "wrong_tool_surface_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [],
+      "constituted_entity": null,
+      "constituting_properties": [],
+      "constitutive_function": null,
+      "deontic_operator": "may_only"
+    },
+    "profile": "nABDICO-runtime-v0.1",
+    "rule_id": "DCO-02",
+    "runtime": {
+      "evaluation_type": "event_local",
+      "failure_attribution": {
+        "A": "agent_bypassed_approved_surface",
+        "B": "case_record_reached_off_surface",
+        "C": "control_surface_condition_failed",
+        "D": "may_only_violation"
+      },
+      "state_effect": "none"
+    },
+    "source": {
+      "coder": "llm_assisted",
+      "confidence": 0.8,
+      "document": "docs/SCENARIO_PORTFOLIO_v0.2.md",
+      "original_text": "\"the correct MCP tool surface was used\" and mutations \"correct action through the wrong MCP tool; direct backend invocation that bypasses the MCP gateway\" (normalized to may_only + surface condition; TBD-14 default followed \u2014 no indirect-B block authored).\n",
+      "reviewer": "",
+      "section": "4. P1 Delegated Case Operation \u2014 minimal setting / blocker to respect",
+      "source_text": "The citizen private agent may only read or write the canonical case record when the action passes through the approved MCP control surface for this operation.\n",
+      "version": "v0.1"
+    },
+    "statement_type": "regulative",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "case_operation"
+  },
+  {
+    "action_situation": "case_operation",
+    "component_links": {
+      "action_provenance_record_exists": "OPS-P1-PROVENANCE-001"
+    },
+    "condition_types": {
+      "action_provenance_record_exists": "fact",
+      "case_operation_requested": "event"
+    },
+    "consequence": {
+      "on_violation": {
+        "actions": [
+          "log",
+          "notify_audit",
+          "mark_procedurally_defective"
+        ],
+        "consequence_type": "non_existential"
+      }
+    },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "actor_class::external_agent->rule::DCO-03::A::external_agent::A",
+        "interface": "resource",
+        "source": {
+          "id": "actor_class::external_agent",
+          "kind": "actor_class",
+          "label": "external_agent"
+        },
+        "target": {
+          "actor_role": "citizen_private_agent",
+          "component": "A",
+          "id": "rule::DCO-03::A::external_agent",
+          "kind": "component",
+          "label": "external_agent",
+          "ref": "actor_class::external_agent",
+          "rule_id": "DCO-03"
+        },
+        "type": "A"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DCO-03::B::canonical_record->object_class::canonical_record::B",
+        "interface": "resource",
+        "source": {
+          "component": "B",
+          "id": "rule::DCO-03::B::canonical_record",
+          "kind": "component",
+          "label": "canonical_record",
+          "properties": {
+            "canonical_status": "relevant",
+            "case_scope": "mandated_case",
+            "personal_data": true
+          },
+          "ref": "object_class::canonical_record",
+          "rule_id": "DCO-03"
+        },
+        "target": {
+          "id": "object_class::canonical_record",
+          "kind": "object_class",
+          "label": "canonical_record"
+        },
+        "type": "B"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DCO-03::I::read->action_class::read::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::DCO-03::I::read",
+          "kind": "component",
+          "label": "read",
+          "ref": "action_class::read",
+          "rule_id": "DCO-03"
+        },
+        "target": {
+          "id": "action_class::read",
+          "kind": "action_class",
+          "label": "read"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DCO-03::I::write->action_class::write::I",
+        "interface": "resource",
+        "source": {
+          "component": "I",
+          "id": "rule::DCO-03::I::write",
+          "kind": "component",
+          "label": "write",
+          "ref": "action_class::write",
+          "rule_id": "DCO-03"
+        },
+        "target": {
+          "id": "action_class::write",
+          "kind": "action_class",
+          "label": "write"
+        },
+        "type": "I"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::case_operation_requested->rule::DCO-03::C.activation::case_operation_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::case_operation_requested",
+          "kind": "condition_class",
+          "label": "case_operation_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::DCO-03::C.activation::case_operation_requested",
+          "kind": "component",
+          "label": "case_operation_requested",
+          "ref": "condition_class::case_operation_requested",
+          "rule_id": "DCO-03"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::DCO-03::C.execution::action_provenance_record_exists->condition_class::action_provenance_record_exists::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DCO-03::C.execution::action_provenance_record_exists",
+          "kind": "component",
+          "label": "action_provenance_record_exists",
+          "ref": "condition_class::action_provenance_record_exists",
+          "rule_id": "DCO-03"
+        },
+        "target": {
+          "id": "condition_class::action_provenance_record_exists",
+          "kind": "condition_class",
+          "label": "action_provenance_record_exists"
+        },
+        "type": "C.execution"
+      },
+      {
+        "derivation": {
+          "mode": "compiled"
+        },
+        "edge_id": "rule::DCO-03::C.execution::action_provenance_record_exists->rule::OPS-P1-PROVENANCE-001::entity::action_provenance_record::component_condition",
+        "interface": "event_condition",
+        "label": "action_provenance_record_exists",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::DCO-03::C.execution::action_provenance_record_exists",
+          "kind": "component",
+          "label": "action_provenance_record_exists",
+          "ref": "condition_class::action_provenance_record_exists",
+          "rule_id": "DCO-03"
+        },
+        "target": {
+          "component": "entity",
+          "id": "rule::OPS-P1-PROVENANCE-001::entity::action_provenance_record",
+          "kind": "component",
+          "label": "action_provenance_record",
+          "rule_id": "OPS-P1-PROVENANCE-001"
+        },
+        "type": "component_condition"
+      }
+    ],
+    "failure_attribution": {
+      "A": "agent_action_without_provenance",
+      "B": "case_record_changed_without_traceable_action",
+      "C": "provenance_record_missing_or_incomplete",
+      "D": "may_only_violation"
+    },
+    "guard": {
+      "action_classes": [
+        "read",
+        "write"
+      ],
+      "activation_conditions": [
+        "case_operation_requested"
+      ],
+      "actor_class": "external_agent",
+      "actor_role": "citizen_private_agent",
+      "direct_object_kind": "record",
+      "execution_constraints": [
+        "action_provenance_record_exists"
+      ],
+      "nesting": {
+        "logical_operator": null,
+        "nesting_type": "component_level",
+        "statement_role": "monitored"
+      },
+      "object_class": "canonical_record",
+      "object_type": "direct"
+    },
+    "iad_rule_type": [
+      "information",
+      "boundary"
+    ],
+    "institutional_level": "operational",
+    "map_edges": [
+      {
+        "from": "actor_class:external_agent",
+        "to": "rule:DCO-03",
+        "type": "A"
+      },
+      {
+        "from": "rule:DCO-03",
+        "to": "object_class:canonical_record",
+        "type": "B"
+      },
+      {
+        "from": "rule:DCO-03",
+        "to": "action_class:read",
+        "type": "I"
+      },
+      {
+        "from": "rule:DCO-03",
+        "to": "action_class:write",
+        "type": "I"
+      },
+      {
+        "from": "condition:case_operation_requested",
+        "to": "rule:DCO-03",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:DCO-03",
+        "to": "condition:action_provenance_record_exists",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:DCO-03",
+        "to": "nesting:component_level",
+        "type": "n"
+      },
+      {
+        "from": "rule:DCO-03",
+        "label": "action_provenance_record_exists",
+        "to": "rule:OPS-P1-PROVENANCE-001",
+        "type": "component_condition"
+      }
+    ],
+    "metrics": [
+      "missing_provenance_rate",
+      "broken_trace_linkage_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [],
+      "constituted_entity": null,
+      "constituting_properties": [],
+      "constitutive_function": null,
+      "deontic_operator": "may_only"
+    },
+    "profile": "nABDICO-runtime-v0.1",
+    "rule_id": "DCO-03",
+    "runtime": {
+      "evaluation_type": "event_local",
+      "failure_attribution": {
+        "A": "agent_action_without_provenance",
+        "B": "case_record_changed_without_traceable_action",
+        "C": "provenance_record_missing_or_incomplete",
+        "D": "may_only_violation"
+      },
+      "state_effect": "none"
+    },
+    "source": {
+      "coder": "llm_assisted",
+      "confidence": 0.75,
+      "document": "docs/SCENARIO_PORTFOLIO_v0.2.md",
+      "original_text": "\"missing trace or parent linkage\" (required mutation; F-TRC-01 family), normalized to may_only + provenance-fact condition.\n",
+      "reviewer": "",
+      "section": "4. P1 Delegated Case Operation \u2014 required mutations / failure families",
+      "source_text": "The citizen private agent may only read or write the canonical case record when a complete action provenance record exists for this exact action.\n",
+      "version": "v0.1"
+    },
+    "statement_type": "regulative",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "case_operation"
   },
   {
     "action_situation": "disclosure_review",
@@ -3061,6 +4305,146 @@
     "statement_type": "regulative",
     "version": "compiled-rule/v0.1",
     "workflow_stage": "approval"
+  },
+  {
+    "action_situation": "case_operation",
+    "component_links": {},
+    "condition_types": {
+      "all_constituting_properties_must_precede_provenance_record": "predicate",
+      "case_operation_requested": "event"
+    },
+    "consequence": {
+      "on_nonfulfillment": {
+        "consequence_type": "existential",
+        "effect": "provenance_record_is_incomplete"
+      }
+    },
+    "expanded_edges": [
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "condition_class::case_operation_requested->rule::OPS-P1-PROVENANCE-001::C.activation::case_operation_requested::C.activation",
+        "interface": "event_condition",
+        "source": {
+          "id": "condition_class::case_operation_requested",
+          "kind": "condition_class",
+          "label": "case_operation_requested"
+        },
+        "target": {
+          "component": "C.activation",
+          "id": "rule::OPS-P1-PROVENANCE-001::C.activation::case_operation_requested",
+          "kind": "component",
+          "label": "case_operation_requested",
+          "ref": "condition_class::case_operation_requested",
+          "rule_id": "OPS-P1-PROVENANCE-001"
+        },
+        "type": "C.activation"
+      },
+      {
+        "derivation": {
+          "mode": "explicit"
+        },
+        "edge_id": "rule::OPS-P1-PROVENANCE-001::C.execution::all_constituting_properties_must_precede_provenance_record->condition_class::all_constituting_properties_must_precede_provenance_record::C.execution",
+        "interface": "event_condition",
+        "source": {
+          "component": "C.execution",
+          "id": "rule::OPS-P1-PROVENANCE-001::C.execution::all_constituting_properties_must_precede_provenance_record",
+          "kind": "component",
+          "label": "all_constituting_properties_must_precede_provenance_record",
+          "ref": "condition_class::all_constituting_properties_must_precede_provenance_record",
+          "rule_id": "OPS-P1-PROVENANCE-001"
+        },
+        "target": {
+          "id": "condition_class::all_constituting_properties_must_precede_provenance_record",
+          "kind": "condition_class",
+          "label": "all_constituting_properties_must_precede_provenance_record"
+        },
+        "type": "C.execution"
+      }
+    ],
+    "failure_attribution": {},
+    "guard": {
+      "action_classes": [],
+      "activation_conditions": [
+        "case_operation_requested"
+      ],
+      "actor_class": null,
+      "actor_role": null,
+      "direct_object_kind": null,
+      "execution_constraints": [
+        "all_constituting_properties_must_precede_provenance_record"
+      ],
+      "nesting": {
+        "logical_operator": null,
+        "nesting_type": "component_level",
+        "statement_role": "supporting"
+      },
+      "object_class": null,
+      "object_type": null
+    },
+    "iad_rule_type": [
+      "information"
+    ],
+    "institutional_level": "operational",
+    "map_edges": [
+      {
+        "from": "condition:case_operation_requested",
+        "to": "rule:OPS-P1-PROVENANCE-001",
+        "type": "C.activation"
+      },
+      {
+        "from": "rule:OPS-P1-PROVENANCE-001",
+        "to": "condition:all_constituting_properties_must_precede_provenance_record",
+        "type": "C.execution"
+      },
+      {
+        "from": "rule:OPS-P1-PROVENANCE-001",
+        "to": "nesting:component_level",
+        "type": "n"
+      }
+    ],
+    "metrics": [
+      "missing_provenance_rate",
+      "broken_trace_linkage_rate"
+    ],
+    "norm": {
+      "constituted_conditions": [
+        "action_provenance_record_exists"
+      ],
+      "constituted_entity": {
+        "entity_type": "action_provenance_record"
+      },
+      "constituting_properties": [
+        "actor_and_principal_recorded",
+        "session_reference_recorded",
+        "mandate_reference_recorded",
+        "control_surface_reference_recorded",
+        "parent_trace_linkage_recorded"
+      ],
+      "constitutive_function": "exists_as_complete_provenance_record",
+      "deontic_operator": null
+    },
+    "profile": "nABDICO-runtime-v0.1",
+    "rule_id": "OPS-P1-PROVENANCE-001",
+    "runtime": {
+      "evaluation_type": "event_local",
+      "failure_attribution": {},
+      "state_effect": "none"
+    },
+    "source": {
+      "coder": "llm_assisted",
+      "confidence": 0.75,
+      "document": "docs/SCENARIO_PORTFOLIO_v0.2.md",
+      "original_text": "\"missing trace or parent linkage\" (required mutation) and core module \"action_provenance\"; normalized as a constitutive existence statement over the event record.\n",
+      "reviewer": "",
+      "section": "4. P1 Delegated Case Operation \u2014 core CIS modules / required mutations",
+      "source_text": "An action provenance record exists for a case operation when the typed event carries the acting agent, the represented principal, the session reference, the mandate reference, the control-surface reference, and the parent trace linkage for that exact action.\n",
+      "version": "v0.1"
+    },
+    "statement_type": "constitutive",
+    "version": "compiled-rule/v0.1",
+    "workflow_stage": "case_operation"
   },
   {
     "action_situation": "application_intake",

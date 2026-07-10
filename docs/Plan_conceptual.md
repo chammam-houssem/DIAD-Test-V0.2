@@ -572,10 +572,25 @@ occurred?**
   failure-to-evidence, architecture/metrics), proof gates, scenario class
   criteria, and explicit open decisions in
   `DIAD_PROOF_OBLIGATIONS_AND_SCENARIO_REQUIREMENTS_REGISTER_v0.1.md`.
-- [ ] 2b. **Select the smallest reliable scenario portfolio by proof-property
+- [x] 2b. **Select the smallest reliable scenario portfolio by proof-property
   coverage** — score candidate scenarios against the register, record necessary
   cross-domain repetitions, and reject narrative-only redundancy. The production
   change, oxygen, and co-scientist scenarios remain candidates until this pass.
+  — ◐ 2026-07-10: coverage-scored six-rung proposal authored in
+  `docs/SCENARIO_PORTFOLIO_v0.1.md` (P1 scoped MCP case op → P2 expense gate →
+  P3 production change → P4 federated procurement → P5 oxygen network → P6
+  co-scientist), with claim/dimension coverage table, rejection record
+  (invoice-financing flagship rejected), nesting contract, and layered
+  agent-definition system; checkbox stays open until the user adopts the
+  portfolio (PO-OPEN-09).
+  — ✔ 2026-07-10: user adopted the revised `docs/SCENARIO_PORTFOLIO_v0.2.md`
+  (institutional-abstraction ladder; supersedes v0.1 for scenario selection)
+  by instructing implementation of its plan; P1 rule set built the same pass
+  (`delegated_case_operation_v0`: 6 rules, 3 CIS modules, 5 traces; strict
+  check 30/0/0, 122 tests green — see `ACTION_LOG.md` and
+  `NABDICO_CHANGES_LOG.md`). P1 *graduation* (paired MCP fixtures, replay,
+  module freeze) remains open on TBD-14/TBD-15; P2 authoring is gated on
+  `cis_imports` manifest support (portfolio §7 gap 1).
 - [ ] 3. **Introduce `typed-event/v0.2` derived from the proof obligations** —
   map failure families and evaluator behaviors to causal, authority, control,
   session/delegation/capability, object-version, policy-version, state,

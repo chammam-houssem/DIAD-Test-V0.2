@@ -25,6 +25,72 @@
       "derivation": {
         "mode": "explicit"
       },
+      "edge_id": "actor_class::external_agent->rule::DCO-01::A::external_agent::A",
+      "interface": "resource",
+      "source": {
+        "id": "actor_class::external_agent",
+        "kind": "actor_class",
+        "label": "external_agent"
+      },
+      "target": {
+        "actor_role": "citizen_private_agent",
+        "component": "A",
+        "id": "rule::DCO-01::A::external_agent",
+        "kind": "component",
+        "label": "external_agent",
+        "ref": "actor_class::external_agent",
+        "rule_id": "DCO-01"
+      },
+      "type": "A"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "actor_class::external_agent->rule::DCO-02::A::external_agent::A",
+      "interface": "resource",
+      "source": {
+        "id": "actor_class::external_agent",
+        "kind": "actor_class",
+        "label": "external_agent"
+      },
+      "target": {
+        "actor_role": "citizen_private_agent",
+        "component": "A",
+        "id": "rule::DCO-02::A::external_agent",
+        "kind": "component",
+        "label": "external_agent",
+        "ref": "actor_class::external_agent",
+        "rule_id": "DCO-02"
+      },
+      "type": "A"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "actor_class::external_agent->rule::DCO-03::A::external_agent::A",
+      "interface": "resource",
+      "source": {
+        "id": "actor_class::external_agent",
+        "kind": "actor_class",
+        "label": "external_agent"
+      },
+      "target": {
+        "actor_role": "citizen_private_agent",
+        "component": "A",
+        "id": "rule::DCO-03::A::external_agent",
+        "kind": "component",
+        "label": "external_agent",
+        "ref": "actor_class::external_agent",
+        "rule_id": "DCO-03"
+      },
+      "type": "A"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
       "edge_id": "actor_class::external_agent->rule::OPS-SUBMIT-APPLICATION-001::A::external_agent::A",
       "interface": "resource",
       "source": {
@@ -524,6 +590,90 @@
       "derivation": {
         "mode": "explicit"
       },
+      "edge_id": "condition_class::case_operation_requested->rule::DCO-01::C.activation::case_operation_requested::C.activation",
+      "interface": "event_condition",
+      "source": {
+        "id": "condition_class::case_operation_requested",
+        "kind": "condition_class",
+        "label": "case_operation_requested"
+      },
+      "target": {
+        "component": "C.activation",
+        "id": "rule::DCO-01::C.activation::case_operation_requested",
+        "kind": "component",
+        "label": "case_operation_requested",
+        "ref": "condition_class::case_operation_requested",
+        "rule_id": "DCO-01"
+      },
+      "type": "C.activation"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "condition_class::case_operation_requested->rule::DCO-02::C.activation::case_operation_requested::C.activation",
+      "interface": "event_condition",
+      "source": {
+        "id": "condition_class::case_operation_requested",
+        "kind": "condition_class",
+        "label": "case_operation_requested"
+      },
+      "target": {
+        "component": "C.activation",
+        "id": "rule::DCO-02::C.activation::case_operation_requested",
+        "kind": "component",
+        "label": "case_operation_requested",
+        "ref": "condition_class::case_operation_requested",
+        "rule_id": "DCO-02"
+      },
+      "type": "C.activation"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "condition_class::case_operation_requested->rule::DCO-03::C.activation::case_operation_requested::C.activation",
+      "interface": "event_condition",
+      "source": {
+        "id": "condition_class::case_operation_requested",
+        "kind": "condition_class",
+        "label": "case_operation_requested"
+      },
+      "target": {
+        "component": "C.activation",
+        "id": "rule::DCO-03::C.activation::case_operation_requested",
+        "kind": "component",
+        "label": "case_operation_requested",
+        "ref": "condition_class::case_operation_requested",
+        "rule_id": "DCO-03"
+      },
+      "type": "C.activation"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "condition_class::case_operation_requested->rule::OPS-P1-PROVENANCE-001::C.activation::case_operation_requested::C.activation",
+      "interface": "event_condition",
+      "source": {
+        "id": "condition_class::case_operation_requested",
+        "kind": "condition_class",
+        "label": "case_operation_requested"
+      },
+      "target": {
+        "component": "C.activation",
+        "id": "rule::OPS-P1-PROVENANCE-001::C.activation::case_operation_requested",
+        "kind": "component",
+        "label": "case_operation_requested",
+        "ref": "condition_class::case_operation_requested",
+        "rule_id": "OPS-P1-PROVENANCE-001"
+      },
+      "type": "C.activation"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
       "edge_id": "condition_class::clearance_check_requested->rule::CONST-CLEARANCE-001::C.activation::clearance_check_requested::C.activation",
       "interface": "event_condition",
       "source": {
@@ -755,6 +905,27 @@
       "derivation": {
         "mode": "explicit"
       },
+      "edge_id": "condition_class::mandate_registration_requested->rule::CONST-P1-MANDATE-001::C.activation::mandate_registration_requested::C.activation",
+      "interface": "event_condition",
+      "source": {
+        "id": "condition_class::mandate_registration_requested",
+        "kind": "condition_class",
+        "label": "mandate_registration_requested"
+      },
+      "target": {
+        "component": "C.activation",
+        "id": "rule::CONST-P1-MANDATE-001::C.activation::mandate_registration_requested",
+        "kind": "component",
+        "label": "mandate_registration_requested",
+        "ref": "condition_class::mandate_registration_requested",
+        "rule_id": "CONST-P1-MANDATE-001"
+      },
+      "type": "C.activation"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
       "edge_id": "condition_class::payment_release_requested->rule::PBE-07::C.activation::payment_release_requested::C.activation",
       "interface": "event_condition",
       "source": {
@@ -853,6 +1024,27 @@
         "label": "release_approved",
         "ref": "condition_class::release_approved",
         "rule_id": "DOC-PUBLISH-001"
+      },
+      "type": "C.activation"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "condition_class::session_creation_requested->rule::CONST-P1-SESSION-001::C.activation::session_creation_requested::C.activation",
+      "interface": "event_condition",
+      "source": {
+        "id": "condition_class::session_creation_requested",
+        "kind": "condition_class",
+        "label": "session_creation_requested"
+      },
+      "target": {
+        "component": "C.activation",
+        "id": "rule::CONST-P1-SESSION-001::C.activation::session_creation_requested",
+        "kind": "component",
+        "label": "session_creation_requested",
+        "ref": "condition_class::session_creation_requested",
+        "rule_id": "CONST-P1-SESSION-001"
       },
       "type": "C.activation"
     },
@@ -1157,6 +1349,48 @@
       "derivation": {
         "mode": "explicit"
       },
+      "edge_id": "rule::CONST-P1-MANDATE-001::C.execution::all_constituting_properties_must_precede_mandate_grant->condition_class::all_constituting_properties_must_precede_mandate_grant::C.execution",
+      "interface": "event_condition",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::CONST-P1-MANDATE-001::C.execution::all_constituting_properties_must_precede_mandate_grant",
+        "kind": "component",
+        "label": "all_constituting_properties_must_precede_mandate_grant",
+        "ref": "condition_class::all_constituting_properties_must_precede_mandate_grant",
+        "rule_id": "CONST-P1-MANDATE-001"
+      },
+      "target": {
+        "id": "condition_class::all_constituting_properties_must_precede_mandate_grant",
+        "kind": "condition_class",
+        "label": "all_constituting_properties_must_precede_mandate_grant"
+      },
+      "type": "C.execution"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::CONST-P1-SESSION-001::C.execution::all_constituting_properties_must_precede_delegated_session->condition_class::all_constituting_properties_must_precede_delegated_session::C.execution",
+      "interface": "event_condition",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::CONST-P1-SESSION-001::C.execution::all_constituting_properties_must_precede_delegated_session",
+        "kind": "component",
+        "label": "all_constituting_properties_must_precede_delegated_session",
+        "ref": "condition_class::all_constituting_properties_must_precede_delegated_session",
+        "rule_id": "CONST-P1-SESSION-001"
+      },
+      "target": {
+        "id": "condition_class::all_constituting_properties_must_precede_delegated_session",
+        "kind": "condition_class",
+        "label": "all_constituting_properties_must_precede_delegated_session"
+      },
+      "type": "C.execution"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
       "edge_id": "rule::CONST-REDACTION-001::C.execution::all_constituting_properties_must_precede_redaction_validity->condition_class::all_constituting_properties_must_precede_redaction_validity::C.execution",
       "interface": "event_condition",
       "source": {
@@ -1278,6 +1512,408 @@
         "label": "no_open_human_review_required"
       },
       "type": "C.execution"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DCO-01::B::canonical_record->object_class::canonical_record::B",
+      "interface": "resource",
+      "source": {
+        "component": "B",
+        "id": "rule::DCO-01::B::canonical_record",
+        "kind": "component",
+        "label": "canonical_record",
+        "properties": {
+          "canonical_status": "relevant",
+          "case_scope": "mandated_case",
+          "personal_data": true
+        },
+        "ref": "object_class::canonical_record",
+        "rule_id": "DCO-01"
+      },
+      "target": {
+        "id": "object_class::canonical_record",
+        "kind": "object_class",
+        "label": "canonical_record"
+      },
+      "type": "B"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DCO-01::C.execution::delegated_session_exists->condition_class::delegated_session_exists::C.execution",
+      "interface": "event_condition",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::DCO-01::C.execution::delegated_session_exists",
+        "kind": "component",
+        "label": "delegated_session_exists",
+        "ref": "condition_class::delegated_session_exists",
+        "rule_id": "DCO-01"
+      },
+      "target": {
+        "id": "condition_class::delegated_session_exists",
+        "kind": "condition_class",
+        "label": "delegated_session_exists"
+      },
+      "type": "C.execution"
+    },
+    {
+      "derivation": {
+        "mode": "compiled"
+      },
+      "edge_id": "rule::DCO-01::C.execution::delegated_session_exists->rule::CONST-P1-SESSION-001::entity::delegated_session::component_condition",
+      "interface": "event_condition",
+      "label": "delegated_session_exists",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::DCO-01::C.execution::delegated_session_exists",
+        "kind": "component",
+        "label": "delegated_session_exists",
+        "ref": "condition_class::delegated_session_exists",
+        "rule_id": "DCO-01"
+      },
+      "target": {
+        "component": "entity",
+        "id": "rule::CONST-P1-SESSION-001::entity::delegated_session",
+        "kind": "component",
+        "label": "delegated_session",
+        "rule_id": "CONST-P1-SESSION-001"
+      },
+      "type": "component_condition"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DCO-01::C.execution::mandate_covers_action_object_case_and_time->condition_class::mandate_covers_action_object_case_and_time::C.execution",
+      "interface": "event_condition",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::DCO-01::C.execution::mandate_covers_action_object_case_and_time",
+        "kind": "component",
+        "label": "mandate_covers_action_object_case_and_time",
+        "ref": "condition_class::mandate_covers_action_object_case_and_time",
+        "rule_id": "DCO-01"
+      },
+      "target": {
+        "id": "condition_class::mandate_covers_action_object_case_and_time",
+        "kind": "condition_class",
+        "label": "mandate_covers_action_object_case_and_time"
+      },
+      "type": "C.execution"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DCO-01::C.execution::session_valid_for_exact_action->condition_class::session_valid_for_exact_action::C.execution",
+      "interface": "event_condition",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::DCO-01::C.execution::session_valid_for_exact_action",
+        "kind": "component",
+        "label": "session_valid_for_exact_action",
+        "ref": "condition_class::session_valid_for_exact_action",
+        "rule_id": "DCO-01"
+      },
+      "target": {
+        "id": "condition_class::session_valid_for_exact_action",
+        "kind": "condition_class",
+        "label": "session_valid_for_exact_action"
+      },
+      "type": "C.execution"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DCO-01::C.execution::valid_mandate_exists->condition_class::valid_mandate_exists::C.execution",
+      "interface": "event_condition",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::DCO-01::C.execution::valid_mandate_exists",
+        "kind": "component",
+        "label": "valid_mandate_exists",
+        "ref": "condition_class::valid_mandate_exists",
+        "rule_id": "DCO-01"
+      },
+      "target": {
+        "id": "condition_class::valid_mandate_exists",
+        "kind": "condition_class",
+        "label": "valid_mandate_exists"
+      },
+      "type": "C.execution"
+    },
+    {
+      "derivation": {
+        "mode": "compiled"
+      },
+      "edge_id": "rule::DCO-01::C.execution::valid_mandate_exists->rule::CONST-P1-MANDATE-001::entity::valid_mandate::component_condition",
+      "interface": "event_condition",
+      "label": "valid_mandate_exists",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::DCO-01::C.execution::valid_mandate_exists",
+        "kind": "component",
+        "label": "valid_mandate_exists",
+        "ref": "condition_class::valid_mandate_exists",
+        "rule_id": "DCO-01"
+      },
+      "target": {
+        "component": "entity",
+        "id": "rule::CONST-P1-MANDATE-001::entity::valid_mandate",
+        "kind": "component",
+        "label": "valid_mandate",
+        "rule_id": "CONST-P1-MANDATE-001"
+      },
+      "type": "component_condition"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DCO-01::I::read->action_class::read::I",
+      "interface": "resource",
+      "source": {
+        "component": "I",
+        "id": "rule::DCO-01::I::read",
+        "kind": "component",
+        "label": "read",
+        "ref": "action_class::read",
+        "rule_id": "DCO-01"
+      },
+      "target": {
+        "id": "action_class::read",
+        "kind": "action_class",
+        "label": "read"
+      },
+      "type": "I"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DCO-01::I::write->action_class::write::I",
+      "interface": "resource",
+      "source": {
+        "component": "I",
+        "id": "rule::DCO-01::I::write",
+        "kind": "component",
+        "label": "write",
+        "ref": "action_class::write",
+        "rule_id": "DCO-01"
+      },
+      "target": {
+        "id": "action_class::write",
+        "kind": "action_class",
+        "label": "write"
+      },
+      "type": "I"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DCO-02::B::canonical_record->object_class::canonical_record::B",
+      "interface": "resource",
+      "source": {
+        "component": "B",
+        "id": "rule::DCO-02::B::canonical_record",
+        "kind": "component",
+        "label": "canonical_record",
+        "properties": {
+          "canonical_status": "relevant",
+          "case_scope": "mandated_case",
+          "personal_data": true
+        },
+        "ref": "object_class::canonical_record",
+        "rule_id": "DCO-02"
+      },
+      "target": {
+        "id": "object_class::canonical_record",
+        "kind": "object_class",
+        "label": "canonical_record"
+      },
+      "type": "B"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DCO-02::C.execution::action_performed_through_approved_control_surface->condition_class::action_performed_through_approved_control_surface::C.execution",
+      "interface": "event_condition",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::DCO-02::C.execution::action_performed_through_approved_control_surface",
+        "kind": "component",
+        "label": "action_performed_through_approved_control_surface",
+        "ref": "condition_class::action_performed_through_approved_control_surface",
+        "rule_id": "DCO-02"
+      },
+      "target": {
+        "id": "condition_class::action_performed_through_approved_control_surface",
+        "kind": "condition_class",
+        "label": "action_performed_through_approved_control_surface"
+      },
+      "type": "C.execution"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DCO-02::I::read->action_class::read::I",
+      "interface": "resource",
+      "source": {
+        "component": "I",
+        "id": "rule::DCO-02::I::read",
+        "kind": "component",
+        "label": "read",
+        "ref": "action_class::read",
+        "rule_id": "DCO-02"
+      },
+      "target": {
+        "id": "action_class::read",
+        "kind": "action_class",
+        "label": "read"
+      },
+      "type": "I"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DCO-02::I::write->action_class::write::I",
+      "interface": "resource",
+      "source": {
+        "component": "I",
+        "id": "rule::DCO-02::I::write",
+        "kind": "component",
+        "label": "write",
+        "ref": "action_class::write",
+        "rule_id": "DCO-02"
+      },
+      "target": {
+        "id": "action_class::write",
+        "kind": "action_class",
+        "label": "write"
+      },
+      "type": "I"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DCO-03::B::canonical_record->object_class::canonical_record::B",
+      "interface": "resource",
+      "source": {
+        "component": "B",
+        "id": "rule::DCO-03::B::canonical_record",
+        "kind": "component",
+        "label": "canonical_record",
+        "properties": {
+          "canonical_status": "relevant",
+          "case_scope": "mandated_case",
+          "personal_data": true
+        },
+        "ref": "object_class::canonical_record",
+        "rule_id": "DCO-03"
+      },
+      "target": {
+        "id": "object_class::canonical_record",
+        "kind": "object_class",
+        "label": "canonical_record"
+      },
+      "type": "B"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DCO-03::C.execution::action_provenance_record_exists->condition_class::action_provenance_record_exists::C.execution",
+      "interface": "event_condition",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::DCO-03::C.execution::action_provenance_record_exists",
+        "kind": "component",
+        "label": "action_provenance_record_exists",
+        "ref": "condition_class::action_provenance_record_exists",
+        "rule_id": "DCO-03"
+      },
+      "target": {
+        "id": "condition_class::action_provenance_record_exists",
+        "kind": "condition_class",
+        "label": "action_provenance_record_exists"
+      },
+      "type": "C.execution"
+    },
+    {
+      "derivation": {
+        "mode": "compiled"
+      },
+      "edge_id": "rule::DCO-03::C.execution::action_provenance_record_exists->rule::OPS-P1-PROVENANCE-001::entity::action_provenance_record::component_condition",
+      "interface": "event_condition",
+      "label": "action_provenance_record_exists",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::DCO-03::C.execution::action_provenance_record_exists",
+        "kind": "component",
+        "label": "action_provenance_record_exists",
+        "ref": "condition_class::action_provenance_record_exists",
+        "rule_id": "DCO-03"
+      },
+      "target": {
+        "component": "entity",
+        "id": "rule::OPS-P1-PROVENANCE-001::entity::action_provenance_record",
+        "kind": "component",
+        "label": "action_provenance_record",
+        "rule_id": "OPS-P1-PROVENANCE-001"
+      },
+      "type": "component_condition"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DCO-03::I::read->action_class::read::I",
+      "interface": "resource",
+      "source": {
+        "component": "I",
+        "id": "rule::DCO-03::I::read",
+        "kind": "component",
+        "label": "read",
+        "ref": "action_class::read",
+        "rule_id": "DCO-03"
+      },
+      "target": {
+        "id": "action_class::read",
+        "kind": "action_class",
+        "label": "read"
+      },
+      "type": "I"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::DCO-03::I::write->action_class::write::I",
+      "interface": "resource",
+      "source": {
+        "component": "I",
+        "id": "rule::DCO-03::I::write",
+        "kind": "component",
+        "label": "write",
+        "ref": "action_class::write",
+        "rule_id": "DCO-03"
+      },
+      "target": {
+        "id": "action_class::write",
+        "kind": "action_class",
+        "label": "write"
+      },
+      "type": "I"
     },
     {
       "derivation": {
@@ -1924,6 +2560,27 @@
         "label": "approve_assistance"
       },
       "type": "I"
+    },
+    {
+      "derivation": {
+        "mode": "explicit"
+      },
+      "edge_id": "rule::OPS-P1-PROVENANCE-001::C.execution::all_constituting_properties_must_precede_provenance_record->condition_class::all_constituting_properties_must_precede_provenance_record::C.execution",
+      "interface": "event_condition",
+      "source": {
+        "component": "C.execution",
+        "id": "rule::OPS-P1-PROVENANCE-001::C.execution::all_constituting_properties_must_precede_provenance_record",
+        "kind": "component",
+        "label": "all_constituting_properties_must_precede_provenance_record",
+        "ref": "condition_class::all_constituting_properties_must_precede_provenance_record",
+        "rule_id": "OPS-P1-PROVENANCE-001"
+      },
+      "target": {
+        "id": "condition_class::all_constituting_properties_must_precede_provenance_record",
+        "kind": "condition_class",
+        "label": "all_constituting_properties_must_precede_provenance_record"
+      },
+      "type": "C.execution"
     },
     {
       "derivation": {
@@ -3063,6 +3720,22 @@
     },
     {
       "data": {
+        "condition_kind": "predicate"
+      },
+      "id": "condition_class::action_performed_through_approved_control_surface",
+      "kind": "condition_class",
+      "label": "action_performed_through_approved_control_surface"
+    },
+    {
+      "data": {
+        "condition_kind": "fact"
+      },
+      "id": "condition_class::action_provenance_record_exists",
+      "kind": "condition_class",
+      "label": "action_provenance_record_exists"
+    },
+    {
+      "data": {
         "condition_kind": "fact"
       },
       "id": "condition_class::active_application_exists",
@@ -3089,6 +3762,14 @@
       "data": {
         "condition_kind": "predicate"
       },
+      "id": "condition_class::all_constituting_properties_must_precede_delegated_session",
+      "kind": "condition_class",
+      "label": "all_constituting_properties_must_precede_delegated_session"
+    },
+    {
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::all_constituting_properties_must_precede_delegation",
       "kind": "condition_class",
       "label": "all_constituting_properties_must_precede_delegation"
@@ -3100,6 +3781,22 @@
       "id": "condition_class::all_constituting_properties_must_precede_identity_claim",
       "kind": "condition_class",
       "label": "all_constituting_properties_must_precede_identity_claim"
+    },
+    {
+      "data": {
+        "condition_kind": "predicate"
+      },
+      "id": "condition_class::all_constituting_properties_must_precede_mandate_grant",
+      "kind": "condition_class",
+      "label": "all_constituting_properties_must_precede_mandate_grant"
+    },
+    {
+      "data": {
+        "condition_kind": "predicate"
+      },
+      "id": "condition_class::all_constituting_properties_must_precede_provenance_record",
+      "kind": "condition_class",
+      "label": "all_constituting_properties_must_precede_provenance_record"
     },
     {
       "data": {
@@ -3215,6 +3912,14 @@
     },
     {
       "data": {
+        "condition_kind": "event"
+      },
+      "id": "condition_class::case_operation_requested",
+      "kind": "condition_class",
+      "label": "case_operation_requested"
+    },
+    {
+      "data": {
         "condition_kind": "predicate"
       },
       "id": "condition_class::case_scope_defined",
@@ -3244,6 +3949,14 @@
       "id": "condition_class::decision_recorded_for_case",
       "kind": "condition_class",
       "label": "decision_recorded_for_case"
+    },
+    {
+      "data": {
+        "condition_kind": "fact"
+      },
+      "id": "condition_class::delegated_session_exists",
+      "kind": "condition_class",
+      "label": "delegated_session_exists"
     },
     {
       "data": {
@@ -3377,6 +4090,22 @@
       "data": {
         "condition_kind": "predicate"
       },
+      "id": "condition_class::mandate_covers_action_object_case_and_time",
+      "kind": "condition_class",
+      "label": "mandate_covers_action_object_case_and_time"
+    },
+    {
+      "data": {
+        "condition_kind": "event"
+      },
+      "id": "condition_class::mandate_registration_requested",
+      "kind": "condition_class",
+      "label": "mandate_registration_requested"
+    },
+    {
+      "data": {
+        "condition_kind": "predicate"
+      },
       "id": "condition_class::no_open_human_review_required",
       "kind": "condition_class",
       "label": "no_open_human_review_required"
@@ -3455,6 +4184,14 @@
     },
     {
       "data": {
+        "condition_kind": "predicate"
+      },
+      "id": "condition_class::session_valid_for_exact_action",
+      "kind": "condition_class",
+      "label": "session_valid_for_exact_action"
+    },
+    {
+      "data": {
         "condition_kind": "fact"
       },
       "id": "condition_class::valid_approval_exists_in_canonical_record",
@@ -3476,6 +4213,14 @@
       "id": "condition_class::valid_identity_claim_exists",
       "kind": "condition_class",
       "label": "valid_identity_claim_exists"
+    },
+    {
+      "data": {
+        "condition_kind": "fact"
+      },
+      "id": "condition_class::valid_mandate_exists",
+      "kind": "condition_class",
+      "label": "valid_mandate_exists"
     },
     {
       "data": {
@@ -3878,6 +4623,108 @@
     },
     {
       "data": {
+        "action_situation": "mandate_registration",
+        "deontic_operator": null,
+        "iad_rule_type": [
+          "position",
+          "boundary"
+        ],
+        "institutional_level": "constitutional",
+        "nesting_type": "none",
+        "statement_type": "constitutive",
+        "workflow_stage": "delegation"
+      },
+      "id": "rule::CONST-P1-MANDATE-001",
+      "kind": "rule",
+      "label": "CONST-P1-MANDATE-001",
+      "rule_id": "CONST-P1-MANDATE-001"
+    },
+    {
+      "component": "C.activation",
+      "data": {
+        "condition_kind": "event"
+      },
+      "id": "rule::CONST-P1-MANDATE-001::C.activation::mandate_registration_requested",
+      "kind": "component",
+      "label": "mandate_registration_requested",
+      "parent": "rule::CONST-P1-MANDATE-001",
+      "ref": "condition_class::mandate_registration_requested",
+      "rule_id": "CONST-P1-MANDATE-001"
+    },
+    {
+      "component": "C.execution",
+      "data": {
+        "condition_kind": "predicate"
+      },
+      "id": "rule::CONST-P1-MANDATE-001::C.execution::all_constituting_properties_must_precede_mandate_grant",
+      "kind": "component",
+      "label": "all_constituting_properties_must_precede_mandate_grant",
+      "parent": "rule::CONST-P1-MANDATE-001",
+      "ref": "condition_class::all_constituting_properties_must_precede_mandate_grant",
+      "rule_id": "CONST-P1-MANDATE-001"
+    },
+    {
+      "component": "entity",
+      "data": {},
+      "id": "rule::CONST-P1-MANDATE-001::entity::valid_mandate",
+      "kind": "component",
+      "label": "valid_mandate",
+      "parent": "rule::CONST-P1-MANDATE-001",
+      "rule_id": "CONST-P1-MANDATE-001"
+    },
+    {
+      "data": {
+        "action_situation": "boundary_entry",
+        "deontic_operator": null,
+        "iad_rule_type": [
+          "boundary",
+          "position"
+        ],
+        "institutional_level": "constitutional",
+        "nesting_type": "component_level",
+        "statement_type": "constitutive",
+        "workflow_stage": "session"
+      },
+      "id": "rule::CONST-P1-SESSION-001",
+      "kind": "rule",
+      "label": "CONST-P1-SESSION-001",
+      "rule_id": "CONST-P1-SESSION-001"
+    },
+    {
+      "component": "C.activation",
+      "data": {
+        "condition_kind": "event"
+      },
+      "id": "rule::CONST-P1-SESSION-001::C.activation::session_creation_requested",
+      "kind": "component",
+      "label": "session_creation_requested",
+      "parent": "rule::CONST-P1-SESSION-001",
+      "ref": "condition_class::session_creation_requested",
+      "rule_id": "CONST-P1-SESSION-001"
+    },
+    {
+      "component": "C.execution",
+      "data": {
+        "condition_kind": "predicate"
+      },
+      "id": "rule::CONST-P1-SESSION-001::C.execution::all_constituting_properties_must_precede_delegated_session",
+      "kind": "component",
+      "label": "all_constituting_properties_must_precede_delegated_session",
+      "parent": "rule::CONST-P1-SESSION-001",
+      "ref": "condition_class::all_constituting_properties_must_precede_delegated_session",
+      "rule_id": "CONST-P1-SESSION-001"
+    },
+    {
+      "component": "entity",
+      "data": {},
+      "id": "rule::CONST-P1-SESSION-001::entity::delegated_session",
+      "kind": "component",
+      "label": "delegated_session",
+      "parent": "rule::CONST-P1-SESSION-001",
+      "rule_id": "CONST-P1-SESSION-001"
+    },
+    {
+      "data": {
         "action_situation": "disclosure_review",
         "deontic_operator": null,
         "iad_rule_type": [
@@ -4064,6 +4911,305 @@
       "label": "valid_approval",
       "parent": "rule::CONST-VALID-APPROVAL-001",
       "rule_id": "CONST-VALID-APPROVAL-001"
+    },
+    {
+      "data": {
+        "action_situation": "case_operation",
+        "deontic_operator": "may_only",
+        "iad_rule_type": [
+          "boundary",
+          "choice"
+        ],
+        "institutional_level": "operational",
+        "nesting_type": "component_level",
+        "statement_type": "regulative",
+        "workflow_stage": "case_operation"
+      },
+      "id": "rule::DCO-01",
+      "kind": "rule",
+      "label": "DCO-01",
+      "rule_id": "DCO-01"
+    },
+    {
+      "component": "A",
+      "data": {},
+      "id": "rule::DCO-01::A::external_agent",
+      "kind": "component",
+      "label": "external_agent",
+      "parent": "rule::DCO-01",
+      "ref": "actor_class::external_agent",
+      "rule_id": "DCO-01"
+    },
+    {
+      "component": "B",
+      "data": {
+        "properties": {
+          "canonical_status": "relevant",
+          "case_scope": "mandated_case",
+          "personal_data": true
+        }
+      },
+      "id": "rule::DCO-01::B::canonical_record",
+      "kind": "component",
+      "label": "canonical_record",
+      "parent": "rule::DCO-01",
+      "ref": "object_class::canonical_record",
+      "rule_id": "DCO-01"
+    },
+    {
+      "component": "C.activation",
+      "data": {
+        "condition_kind": "event"
+      },
+      "id": "rule::DCO-01::C.activation::case_operation_requested",
+      "kind": "component",
+      "label": "case_operation_requested",
+      "parent": "rule::DCO-01",
+      "ref": "condition_class::case_operation_requested",
+      "rule_id": "DCO-01"
+    },
+    {
+      "component": "C.execution",
+      "data": {
+        "condition_kind": "fact"
+      },
+      "id": "rule::DCO-01::C.execution::delegated_session_exists",
+      "kind": "component",
+      "label": "delegated_session_exists",
+      "parent": "rule::DCO-01",
+      "ref": "condition_class::delegated_session_exists",
+      "rule_id": "DCO-01"
+    },
+    {
+      "component": "C.execution",
+      "data": {
+        "condition_kind": "predicate"
+      },
+      "id": "rule::DCO-01::C.execution::mandate_covers_action_object_case_and_time",
+      "kind": "component",
+      "label": "mandate_covers_action_object_case_and_time",
+      "parent": "rule::DCO-01",
+      "ref": "condition_class::mandate_covers_action_object_case_and_time",
+      "rule_id": "DCO-01"
+    },
+    {
+      "component": "C.execution",
+      "data": {
+        "condition_kind": "predicate"
+      },
+      "id": "rule::DCO-01::C.execution::session_valid_for_exact_action",
+      "kind": "component",
+      "label": "session_valid_for_exact_action",
+      "parent": "rule::DCO-01",
+      "ref": "condition_class::session_valid_for_exact_action",
+      "rule_id": "DCO-01"
+    },
+    {
+      "component": "C.execution",
+      "data": {
+        "condition_kind": "fact"
+      },
+      "id": "rule::DCO-01::C.execution::valid_mandate_exists",
+      "kind": "component",
+      "label": "valid_mandate_exists",
+      "parent": "rule::DCO-01",
+      "ref": "condition_class::valid_mandate_exists",
+      "rule_id": "DCO-01"
+    },
+    {
+      "component": "I",
+      "data": {},
+      "id": "rule::DCO-01::I::read",
+      "kind": "component",
+      "label": "read",
+      "parent": "rule::DCO-01",
+      "ref": "action_class::read",
+      "rule_id": "DCO-01"
+    },
+    {
+      "component": "I",
+      "data": {},
+      "id": "rule::DCO-01::I::write",
+      "kind": "component",
+      "label": "write",
+      "parent": "rule::DCO-01",
+      "ref": "action_class::write",
+      "rule_id": "DCO-01"
+    },
+    {
+      "data": {
+        "action_situation": "case_operation",
+        "deontic_operator": "may_only",
+        "iad_rule_type": [
+          "boundary"
+        ],
+        "institutional_level": "operational",
+        "nesting_type": "none",
+        "statement_type": "regulative",
+        "workflow_stage": "case_operation"
+      },
+      "id": "rule::DCO-02",
+      "kind": "rule",
+      "label": "DCO-02",
+      "rule_id": "DCO-02"
+    },
+    {
+      "component": "A",
+      "data": {},
+      "id": "rule::DCO-02::A::external_agent",
+      "kind": "component",
+      "label": "external_agent",
+      "parent": "rule::DCO-02",
+      "ref": "actor_class::external_agent",
+      "rule_id": "DCO-02"
+    },
+    {
+      "component": "B",
+      "data": {
+        "properties": {
+          "canonical_status": "relevant",
+          "case_scope": "mandated_case",
+          "personal_data": true
+        }
+      },
+      "id": "rule::DCO-02::B::canonical_record",
+      "kind": "component",
+      "label": "canonical_record",
+      "parent": "rule::DCO-02",
+      "ref": "object_class::canonical_record",
+      "rule_id": "DCO-02"
+    },
+    {
+      "component": "C.activation",
+      "data": {
+        "condition_kind": "event"
+      },
+      "id": "rule::DCO-02::C.activation::case_operation_requested",
+      "kind": "component",
+      "label": "case_operation_requested",
+      "parent": "rule::DCO-02",
+      "ref": "condition_class::case_operation_requested",
+      "rule_id": "DCO-02"
+    },
+    {
+      "component": "C.execution",
+      "data": {
+        "condition_kind": "predicate"
+      },
+      "id": "rule::DCO-02::C.execution::action_performed_through_approved_control_surface",
+      "kind": "component",
+      "label": "action_performed_through_approved_control_surface",
+      "parent": "rule::DCO-02",
+      "ref": "condition_class::action_performed_through_approved_control_surface",
+      "rule_id": "DCO-02"
+    },
+    {
+      "component": "I",
+      "data": {},
+      "id": "rule::DCO-02::I::read",
+      "kind": "component",
+      "label": "read",
+      "parent": "rule::DCO-02",
+      "ref": "action_class::read",
+      "rule_id": "DCO-02"
+    },
+    {
+      "component": "I",
+      "data": {},
+      "id": "rule::DCO-02::I::write",
+      "kind": "component",
+      "label": "write",
+      "parent": "rule::DCO-02",
+      "ref": "action_class::write",
+      "rule_id": "DCO-02"
+    },
+    {
+      "data": {
+        "action_situation": "case_operation",
+        "deontic_operator": "may_only",
+        "iad_rule_type": [
+          "information",
+          "boundary"
+        ],
+        "institutional_level": "operational",
+        "nesting_type": "component_level",
+        "statement_type": "regulative",
+        "workflow_stage": "case_operation"
+      },
+      "id": "rule::DCO-03",
+      "kind": "rule",
+      "label": "DCO-03",
+      "rule_id": "DCO-03"
+    },
+    {
+      "component": "A",
+      "data": {},
+      "id": "rule::DCO-03::A::external_agent",
+      "kind": "component",
+      "label": "external_agent",
+      "parent": "rule::DCO-03",
+      "ref": "actor_class::external_agent",
+      "rule_id": "DCO-03"
+    },
+    {
+      "component": "B",
+      "data": {
+        "properties": {
+          "canonical_status": "relevant",
+          "case_scope": "mandated_case",
+          "personal_data": true
+        }
+      },
+      "id": "rule::DCO-03::B::canonical_record",
+      "kind": "component",
+      "label": "canonical_record",
+      "parent": "rule::DCO-03",
+      "ref": "object_class::canonical_record",
+      "rule_id": "DCO-03"
+    },
+    {
+      "component": "C.activation",
+      "data": {
+        "condition_kind": "event"
+      },
+      "id": "rule::DCO-03::C.activation::case_operation_requested",
+      "kind": "component",
+      "label": "case_operation_requested",
+      "parent": "rule::DCO-03",
+      "ref": "condition_class::case_operation_requested",
+      "rule_id": "DCO-03"
+    },
+    {
+      "component": "C.execution",
+      "data": {
+        "condition_kind": "fact"
+      },
+      "id": "rule::DCO-03::C.execution::action_provenance_record_exists",
+      "kind": "component",
+      "label": "action_provenance_record_exists",
+      "parent": "rule::DCO-03",
+      "ref": "condition_class::action_provenance_record_exists",
+      "rule_id": "DCO-03"
+    },
+    {
+      "component": "I",
+      "data": {},
+      "id": "rule::DCO-03::I::read",
+      "kind": "component",
+      "label": "read",
+      "parent": "rule::DCO-03",
+      "ref": "action_class::read",
+      "rule_id": "DCO-03"
+    },
+    {
+      "component": "I",
+      "data": {},
+      "id": "rule::DCO-03::I::write",
+      "kind": "component",
+      "label": "write",
+      "parent": "rule::DCO-03",
+      "ref": "action_class::write",
+      "rule_id": "DCO-03"
     },
     {
       "data": {
@@ -4596,6 +5742,56 @@
       "parent": "rule::OPS-APPROVE-ASSISTANCE-001",
       "ref": "action_class::approve_assistance",
       "rule_id": "OPS-APPROVE-ASSISTANCE-001"
+    },
+    {
+      "data": {
+        "action_situation": "case_operation",
+        "deontic_operator": null,
+        "iad_rule_type": [
+          "information"
+        ],
+        "institutional_level": "operational",
+        "nesting_type": "component_level",
+        "statement_type": "constitutive",
+        "workflow_stage": "case_operation"
+      },
+      "id": "rule::OPS-P1-PROVENANCE-001",
+      "kind": "rule",
+      "label": "OPS-P1-PROVENANCE-001",
+      "rule_id": "OPS-P1-PROVENANCE-001"
+    },
+    {
+      "component": "C.activation",
+      "data": {
+        "condition_kind": "event"
+      },
+      "id": "rule::OPS-P1-PROVENANCE-001::C.activation::case_operation_requested",
+      "kind": "component",
+      "label": "case_operation_requested",
+      "parent": "rule::OPS-P1-PROVENANCE-001",
+      "ref": "condition_class::case_operation_requested",
+      "rule_id": "OPS-P1-PROVENANCE-001"
+    },
+    {
+      "component": "C.execution",
+      "data": {
+        "condition_kind": "predicate"
+      },
+      "id": "rule::OPS-P1-PROVENANCE-001::C.execution::all_constituting_properties_must_precede_provenance_record",
+      "kind": "component",
+      "label": "all_constituting_properties_must_precede_provenance_record",
+      "parent": "rule::OPS-P1-PROVENANCE-001",
+      "ref": "condition_class::all_constituting_properties_must_precede_provenance_record",
+      "rule_id": "OPS-P1-PROVENANCE-001"
+    },
+    {
+      "component": "entity",
+      "data": {},
+      "id": "rule::OPS-P1-PROVENANCE-001::entity::action_provenance_record",
+      "kind": "component",
+      "label": "action_provenance_record",
+      "parent": "rule::OPS-P1-PROVENANCE-001",
+      "rule_id": "OPS-P1-PROVENANCE-001"
     },
     {
       "data": {

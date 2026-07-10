@@ -149,6 +149,9 @@ def test_session_reducer_is_bound_to_its_cis_module():
     assert reducer.events == ["session_creation_requested"]
 
     registry = CisRegistry.load(SANDBOX)
+    # session_scope_validity_v0 (P1) reuses the same reducer for the
+    # mandate-constituted session in delegated_case_operation_v0.
     assert registry.modules_for_function("nabdico.runtime.state.apply_session_created") == [
-        "scoped_session_v0"
+        "scoped_session_v0",
+        "session_scope_validity_v0",
     ]

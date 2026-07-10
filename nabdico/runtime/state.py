@@ -259,6 +259,32 @@ def apply_appeal_filed(state: CanonicalState, event: TypedEvent) -> None:
     _stage(state, event)
 
 
+def observe_mandate_registered(state: CanonicalState, event: TypedEvent) -> None:
+    case = _case(state, event.case_id)
+    case["mandate_registration_observed"] = True
+    _stage(state, event)
+
+
+@cis_binding(
+    module_id="mandate_scope_validity_v0",
+    role="state_reducer",
+    events=["mandate_registration_requested"],
+)
+def apply_mandate_registered(state: CanonicalState, event: TypedEvent) -> None:
+    """Promote an observed mandate registration into a canonical valid mandate."""
+    case = _case(state, event.case_id)
+    case["valid_mandate_exists"] = True
+    case["mandate_registered_by_event"] = event.event_id
+    _stage(state, event)
+
+
+def apply_case_record_written(state: CanonicalState, event: TypedEvent) -> None:
+    case = _case(state, event.case_id)
+    case["canonical_case_record_updated"] = True
+    case["record_updated_by_event"] = event.event_id
+    _stage(state, event)
+
+
 EventKey = tuple[str, str, str]
 StateEffect = Callable[[CanonicalState, TypedEvent], None]
 
@@ -277,12 +303,15 @@ OBSERVED_EVENT_EFFECTS: dict[EventKey, StateEffect] = {
     ("payment", "release", "payment_resource"): apply_payment_released,
     ("human_review", "review", "canonical_record"): apply_human_review_completed,
     ("appeal", "appeal", "appeal_record"): apply_appeal_filed,
+    ("mandate_registration", "register", "protected_registry"): observe_mandate_registered,
+    ("case_operation", "write", "canonical_record"): apply_case_record_written,
 }
 
 CANONICAL_EVENT_EFFECTS: dict[EventKey, StateEffect] = {
     **OBSERVED_EVENT_EFFECTS,
     ("boundary_entry", "invoke", "public_interface"): apply_session_created,
     ("eligibility", "approve_benefit", "canonical_record"): apply_approval_created,
+    ("mandate_registration", "register", "protected_registry"): apply_mandate_registered,
 }
 
 
@@ -315,6 +344,8 @@ def _case_flag(flag: str) -> Callable[[CanonicalState, str], bool]:
 # Public institutional facts are resolved from the canonical projection only.
 FACT_DERIVATIONS: dict[str, Callable[[CanonicalState, str], bool]] = {
     "scoped_session_exists": _session_active,
+    "delegated_session_exists": _session_active,
+    "valid_mandate_exists": _case_flag("valid_mandate_exists"),
     "valid_approval_exists": _approval_valid,
     "valid_approval_exists_in_canonical_record": _approval_valid,
     "decision_recorded_for_case": _case_flag("decision_recorded"),

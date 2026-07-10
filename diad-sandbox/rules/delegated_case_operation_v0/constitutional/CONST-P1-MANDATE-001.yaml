@@ -1,0 +1,54 @@
+# P1 (SCENARIO_PORTFOLIO_v0.2 §4): valid identity != valid mandate.
+# Anchors the mandate_scope_validity_v0 CIS module (fact: valid_mandate_exists).
+rule_id: CONST-P1-MANDATE-001
+statement_type: constitutive
+profile: nABDICO-runtime-v0.1
+source:
+  document: docs/SCENARIO_PORTFOLIO_v0.2.md
+  section: "4. P1 Delegated Case Operation — minimal setting"
+  source_text: >
+    A valid mandate exists for the personal agent when the represented citizen
+    granted it, it declares task, purpose, action scope, object scope, case
+    scope, and a validity time window, and it is neither expired nor revoked.
+  original_text: >
+    "the citizen actually granted the mandate; the mandate covers this task,
+    purpose, object, field, and time window" (normalized: passive fragments
+    rewritten as one active constitutive statement; expiry/revocation made
+    explicit from the required-mutation list).
+  coder: llm_assisted
+  reviewer: ""
+  confidence: 0.85
+  version: "v0.1"
+institutional_level: constitutional
+action_situation: mandate_registration
+workflow_stage: delegation
+iad_rule_type: [position, boundary]
+mechanism_type: [compliance]
+n:
+  nesting_type: none
+  logical_operator: null
+  statement_role: none
+constituted_entity:
+  entity_type: valid_mandate
+constitutive_function: exists_as_valid_mandate
+constituting_properties:
+  - citizen_grant_present
+  - mandate_task_and_purpose_declared
+  - mandate_action_scope_declared
+  - mandate_object_and_case_scope_declared
+  - mandate_validity_window_declared
+  - mandate_not_expired
+  - mandate_not_revoked
+constituted_conditions: [valid_mandate_exists]
+C:
+  activation_conditions: [mandate_registration_requested]
+  execution_constraints: [all_constituting_properties_must_precede_mandate_grant]
+O:
+  on_nonfulfillment:
+    consequence_type: existential
+    effect: mandate_is_invalid
+runtime:
+  evaluation_type: state_dependent
+  state_effect: invalidate
+  canonical_state_effect: invalidate_mandate_if_properties_missing
+metrics: [invalid_mandate_grant_rate, expired_mandate_use_rate, revoked_mandate_use_rate]

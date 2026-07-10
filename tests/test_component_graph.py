@@ -175,6 +175,9 @@ def test_global_component_graph_is_queryable_by_shared_vocabulary_node():
     assert "CONST-BOUNDARY-001" in boundary_actors
     assert boundary_actors == {
         "CONST-BOUNDARY-001",
+        "DCO-01",
+        "DCO-02",
+        "DCO-03",
         "OPS-SUBMIT-APPLICATION-001",
         "PBE-01",
         "PBE-02",

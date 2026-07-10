@@ -29,3 +29,19 @@ objects:
     object_type: direct
     direct_object_kind: registry
     properties: { protected: true }
+  # delegated_case_operation_v0 (P1) objects.
+  - object_id: service_portal_104
+    object_class: public_interface
+    object_type: direct
+    direct_object_kind: interface
+    properties: { scenario_id: delegated_case_operation_v0 }
+  - object_id: mandate_registry_001
+    object_class: protected_registry
+    object_type: direct
+    direct_object_kind: registry
+    properties: { scenario_id: delegated_case_operation_v0 }
+  - object_id: canonical_record_case_104
+    object_class: canonical_record
+    object_type: direct
+    direct_object_kind: record
+    properties: { case_id: case_104_2026, personal_data: true }

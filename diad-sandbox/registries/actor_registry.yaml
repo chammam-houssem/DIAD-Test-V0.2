@@ -31,3 +31,9 @@ actors:
     actor_class: oversight_actor
     actor_role: audit_agent
     principal_id: audit_office
+  # delegated_case_operation_v0 (P1): degenerate single-principal form of the
+  # agent-definition layers (SCENARIO_PORTFOLIO_v0.2 §6).
+  - actor_id: personal_agent_104a
+    actor_class: external_agent
+    actor_role: citizen_private_agent
+    principal_id: citizen_104

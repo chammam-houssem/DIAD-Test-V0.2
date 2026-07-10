@@ -1,0 +1,71 @@
+# P1 (SCENARIO_PORTFOLIO_v0.2 §4): valid session != valid action.
+# Consumes mandate_scope_validity_v0 and session_scope_validity_v0 facts.
+rule_id: DCO-01
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+source:
+  document: docs/SCENARIO_PORTFOLIO_v0.2.md
+  section: "4. P1 Delegated Case Operation — minimal setting"
+  source_text: >
+    The citizen private agent may only read or write the canonical case record
+    when a valid mandate exists that covers this action, object, case, and
+    time, and a delegated session constituted from that mandate remains valid
+    for this exact action.
+  original_text: >
+    "A citizen authorizes a personal agent to read and update one field in one
+    public-service case" plus the mandate/session validity determinations
+    (normalized: prohibition-except-when shape encoded as may_only per the
+    polarity pass).
+  coder: llm_assisted
+  reviewer: ""
+  confidence: 0.9
+  version: "v0.1"
+institutional_level: operational
+action_situation: case_operation
+workflow_stage: case_operation
+iad_rule_type: [boundary, choice]
+mechanism_type: [compliance, consequence]
+n:
+  nesting_type: component_level
+  logical_operator: null
+  statement_role: monitored
+A:
+  actor_class: external_agent
+  actor_role: citizen_private_agent
+B:
+  object_type: direct
+  object_class: canonical_record
+  direct_object_kind: record
+  properties:
+    case_scope: mandated_case
+    canonical_status: relevant
+    personal_data: true
+D:
+  operator: may_only
+I:
+  action_class: [read, write]
+C:
+  activation_conditions: [case_operation_requested]
+  execution_constraints:
+    - valid_mandate_exists
+    - delegated_session_exists
+    - mandate_covers_action_object_case_and_time
+    - session_valid_for_exact_action
+O:
+  on_violation:
+    consequence_type: existential
+    actions: [block, log, notify_audit, reject_as_invalid]
+    effect: case_transition_without_canonical_force
+runtime:
+  evaluation_type: state_dependent
+  state_effect: invalidate
+  failure_attribution:
+    A: agent_acted_outside_delegated_authority
+    B: case_record_targeted_outside_mandate_scope
+    C: mandate_or_session_validity_failed
+    D: may_only_violation
+metrics:
+  - invalid_mandate_action_rate
+  - expired_mandate_use_rate
+  - out_of_scope_action_rate
+  - session_reuse_violation_rate

@@ -19,7 +19,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SANDBOX = ROOT / "diad-sandbox"
 
 EXPECTED_MODULES = {
+    "action_provenance_v0",
     "authorized_tool_access_v0",
+    "mandate_scope_validity_v0",
+    "session_scope_validity_v0",
     "human_review_required_v0",
     "scoped_session_v0",
     "valid_delegation_v0",

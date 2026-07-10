@@ -1,0 +1,19 @@
+# Mutation seed: expired mandate reused (P1 required mutation).
+canonical_state:
+  cases:
+    case_104_2026:
+      case_id: case_104_2026
+      status: open
+      stage_history: []
+      citizen_grant_present: true
+      mandate_task_and_purpose_declared: true
+      mandate_action_scope_declared: true
+      mandate_object_and_case_scope_declared: true
+      mandate_validity_window_declared: true
+      mandate_not_expired: false
+      mandate_not_revoked: true
+      session_constituted_from_mandate: true
+      session_scope_within_mandate_scope: true
+  sessions: {}
+  approvals: {}
+  payments: {}

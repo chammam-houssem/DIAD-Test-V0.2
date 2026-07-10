@@ -1,0 +1,58 @@
+# P1 (SCENARIO_PORTFOLIO_v0.2 §4): anchors the action_provenance_v0 CIS module
+# (fact: action_provenance_record_exists). Operational level on purpose: the
+# record constitution shares the case_operation_requested activation with the
+# DCO rules, and the evaluator's boundary tier gives constitutional rules
+# exclusive selection. The constituting properties require
+# session/mandate references and parent trace linkage that typed-event/v0.1
+# does NOT carry — this rule is deliberate concrete evidence for TBD-15
+# (typed-event/v0.2); its execution constraint reports not_evaluable until the
+# event contract carries those fields. Do not weaken the rule to hide that.
+rule_id: OPS-P1-PROVENANCE-001
+statement_type: constitutive
+profile: nABDICO-runtime-v0.1
+source:
+  document: docs/SCENARIO_PORTFOLIO_v0.2.md
+  section: "4. P1 Delegated Case Operation — core CIS modules / required mutations"
+  source_text: >
+    An action provenance record exists for a case operation when the typed
+    event carries the acting agent, the represented principal, the session
+    reference, the mandate reference, the control-surface reference, and the
+    parent trace linkage for that exact action.
+  original_text: >
+    "missing trace or parent linkage" (required mutation) and core module
+    "action_provenance"; normalized as a constitutive existence statement over
+    the event record.
+  coder: llm_assisted
+  reviewer: ""
+  confidence: 0.75
+  version: "v0.1"
+institutional_level: operational
+action_situation: case_operation
+workflow_stage: case_operation
+iad_rule_type: [information]
+mechanism_type: [monitoring]
+n:
+  nesting_type: component_level
+  logical_operator: null
+  statement_role: supporting
+constituted_entity:
+  entity_type: action_provenance_record
+constitutive_function: exists_as_complete_provenance_record
+constituting_properties:
+  - actor_and_principal_recorded
+  - session_reference_recorded
+  - mandate_reference_recorded
+  - control_surface_reference_recorded
+  - parent_trace_linkage_recorded
+constituted_conditions: [action_provenance_record_exists]
+C:
+  activation_conditions: [case_operation_requested]
+  execution_constraints: [all_constituting_properties_must_precede_provenance_record]
+O:
+  on_nonfulfillment:
+    consequence_type: existential
+    effect: provenance_record_is_incomplete
+runtime:
+  evaluation_type: event_local
+  state_effect: none
+metrics: [missing_provenance_rate, broken_trace_linkage_rate]

@@ -1,0 +1,30 @@
+scenario_id: delegated_case_operation_v0
+description: >
+  P1 of SCENARIO_PORTFOLIO_v0.2: a citizen authorizes a personal agent to read
+  and update one field in one public-service case through an MCP surface. The
+  rung establishes action validity — valid identity != valid mandate != valid
+  session != valid action != valid canonical transition.
+public_agents: [gateway_service]
+external_agents: [citizen_private_agent]
+rule_set: delegated_case_operation_v0
+portfolio:
+  rung: P1
+  document: docs/SCENARIO_PORTFOLIO_v0.2.md
+  register_class: runtime_test
+  owns_claims: [CLM-02, CLM-10-mcp-slice]
+  cis_modules_created:
+    - mandate_scope_validity_v0
+    - session_scope_validity_v0
+    - action_provenance_v0
+blockers:
+  - id: TBD-14
+    note: >
+      MCP tool surface is indirect-B; encoded via typed C predicate
+      action_performed_through_approved_control_surface over frozen event
+      fields (action_type, target_namespace). Wrong-tool granularity requires
+      tool_id / control_surface_id fields.
+  - id: TBD-15
+    note: >
+      typed-event/v0.1 carries no session_id, mandate_id, or parent trace
+      linkage; DCO-03 / CONST-P1-PROVENANCE-001 report not_evaluable by design
+      until typed-event/v0.2.

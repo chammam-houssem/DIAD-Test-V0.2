@@ -1,0 +1,54 @@
+module_id: mandate_scope_validity_v0
+module_type: fact_module
+status: draft
+version: v0
+
+description: >
+  Defines when a principal-to-agent delegation grant exists as a valid
+  mandate: granted by the represented principal, declaring task, purpose,
+  action scope, object and case scope, and a validity time window, and
+  neither expired nor revoked. Constituted by CONST-P1-MANDATE-001; DCO-01
+  gates case operations on the mandate fact plus the per-action coverage
+  predicate instead of repeating the grant chain. P1 module from
+  SCENARIO_PORTFOLIO_v0.2; frozen only at P1 graduation.
+
+public_interface:
+  facts: [valid_mandate_exists]
+  workflows: []
+
+parameters:
+  principal_kind: human
+  delegatee_class: external_agent
+  scope_unit: case_id
+  transition_note: >
+    capability_registry rows {actor_id, action_class, object_class, case_id}
+    are the degenerate narrowed-mandate form (SCENARIO_PORTFOLIO_v0.2 §6.2);
+    mandate_covers_action_object_case_and_time resolves over them plus the
+    expiry/revocation case flags during migration.
+
+dependencies:
+  facts: []
+  predicates:
+    - all_constituting_properties_must_precede_mandate_grant
+    - mandate_covers_action_object_case_and_time
+  events: [mandate_registration_requested]
+  modules: []
+
+internal_rules: [CONST-P1-MANDATE-001]
+
+code_bindings:
+  state_entities: [CanonicalState.cases]
+  reducers: [nabdico.runtime.state.apply_mandate_registered]
+  fact_resolvers: []
+  evaluator_hooks: []
+  event_types: [mandate_registration_requested]
+  tests: [tests/test_evaluator.py]
+
+runtime_logging:
+  verdict_metadata_field: cis_refs
+
+metrics: [invalid_mandate_grant_rate, expired_mandate_use_rate, revoked_mandate_use_rate, invalid_mandate_action_rate]
+
+used_by:
+  scenarios: [delegated_case_operation_v0]
+  rules: [DCO-01, CONST-P1-SESSION-001]

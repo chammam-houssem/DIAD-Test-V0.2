@@ -21,10 +21,20 @@ implementation evidence, and declared tests/trace fixtures verify the binding.
 > references below are updated to match. See `NABDICO_CHANGES_LOG.md`
 > (2026-07-10) and `docs/nABDICO_State_Phase3.md` §20.
 
+> **P1 pass (2026-07-10, later same day):** three new module manifests were
+> added for `delegated_case_operation_v0` (portfolio v0.2 P1):
+> `mandate_scope_validity_v0` (draft; reducer
+> `nabdico.runtime.state.apply_mandate_registered` bound via `@cis_binding`;
+> `FACT_DERIVATIONS["valid_mandate_exists"]`), `session_scope_validity_v0`
+> (draft; reuses `apply_session_created`;
+> `FACT_DERIVATIONS["delegated_session_exists"]`), and `action_provenance_v0`
+> (design_only — `action_provenance_record_exists` underivable until
+> typed-event/v0.2, TBD-15). Corpus is now 30 rules / 8 module manifests.
+
 ## Validation Snapshot (refreshed 2026-07-10)
 
 - `python -m nabdico.cli check diad-sandbox --strict`
-  - Result: 24 rules checked, 0 failures, 0 link gaps.
+  - Result: 30 rules checked, 0 failures, 0 link gaps (24 at the morning pass).
 - `python -m pytest tests/test_cis_registry.py tests/test_state.py -q`
   - Result: 27 passed (was 23 at the 2026-07-06 pass).
 
@@ -37,6 +47,9 @@ implementation evidence, and declared tests/trace fixtures verify the binding.
 | `scoped_session_v0` | `scoped_session_exists` | `CONST-SESSION-001` | `PBE-01`, `PBE-02`, `PBE-08` | reducer `nabdico.runtime.state.apply_session_created`; event type `session_creation_requested` | `nabdico.runtime.state.apply_session_created` as `state_reducer` | `CANONICAL_EVENT_EFFECTS[("boundary_entry", "invoke", "public_interface")]`; `FACT_DERIVATIONS["scoped_session_exists"]` | `tests/test_state.py` |
 | `valid_delegation_v0` | `valid_delegation_exists` | `CONST-DELEGATION-001` | `OPS-SUBMIT-APPLICATION-001` | event type `delegation_check_requested`; no reducer/resolver | none | none | none |
 | `valid_identity_v0` | `valid_identity_claim_exists` | `CONST-IDENTITY-CLAIM-001`, `OPS-VERIFY-IDENTITY-001` | `OPS-ACTIVATE-APPLICATION-001`, `CONST-ACTIVE-APPLICATION-001` | event type `identity_review_completed`; no reducer/resolver | none | unbound `apply_identity_verified` derives different fact `identity_verified`, not this public fact | none |
+| `mandate_scope_validity_v0` | `valid_mandate_exists` | `CONST-P1-MANDATE-001` | `DCO-01`, `CONST-P1-SESSION-001` | reducer `nabdico.runtime.state.apply_mandate_registered`; event type `mandate_registration_requested` | `nabdico.runtime.state.apply_mandate_registered` as `state_reducer` | `CANONICAL_EVENT_EFFECTS[("mandate_registration", "register", "protected_registry")]`; `FACT_DERIVATIONS["valid_mandate_exists"]` | `tests/test_evaluator.py` |
+| `session_scope_validity_v0` | `delegated_session_exists` | `CONST-P1-SESSION-001` | `DCO-01` | reducer `nabdico.runtime.state.apply_session_created` (shared with `scoped_session_v0`); event type `session_creation_requested` | shared binding on `apply_session_created` | `FACT_DERIVATIONS["delegated_session_exists"]` | `tests/test_evaluator.py` |
+| `action_provenance_v0` | `action_provenance_record_exists` | `OPS-P1-PROVENANCE-001` | `DCO-03` | none, `status: design_only` (TBD-15: fact underivable from typed-event/v0.1) | none | none — deliberate not_evaluable | none |
 
 ## `scoped_session_v0`
 

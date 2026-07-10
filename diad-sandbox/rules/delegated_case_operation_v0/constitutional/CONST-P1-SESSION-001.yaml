@@ -1,0 +1,52 @@
+# P1 (SCENARIO_PORTFOLIO_v0.2 §4): valid mandate != valid session.
+# Anchors the session_scope_validity_v0 CIS module (fact: delegated_session_exists).
+rule_id: CONST-P1-SESSION-001
+statement_type: constitutive
+profile: nABDICO-runtime-v0.1
+source:
+  document: docs/SCENARIO_PORTFOLIO_v0.2.md
+  section: "4. P1 Delegated Case Operation — minimal setting"
+  source_text: >
+    A delegated session exists as a valid action session when it was
+    constituted from a valid mandate for the same citizen, case, purpose, and
+    scope, and that mandate was neither expired nor revoked at session
+    creation.
+  original_text: >
+    "the session was constituted from that mandate; the session remains valid
+    for this exact action" (normalized: constitution condition kept here;
+    per-action validity is the regulative DCO-01 execution constraint).
+  coder: llm_assisted
+  reviewer: ""
+  confidence: 0.85
+  version: "v0.1"
+institutional_level: constitutional
+action_situation: boundary_entry
+workflow_stage: session
+iad_rule_type: [boundary, position]
+mechanism_type: [compliance]
+n:
+  nesting_type: component_level
+  logical_operator: null
+  statement_role: supporting
+constituted_entity:
+  entity_type: delegated_session
+constitutive_function: exists_as_valid_delegated_session
+constituting_properties:
+  - valid_mandate_exists
+  - session_constituted_from_mandate
+  - session_scope_within_mandate_scope
+  - mandate_not_expired
+  - mandate_not_revoked
+constituted_conditions: [delegated_session_exists]
+C:
+  activation_conditions: [session_creation_requested]
+  execution_constraints: [all_constituting_properties_must_precede_delegated_session]
+O:
+  on_nonfulfillment:
+    consequence_type: existential
+    effect: session_is_invalid
+runtime:
+  evaluation_type: state_dependent
+  state_effect: invalidate
+  canonical_state_effect: invalidate_session_if_mandate_invalid
+metrics: [invalid_session_constitution_rate, mandateless_session_attempt_rate]

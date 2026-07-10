@@ -84,7 +84,7 @@ def test_scoped_compile_produces_no_cross_scenario_edges():
 
 def test_whole_sandbox_compile_default_behavior_is_unchanged():
     rules = compile_sandbox(SANDBOX)
-    assert len(rules) == 24
+    assert len(rules) == 30
 
 
 def _sandbox_copy(tmp_path: Path) -> Path:
@@ -110,6 +110,7 @@ def test_cli_lists_only_validated_manifest_scenarios():
     )
     assert run.returncode == 0, run.stderr
     assert run.stdout.splitlines() == [
+        "delegated_case_operation_v0",
         "document_disclosure_v0",
         "public_benefits_v0",
         "simple_identity_activation_v0",
@@ -196,7 +197,7 @@ def test_manifests_may_share_one_physical_rule_set_without_duplication(tmp_path)
     data = yaml.safe_load(source.read_text(encoding="utf-8"))
     data["scenario_id"] = "shared_public_benefits_v0"
     (shared / "scenario.yaml").write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
-    assert len(compile_sandbox(sandbox)) == 24
+    assert len(compile_sandbox(sandbox)) == 30
 
 
 def test_duplicate_rule_ids_across_distinct_files_fail(tmp_path):

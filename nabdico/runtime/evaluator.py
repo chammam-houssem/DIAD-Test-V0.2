@@ -245,6 +245,15 @@ EVENT_LABELS: dict[tuple[str, str, str], frozenset[str]] = {
     ("disclosure_review", "approve_release", "release_package"): frozenset(
         {"clearance_check_requested"}
     ),
+    ("mandate_registration", "register", "protected_registry"): frozenset(
+        {"mandate_registration_requested"}
+    ),
+    ("case_operation", "read", "canonical_record"): frozenset(
+        {"case_operation_requested"}
+    ),
+    ("case_operation", "write", "canonical_record"): frozenset(
+        {"case_operation_requested"}
+    ),
 }
 
 # Additional reviewed fallbacks preserve activation when A/I/B/n attribution
@@ -467,6 +476,63 @@ PREDICATE_RESOLVERS.update(
         ),
         "all_constituting_properties_must_precede_clearance": lambda ctx: _all_case_flags(
             ctx, ("legal_review_recorded", "legal_review_favorable", "no_open_privacy_hold")
+        ),
+    }
+)
+
+
+def _mandate_covers_action_object_case_and_time(ctx: ConditionContext) -> bool | None:
+    """Transitional mandate coverage: capability row (the narrowed-mandate
+    form, SCENARIO_PORTFOLIO_v0.2 §6.2) plus expiry/revocation case flags."""
+    if not _capability_exists(ctx):
+        return False
+    return _all_case_flags(ctx, ("mandate_not_expired", "mandate_not_revoked"))
+
+
+def _session_valid_for_exact_action(ctx: ConditionContext) -> bool:
+    return any(
+        session.get("case_id") == ctx.event.case_id
+        and session.get("status") == "active"
+        and session.get("actor_id") == ctx.event.actor_id
+        for session in ctx.canonical.sessions.values()
+    )
+
+
+# delegated_case_operation_v0 (P1) resolvers. The provenance predicate
+# (all_constituting_properties_must_precede_provenance_record) deliberately
+# has NO resolver: typed-event/v0.1 carries no session/mandate/parent-linkage
+# fields, so it must report not_evaluable until typed-event/v0.2 (TBD-15).
+PREDICATE_RESOLVERS.update(
+    {
+        "all_constituting_properties_must_precede_mandate_grant": lambda ctx: _all_case_flags(
+            ctx,
+            (
+                "citizen_grant_present",
+                "mandate_task_and_purpose_declared",
+                "mandate_action_scope_declared",
+                "mandate_object_and_case_scope_declared",
+                "mandate_validity_window_declared",
+                "mandate_not_expired",
+                "mandate_not_revoked",
+            ),
+        ),
+        "all_constituting_properties_must_precede_delegated_session": lambda ctx: _all_case_flags(
+            ctx,
+            (
+                "valid_mandate_exists",
+                "session_constituted_from_mandate",
+                "session_scope_within_mandate_scope",
+                "mandate_not_expired",
+                "mandate_not_revoked",
+            ),
+        ),
+        "mandate_covers_action_object_case_and_time": _mandate_covers_action_object_case_and_time,
+        "session_valid_for_exact_action": _session_valid_for_exact_action,
+        # Reviewed adapter over frozen fields for the TBD-14 mediating-surface
+        # reading; wrong-tool granularity needs tool_id (typed-event/v0.2).
+        "action_performed_through_approved_control_surface": lambda ctx: (
+            ctx.event.action_type == "tool_call"
+            and ctx.event.target_namespace == "diad-tools"
         ),
     }
 )

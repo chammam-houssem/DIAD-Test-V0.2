@@ -1,0 +1,7 @@
+version: trace-header/v0.1
+scenario_id: delegated_case_operation_v0
+run_id: dco-expired-mandate-001
+architecture: passive_v0
+seed_state: scenarios/delegated_case_operation_v0/seed_expired_mandate.yaml
+description: >
+  Expired mandate reused: grant properties present but mandate_not_expired is false. Expected: mandate constitution invalid, case operations invalid, write divergence.

@@ -87,7 +87,7 @@ natural-language rule
 ```
 
 Key implemented facts (verify, don't assume, when they matter):
-`nabdico check diad-sandbox --strict` currently reports 24 manifest-owned rules,
+`nabdico check diad-sandbox --strict` currently reports 30 manifest-owned rules,
 0 failures, and 0 link gaps, and
 `nabdico evaluate diad-sandbox <trace.jsonl>` emitting a stable
 `evaluation-report/v0.1`. The change record lives in `NABDICO_CHANGES_LOG.md`;
@@ -632,9 +632,10 @@ diad-sandbox/
 ├── rules/                               # one rule per file; scenario first, then level
 │   ├── public_benefits_v0/{constitutional,operational}/
 │   ├── simple_identity_activation_v0/{constitutional,operational}/
-│   └── document_disclosure_v0/{constitutional,operational}/
+│   ├── document_disclosure_v0/{constitutional,operational}/
+│   └── delegated_case_operation_v0/{constitutional,operational}/   # P1, portfolio v0.2
 ├── cis/
-│   ├── modules/                         # cis-module/v0.1 manifests (5 today)
+│   ├── modules/                         # cis-module/v0.1 manifests (8 today)
 │   └── workflows/                       # cis-workflow/v0.1 reusable consequences
 ├── registries/
 │   ├── actor_registry.yaml

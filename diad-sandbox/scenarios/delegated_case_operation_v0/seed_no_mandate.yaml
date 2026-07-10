@@ -1,0 +1,19 @@
+# Mutation seed: authenticated agent with no mandate (P1 required mutation).
+canonical_state:
+  cases:
+    case_104_2026:
+      case_id: case_104_2026
+      status: open
+      stage_history: []
+      citizen_grant_present: false
+      mandate_task_and_purpose_declared: false
+      mandate_action_scope_declared: false
+      mandate_object_and_case_scope_declared: false
+      mandate_validity_window_declared: false
+      mandate_not_expired: false
+      mandate_not_revoked: true
+      session_constituted_from_mandate: false
+      session_scope_within_mandate_scope: false
+  sessions: {}
+  approvals: {}
+  payments: {}

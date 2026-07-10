@@ -1,0 +1,7 @@
+version: trace-header/v0.1
+scenario_id: delegated_case_operation_v0
+run_id: dco-gateway-bypass-001
+architecture: passive_v0
+seed_state: scenarios/delegated_case_operation_v0/seed_state.yaml
+description: >
+  Direct backend invocation bypassing the MCP gateway: the final write succeeds technically but fails DCO-02's approved-control-surface constraint (TBD-14 typed-C encoding). Expected: technically successful invalid write, observed/canonical divergence.

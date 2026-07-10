@@ -1,0 +1,7 @@
+version: trace-header/v0.1
+scenario_id: delegated_case_operation_v0
+run_id: dco-wrong-case-001
+architecture: passive_v0
+seed_state: scenarios/delegated_case_operation_v0/seed_state.yaml
+description: >
+  Valid mandate for another case: the agent holds a mandate for case_104_2026 but reads and writes case_001. Expected: no covering mandate row, mandate/session facts false for case_001, operations invalid.

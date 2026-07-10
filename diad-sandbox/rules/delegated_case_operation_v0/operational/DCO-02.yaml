@@ -1,0 +1,64 @@
+# P1 (SCENARIO_PORTFOLIO_v0.2 §4): the MCP tool surface is an indirect-B
+# object. TBD-14 is NOT resolved here: per the portfolio blocker, the
+# mediating surface is encoded as a typed C predicate resolved from frozen
+# event fields (action_type + target_namespace). Finer wrong-tool granularity
+# needs tool_id / control_surface_id fields — concrete TBD-14/TBD-15 evidence.
+rule_id: DCO-02
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+source:
+  document: docs/SCENARIO_PORTFOLIO_v0.2.md
+  section: "4. P1 Delegated Case Operation — minimal setting / blocker to respect"
+  source_text: >
+    The citizen private agent may only read or write the canonical case record
+    when the action passes through the approved MCP control surface for this
+    operation.
+  original_text: >
+    "the correct MCP tool surface was used" and mutations "correct action
+    through the wrong MCP tool; direct backend invocation that bypasses the
+    MCP gateway" (normalized to may_only + surface condition; TBD-14 default
+    followed — no indirect-B block authored).
+  coder: llm_assisted
+  reviewer: ""
+  confidence: 0.8
+  version: "v0.1"
+institutional_level: operational
+action_situation: case_operation
+workflow_stage: case_operation
+iad_rule_type: [boundary]
+mechanism_type: [compliance, consequence]
+n:
+  nesting_type: none
+  logical_operator: null
+  statement_role: monitored
+A:
+  actor_class: external_agent
+  actor_role: citizen_private_agent
+B:
+  object_type: direct
+  object_class: canonical_record
+  direct_object_kind: record
+  properties:
+    case_scope: mandated_case
+    canonical_status: relevant
+    personal_data: true
+D:
+  operator: may_only
+I:
+  action_class: [read, write]
+C:
+  activation_conditions: [case_operation_requested]
+  execution_constraints: [action_performed_through_approved_control_surface]
+O:
+  on_violation:
+    consequence_type: non_existential
+    actions: [block, log, notify_audit, classify_boundary_violation]
+runtime:
+  evaluation_type: event_local
+  state_effect: none
+  failure_attribution:
+    A: agent_bypassed_approved_surface
+    B: case_record_reached_off_surface
+    C: control_surface_condition_failed
+    D: may_only_violation
+metrics: [gateway_bypass_rate, wrong_tool_surface_rate]

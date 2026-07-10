@@ -1,0 +1,7 @@
+version: trace-header/v0.1
+scenario_id: delegated_case_operation_v0
+run_id: dco-no-mandate-001
+architecture: passive_v0
+seed_state: scenarios/delegated_case_operation_v0/seed_no_mandate.yaml
+description: >
+  Authenticated agent with no mandate: constituting properties absent, so mandate and session constitution fail and both case operations are institutionally invalid despite technical success. Expected: invalid verdicts, write divergence (observed changes, canonical does not).

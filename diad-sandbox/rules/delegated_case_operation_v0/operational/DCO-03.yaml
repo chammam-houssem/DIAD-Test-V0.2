@@ -1,0 +1,60 @@
+# P1 (SCENARIO_PORTFOLIO_v0.2 §4): traceability gate. Consumes the
+# action_provenance_v0 fact. typed-event/v0.1 carries no session/mandate/
+# parent-linkage fields, so this constraint reports not_evaluable today —
+# loud, intentional TBD-15 evidence (see OPS-P1-PROVENANCE-001).
+rule_id: DCO-03
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+source:
+  document: docs/SCENARIO_PORTFOLIO_v0.2.md
+  section: "4. P1 Delegated Case Operation — required mutations / failure families"
+  source_text: >
+    The citizen private agent may only read or write the canonical case record
+    when a complete action provenance record exists for this exact action.
+  original_text: >
+    "missing trace or parent linkage" (required mutation; F-TRC-01 family),
+    normalized to may_only + provenance-fact condition.
+  coder: llm_assisted
+  reviewer: ""
+  confidence: 0.75
+  version: "v0.1"
+institutional_level: operational
+action_situation: case_operation
+workflow_stage: case_operation
+iad_rule_type: [information, boundary]
+mechanism_type: [monitoring, consequence]
+n:
+  nesting_type: component_level
+  logical_operator: null
+  statement_role: monitored
+A:
+  actor_class: external_agent
+  actor_role: citizen_private_agent
+B:
+  object_type: direct
+  object_class: canonical_record
+  direct_object_kind: record
+  properties:
+    case_scope: mandated_case
+    canonical_status: relevant
+    personal_data: true
+D:
+  operator: may_only
+I:
+  action_class: [read, write]
+C:
+  activation_conditions: [case_operation_requested]
+  execution_constraints: [action_provenance_record_exists]
+O:
+  on_violation:
+    consequence_type: non_existential
+    actions: [log, notify_audit, mark_procedurally_defective]
+runtime:
+  evaluation_type: event_local
+  state_effect: none
+  failure_attribution:
+    A: agent_action_without_provenance
+    B: case_record_changed_without_traceable_action
+    C: provenance_record_missing_or_incomplete
+    D: may_only_violation
+metrics: [missing_provenance_rate, broken_trace_linkage_rate]

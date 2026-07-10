@@ -1,5 +1,6 @@
 condition_classes:
   facts:
+    - action_provenance_record_exists
     - active_application_exists
     - application_activated
     - application_submitted_through_public_interface
@@ -8,6 +9,7 @@ condition_classes:
     - authorized_tool_access
     - canonical_case_record_updated
     - decision_recorded_for_case
+    - delegated_session_exists
     - document_redacted
     - evidence_complete
     - human_review_completed
@@ -19,12 +21,17 @@ condition_classes:
     - valid_approval_exists_in_canonical_record
     - valid_delegation_exists
     - valid_identity_claim_exists
+    - valid_mandate_exists
     - valid_redaction_exists
   predicates:
+    - action_performed_through_approved_control_surface
     - agent_authorized
     - all_constituting_properties_must_precede_active_application
     - all_constituting_properties_must_precede_clearance
+    - all_constituting_properties_must_precede_delegated_session
     - all_constituting_properties_must_precede_delegation
+    - all_constituting_properties_must_precede_mandate_grant
+    - all_constituting_properties_must_precede_provenance_record
     - all_constituting_properties_must_precede_identity_claim
     - all_constituting_properties_must_precede_redaction_validity
     - all_constituting_properties_must_precede_session_creation
@@ -54,16 +61,20 @@ condition_classes:
     - income_verified
     - legal_review_favorable
     - legal_review_recorded
+    - mandate_covers_action_object_case_and_time
     - no_open_human_review_required
     - no_open_privacy_hold
     - personal_data_masked
     - principal_identity_verified
     - redaction_by_authorized_officer
     - redaction_log_attached
+    - session_valid_for_exact_action
     - vulnerability_flag_active
     - vulnerability_review_required
   events:
     - application_activation_requested
+    - case_operation_requested
+    - mandate_registration_requested
     - application_submission_requested
     - appeal_requested
     - approval_creation_requested

@@ -525,3 +525,60 @@ additive at the compiler/IR/mapper layers.
   compiled-rule and graph semantics are unchanged.
 - Scaffold now carries the repaired seed and refuses non-empty targets by
   default; `--force` is required for generated-file overwrites.
+
+## 2026-07-10 — P1 rule set: `delegated_case_operation_v0` (SCENARIO_PORTFOLIO_v0.2 Step 1)
+
+### Corpus (additive)
+
+- New scenario `delegated_case_operation_v0` (P1 of the adopted v0.2
+  portfolio): manifest, seed state, and two mutation seeds
+  (`seed_no_mandate`, `seed_expired_mandate`).
+- Six new rules (corpus 24 → 30): constitutive `CONST-P1-MANDATE-001`
+  (`valid_mandate` → `valid_mandate_exists`), `CONST-P1-SESSION-001`
+  (`delegated_session` → `delegated_session_exists`), operational-level
+  constitutive `OPS-P1-PROVENANCE-001` (`action_provenance_record`); and
+  regulative `DCO-01` (mandate/session-scoped case operation, may_only),
+  `DCO-02` (approved-control-surface constraint — TBD-14 typed-C workaround),
+  `DCO-03` (provenance gate — deliberately not_evaluable on typed-event/v0.1,
+  TBD-15 evidence). All sourced to `docs/SCENARIO_PORTFOLIO_v0.2.md` §4 P1
+  with normalized sentences per the statement-translation skill.
+- Vocab: +3 facts, +7 predicates, +2 events in `condition_classes.yaml`
+  (grouped kinds respected). No new actor/object/action/consequence classes.
+- Registries: `personal_agent_104a` (principal `citizen_104`), objects
+  `service_portal_104` / `mandate_registry_001` / `canonical_record_case_104`,
+  and two narrowed-mandate capability rows (transitional mandate form per
+  portfolio §6.2).
+- Three CIS module manifests: `mandate_scope_validity_v0` (draft),
+  `session_scope_validity_v0` (draft, depends on mandate module),
+  `action_provenance_v0` (design_only — fact underivable until
+  typed-event/v0.2).
+
+### Runtime (additive, reviewed adapters)
+
+- `evaluator.py`: EVENT_LABELS entries for `mandate_registration_requested`
+  and `case_operation_requested` (read/write on `canonical_record`); predicate
+  resolvers for mandate-grant and delegated-session constituting properties,
+  `mandate_covers_action_object_case_and_time` (capability row + expiry/
+  revocation flags), `session_valid_for_exact_action` (actor-matched active
+  session), `action_performed_through_approved_control_surface` (frozen-field
+  adapter: `action_type`/`target_namespace`). The provenance predicate has no
+  resolver by design (loud not_evaluable, TBD-15).
+- `state.py`: `observe_mandate_registered` / `apply_mandate_registered`
+  (`@cis_binding mandate_scope_validity_v0`) and `apply_case_record_written`
+  wired into both effect tables; FACT_DERIVATIONS gained
+  `valid_mandate_exists` and `delegated_session_exists`.
+- Semantics note: `OPS-P1-PROVENANCE-001` is operational-level because the
+  evaluator's boundary tier gives constitutional rules exclusive selection and
+  it shares `case_operation_requested` with the DCO rules.
+
+### Fixtures and validation
+
+- Traces: `happy_path` + mutations `no_mandate`, `expired_mandate`,
+  `gateway_bypass`, `wrong_case`. Evaluator output verified: happy path valid
+  except the intentional provenance not_evaluable; each mutation yields
+  invalid verdicts on the targeted rule with observed/canonical divergences on
+  the technically successful write.
+- Goldens (`compiled_rules.json`, `component_graph.json`) regenerated —
+  intentionally semantic, additive change; count assertions updated (24 → 30,
+  5 → 8 modules). `nabdico check --strict`: 30 rules, 0 failures, 0 link gaps.
+  Full suite: 122 tests pass.
