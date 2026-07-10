@@ -2,8 +2,10 @@
 
 **Created:** 2026-07-10 · **Source:** *PRC Specification — Python Requirements
 and Compilation for the DIAD Institutional Trace Compiler*, v0.1, 7 July 2026
-(implementation-facing draft, OTel edition). **Companion:**
-[`Plan_conceptual.md`](Plan_conceptual.md). **Governing manual:** `agent.md`.
+(implementation-facing draft, OTel edition). **Companions:**
+[`Plan_conceptual.md`](Plan_conceptual.md) and
+[`DIAD_PROOF_OBLIGATIONS_AND_SCENARIO_REQUIREMENTS_REGISTER_v0.1.md`](DIAD_PROOF_OBLIGATIONS_AND_SCENARIO_REQUIREMENTS_REGISTER_v0.1.md).
+**Governing manual:** `agent.md`.
 
 > **How to use this document (binding on the orchestrator agent).**
 > Same convention as `Plan_conceptual.md`: tick a checkbox only when the item is
@@ -36,6 +38,10 @@ Identity validation → delegation → service request → tool access → denia
 logging → human escalation. One slice proves the architecture: it contains
 actors, roles, state, evidence, policy preconditions, consequences, control
 decisions, and metrics.
+
+This slice is an implementation/runtime fixture, not a decision about the
+research scenario portfolio. Scenario selection follows the proof-property
+coverage gate in the companion register.
 
 ### The compilation layers
 
@@ -102,6 +108,20 @@ implements substantial overlapping functionality inside `nabdico/`
   or evolve `nabdico/runtime/` toward the PRC contracts. Do not silently
   resolve; surface trade-offs (portability + spec fidelity vs. duplication of
   evaluator/state logic) before committing code.
+
+### Proof-obligation gate before event/package implementation
+
+- [x] Create a single operational bridge from claims to failures, evidence,
+  evaluator behavior, architecture interventions, metrics, and scenario
+  relevance. — ✔ 2026-07-10: adopted the Proof Obligations and Scenario
+  Requirements Register v0.1 with stable `CAP/CLM/PO/F/EF/CIS-R/EB/AR/CMP/MET/SR`
+  identifiers and bounded evidence statuses.
+- [ ] Map every in-scope failure/proof obligation to required/conditional event
+  fields and adapter conformance behavior before accepting the
+  `typed-event/v0.2` schema (`PO-OPEN-02`, `PO-OPEN-04`).
+- [ ] Choose the executable experimental-manifest schema and owning package
+  only after the packaging decision; preserve the register's `SR-01`–`SR-14`
+  requirements regardless of package location (`PO-OPEN-06`).
 
 ---
 
@@ -505,8 +525,11 @@ One replayable event trace → state, facts, evaluations, findings, metrics.
 
 - [ ] **1.** Package skeleton, `pyproject.toml`, README, `schemas/`.
   *Accept:* pytest runs; package imports cleanly.
-- [ ] **2.** `DiadEvent` model + JSON schema.
-  *Accept:* invalid events rejected; valid seed events pass.
+- [ ] **2.** `DiadEvent`/`typed-event/v0.2` model + JSON schema derived from
+  the proof-obligation register.
+  *Accept:* invalid events rejected; valid seed events pass; every required
+  field maps to a `PO/F/EB` need; conditional cardinality and v0.1 migration are
+  tested; source-to-DIAD losses remain explicit.
 - [ ] **3.** Append-only `EventStore`.
   *Accept:* `events_diad.jsonl` written, read, ordered, replayed.
 - [ ] **4.** `CanonicalState` + identity/delegation reducers.

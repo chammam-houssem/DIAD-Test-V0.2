@@ -225,3 +225,47 @@ anything after 2026-06-28.
 - Also recorded in `NABDICO_CHANGES_LOG.md` (2026-07-10 manual-rebase entry)
   because this pass closes divergences that ledger had tracked open since
   2026-07-02/03.
+
+## 2026-07-10 - Proof obligations and scenario requirements gate adopted
+
+- Read `agent.md`, both living plan ledgers, the user-supplied
+  `DIAD_Stepped_Plan_v0.2 (2).md`, and the current event, architecture,
+  scenario, and CIS examples before defining new requirements.
+- Added
+  `docs/DIAD_PROOF_OBLIGATIONS_AND_SCENARIO_REQUIREMENTS_REGISTER_v0.1.md` as
+  the operational bridge from DIAD claims to experiments. It contains four
+  linked components with stable identifiers: capability/claim/proof
+  obligations; a normalized agent and institutional failure taxonomy; the
+  failure-to-event/CIS/state/evaluator evidence matrix; and architecture,
+  comparison, metric, manifest, and scenario-class contracts.
+- Kept current evidence bounded: compiler and current action-evaluation
+  mechanisms are recorded as demonstrated; general temporal/process validity,
+  scoped CIS invalidation, recovery, source-protocol conformance, controlled
+  architecture comparisons, cross-domain reuse, and population validity remain
+  partial or specified rather than claimed complete.
+- Preserved step 3 as `typed-event/v0.2`, but made its acceptance depend on a
+  row-by-row derivation from failure/proof obligations, field cardinality,
+  migration, and native/OTel/MCP conformance fixtures. No event schema or
+  runtime behavior changed in this pass.
+- Deferred the final scenario portfolio. The production-change, oxygen, and
+  co-scientist concepts are now explicitly candidates pending a proof-property
+  coverage review; criteria distinguish compiler fixtures, runtime tests,
+  benchmarks, and research-grade experiments.
+- Updated `docs/Plan_conceptual.md` and `docs/Plan_technical.md` with the new
+  gate and dated progress notes. Updated `agent.md` with TBD-17 through TBD-21
+  and made the register the fifth mandatory living record.
+- Open items were not silently resolved: indirect-B semantics, the final v0.2
+  event contract, package ownership, adapter conformance mappings, CIS
+  invalidation/recovery, executable manifest schema, architecture-distinction
+  criteria, population thresholds, composite metrics, and scenario selection
+  remain explicit in `PO-OPEN-01` through `PO-OPEN-10`.
+- Validation for this documentation-only pass: Markdown structure/link and
+  identifier-reference review; `git diff --check` clean; strict nABDICO check
+  **27 rules, 0 failures, 0 link gaps**. Full pytest collected 112 tests:
+  **103 passed, 9 failed** on pre-existing legacy-layout/compatibility drift
+  (three tracked root-level rules coexist with the scenario-scoped corpus;
+  stale 24/3-rule counts and golden; removed `inspect`; moved
+  `scripts/validate_rules.py`). This is recorded rather than repaired here as
+  `PO-OPEN-11` because no code/rule/test compatibility policy was authorized.
+  `NABDICO_CHANGES_LOG.md` was intentionally not changed because no `nabdico/`
+  core, rules, vocabulary, or registries were touched.

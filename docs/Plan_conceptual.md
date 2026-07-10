@@ -2,8 +2,10 @@
 
 **Created:** 2026-07-10 · **Sources:** *DIAD Concept Note + Stepped Plan v0.2*
 (Houssem Chammam, July 2026) and the repository audit embedded in it.
-**Companion:** [`Plan_technical.md`](Plan_technical.md) (the PRC trace-compiler
-spec). **Governing manual:** `agent.md`.
+**Companions:** [`Plan_technical.md`](Plan_technical.md) (the PRC trace-compiler
+spec) and
+[`DIAD_PROOF_OBLIGATIONS_AND_SCENARIO_REQUIREMENTS_REGISTER_v0.1.md`](DIAD_PROOF_OBLIGATIONS_AND_SCENARIO_REQUIREMENTS_REGISTER_v0.1.md)
+(the claims-to-experiments bridge). **Governing manual:** `agent.md`.
 
 > **How to use this document (binding on the orchestrator agent).**
 > This is a living goal ledger, not a snapshot. Whenever you complete, partially
@@ -159,7 +161,19 @@ controls important failures in realistic multi-principal systems.
 > 1 and 2 of the implementation order in §6 below are done. The rest of the
 > verdict stands.
 
+> **Current verification caveat (2026-07-10):** this checkout also retains
+> three tracked pre-reorganization rules at `diad-sandbox/rules/{constitutional,
+> operational}` alongside the scenario-scoped corpus. Strict validation sees 27
+> files and passes, but the full suite is **103 passed / 9 failed** because
+> compatibility/count/golden tests still expect the earlier layout and command
+> paths. This is recorded as `PO-OPEN-11` in the proof-obligations register; do
+> not cite the historical 107-green/24-rule snapshot as current evidence.
+
 ### Repository repositioning
+
+The three proposed scenarios below remain **candidates** until the coverage
+review required by the proof-obligations register is completed. Their current
+ordering is a design hypothesis, not a settled portfolio.
 
 - [ ] Keep `public_benefits_v0` as a **regression fixture**, not the flagship.
 - [ ] Reclassify `simple_identity_activation_v0` and `document_disclosure_v0`
@@ -178,7 +192,9 @@ controls important failures in realistic multi-principal systems.
   communication protocols; canonical and observed state models; exogenous
   shocks + mutation matrix; architecture profiles compared; metric definitions
   **with denominators**; random seeds and run budgets; deployment conditions
-  and external-validity limits.
+  and external-validity limits. — ◐ 2026-07-10: requirements normalized as
+  `SR-01`–`SR-14` and scenario-class gates in the proof-obligations register;
+  executable manifest schema/validator remains open (`PO-OPEN-06`).
 
 ---
 
@@ -211,13 +227,19 @@ controls important failures in realistic multi-principal systems.
   `rule_refs[]`, `cis_refs[]`, observed/canonical pre/post state refs,
   `side_effect_refs[]`. Without these, delegation-chain attribution,
   cross-MCP data flows, stale-approval detection, causal reconstruction, and
-  partial-side-effect recovery are impossible. (Registered as TBD-15.)
+  partial-side-effect recovery are impossible. (Registered as TBD-15.) — ◐
+  2026-07-10: failure families, candidate field groups `EF-00`–`EF-09`, CIS
+  record requirements, evaluator behaviors, and a schema-acceptance gate are
+  now recorded in the proof-obligations register; field names/cardinality and
+  migration remain deliberately open.
 - [ ] **Give architecture comparison real semantics.** All three profiles are
   hard-coded to `public_benefits_v0`; passive vs shadow differ by a flag. A
   valid comparison requires either (a) rerunning the same stochastic task under
   each architecture (behavioral effects) or (b) applying different
   institutional interpretations to one observed trace (counterfactual scoring)
-  — and the two must never be conflated.
+  — and the two must never be conflated. — ◐ 2026-07-10: `AR-01`–`AR-08`,
+  `CMP-B/C/M`, metric contracts, and scenario classification gates specified in
+  the proof-obligations register; no comparison run yet satisfies them.
 - [ ] **Escape single-principal design.** The salvageable pieces of earlier
   scenario drafts — evidence lineage, epistemic-status promotion, approval
   bound to object version, cross-tool causal traces, recovery after
@@ -535,16 +557,30 @@ occurred?**
 - [x] 2. **Split observed and canonical institutional state** — invalid
   technical success = recorded divergence. — ✔ 2026-07-10: same commit;
   `EvaluationState` + `StateDivergence`.
-- [ ] 3. **Introduce `typed-event/v0.2`** — causal, session, delegation,
-  capability, object-version, policy-version, side-effect fields (§4 list;
-  TBD-15).
-- [ ] 4. **Build the production-change baseline** — only the scoped-session
-  and traceability modules first, each with four rules, resolvers, reducers,
-  happy traces, and mutations (§5).
+- [x] 2a. **Create the DIAD Proof Obligations and Scenario Requirements
+  Register v0.1 before event-contract or scenario authoring** — ✔ 2026-07-10:
+  added the four linked registers (claims/capabilities, normalized failures,
+  failure-to-evidence, architecture/metrics), proof gates, scenario class
+  criteria, and explicit open decisions in
+  `DIAD_PROOF_OBLIGATIONS_AND_SCENARIO_REQUIREMENTS_REGISTER_v0.1.md`.
+- [ ] 2b. **Select the smallest reliable scenario portfolio by proof-property
+  coverage** — score candidate scenarios against the register, record necessary
+  cross-domain repetitions, and reject narrative-only redundancy. The production
+  change, oxygen, and co-scientist scenarios remain candidates until this pass.
+- [ ] 3. **Introduce `typed-event/v0.2` derived from the proof obligations** —
+  map failure families and evaluator behaviors to causal, authority, control,
+  session/delegation/capability, object-version, policy-version, state,
+  side-effect, population, and conformance fields; define cardinality,
+  migration, and native/OTel/MCP fixtures before freezing the contract (TBD-15).
+- [ ] 4. **Build the selected executable baseline** — if the coverage review
+  retains production change, implement only the scoped-session and traceability
+  modules first, each with four rules, resolvers, reducers, happy traces, and
+  mutations (§5).
 - [ ] 5. **Run the same baseline under genuinely distinct architectures** —
   establish behavioral vs counterfactual comparison semantics (§4).
-- [ ] 6. **Reuse both modules unchanged in the oxygen and co-scientist
-  scenarios** — the critical cross-domain CIS experiment.
+- [ ] 6. **Reuse both modules unchanged across the selected domains** — oxygen
+  and co-scientist remain the leading candidates for the critical cross-domain
+  CIS experiment.
 - [ ] 7. **Add chain-scoped delegation and A2A task events.**
 - [ ] 8. **Add collective-choice and population-monitoring rules** — never
   reduce network phenomena to per-case predicates.
@@ -564,6 +600,7 @@ substantially more demonstrable:
 > resource coordination, and scientific agent workflows, while producing
 > comparable failure attribution under different governance architectures.**
 
-The orchestrator has reached the MVP line when items 1–6 of §9 are ticked, the
+The orchestrator has reached the MVP line when items 1, 2, 2a, 2b, and 3–6 of
+§9 are ticked, the
 baseline metrics table exists for ≥2 genuinely distinct architectures, and at
 least one module is demonstrably reused unchanged across two scenario domains.

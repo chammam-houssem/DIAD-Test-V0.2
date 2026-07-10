@@ -87,12 +87,16 @@ natural-language rule
 ```
 
 Key implemented facts (verify, don't assume, when they matter):
-`python -m pytest -q` (107 tests), `nabdico check diad-sandbox --strict`
-(24 rules, 0 failures, 0 link gaps), and
+`nabdico check diad-sandbox --strict` currently reports 27 tracked rule files,
+0 failures, and 0 link gaps, and
 `nabdico evaluate diad-sandbox <trace.jsonl>` emitting a stable
 `evaluation-report/v0.1`. The change record lives in `NABDICO_CHANGES_LOG.md`;
 the runtime architecture is documented in `docs/nABDICO_State_Phase3.md` (§20
-for what shipped).
+for what shipped). The current full suite is not green: 112 tests collect, 103
+pass, and 9 fail on legacy-root-rule counts/goldens and removed/moved
+compatibility commands; this pre-existing verification gap is `PO-OPEN-11` in
+the Proof Obligations Register. Do not cite the historical 107-test/24-rule
+snapshot as current evidence.
 
 Metrics are generated *from the grammar of the system*, not bolted on top. Every
 metric must trace back to a rule, rule class, or failure class.
@@ -806,6 +810,11 @@ task forces the question, surface it rather than guessing.
 | TBD-14 | **Indirect-B semantics:** agent/role target (this manual's reading), mediating technical surface (Concept Note v0.2 reading), or both — and what schema? | No indirect rule may be authored; use C constraints + event `target_actor_*` fields; see §5.2. |
 | TBD-15 | Adopt `typed-event/v0.2` (causal/session/delegation/capability/version/hash fields)? | v0.1 remains frozen; v0.2 field list captured in `docs/Plan_conceptual.md` §4. Version-bump-with-migration when adopted. |
 | TBD-16 | PRC trace compiler: new `diad_trace_compiler/` package or evolve `nabdico/runtime/`? | Undecided; reconciliation table in `docs/Plan_technical.md` §2. Surface trade-offs before committing code. |
+| TBD-17 | What is the normative conformance contract for native, OpenTelemetry, MCP, and A2A records? | Mapping modes and paired-fixture requirements are specified in the Proof Obligations Register; field-level mappings remain open and unresolved values must stay loud. |
+| TBD-18 | How do CIS dependency invalidation, retroactivity, replacement, and recovery propagate? | Append status intervals; do not rewrite history or claim downstream propagation until a versioned policy and tests exist. |
+| TBD-19 | What makes two architectures genuinely distinct, and what statistical design validates a behavioral comparison? | Use `AR-*` and `CMP-B`; current profiles are not accepted as a demonstrated behavioral comparison. |
+| TBD-20 | What executable schema/package owns the full experimental manifest? | `SR-01`–`SR-14` are required, but implementation waits on TBD-16. |
+| TBD-21 | What is the smallest reliable scenario portfolio? | Do not select by narrative appeal; score candidates against proof-property coverage after the Proof Obligations Register, then record inclusions/rejections. |
 
 **Anti–rule-explosion rule:** never try to enumerate every invalid action. Define
 actor classes, object classes, action classes, default-validity rules, capability
@@ -842,7 +851,7 @@ IG requirement.
 
 ## 12. Logging, plans, and the MVP line (mandatory, every pass)
 
-You maintain four living records. **Every working pass ends by updating the
+You maintain five living records. **Every working pass ends by updating the
 ones it touched — no exceptions.** Work that is not logged and not reflected in
 the plan checklists does not count as done.
 
@@ -852,6 +861,7 @@ the plan checklists does not count as done.
 | `ACTION_LOG.md` | Dated entry per working session: what was done, what was verified, what was left open | End of each session |
 | `docs/Plan_conceptual.md` | Tick goal checkboxes with dated notes (`✔` done / `◐` partial / `✗` rejected + one-line evidence) for thesis-level goals, scenarios, semantic gaps, the implementation order | Whenever an item moves |
 | `docs/Plan_technical.md` | Same convention for the PRC build steps, definition-of-done, and packaging decision | Whenever an item moves |
+| `docs/DIAD_PROOF_OBLIGATIONS_AND_SCENARIO_REQUIREMENTS_REGISTER_v0.1.md` | Stable claims, failures, evidence requirements, architecture/metric contracts, scenario gates, and unresolved proof decisions | Before event-contract/scenario design; whenever evidence or a proof requirement changes |
 
 Checkbox discipline (identical in both plan docs):
 
@@ -874,9 +884,9 @@ demonstrates that *the same typed institutional modules for scoped authority
 and causal traceability can be reused across software operations,
 cross-organizational resource coordination, and scientific agent workflows,
 while producing comparable failure attribution under different governance
-architectures.* Concretely: implementation-order items 1–6 ticked, baseline
-metrics for ≥2 genuinely distinct architectures, and ≥1 CIS module reused
-unchanged across two scenario domains. Orient every pass toward that line;
+architectures.* Concretely: implementation-order items 1, 2, 2a, 2b, and 3–6
+ticked, baseline metrics for ≥2 genuinely distinct architectures, and ≥1 CIS
+module reused unchanged across two scenario domains. Orient every pass toward that line;
 when a requested task pulls away from it, do the task, then note the divergence
 in `ACTION_LOG.md`.
 
