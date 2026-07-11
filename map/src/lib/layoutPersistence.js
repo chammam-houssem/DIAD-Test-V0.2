@@ -1,4 +1,6 @@
-const PREFIX = "diad-nested-layout-v2";
+// v3: horizontal (left-to-right) statement layout. Bumped so saved positions
+// from the earlier top-down layout don't pin chips into the old vertical order.
+const PREFIX = "diad-nested-layout-v3";
 
 export function layoutStorageKey(layoutKey) {
   return `${PREFIX}:${layoutKey || "__full__"}`;

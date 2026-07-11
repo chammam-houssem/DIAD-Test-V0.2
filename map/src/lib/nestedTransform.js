@@ -11,7 +11,7 @@
 // components in the same role stack vertically within that column. Statements
 // are stacked top-to-bottom in workflow order.
 const LANE_TOP = 60;
-const ROW_GAP = 62;
+const ROW_GAP = 84;
 const COL_W = 214;
 const CHIP_W = 190;
 const PAD_L = 22;
@@ -105,7 +105,9 @@ function displayKind(component) {
 
 function objectKind(component) {
   const kind = component.data?.properties?.direct_object_kind;
-  return kind ? pretty(kind) : "Type not declared";
+  // Only badge a declared kind; an undeclared one is left off the chip (the
+  // dossier still reports it) so the chip stays a single clean line.
+  return kind ? pretty(kind) : null;
 }
 
 // Order statements by the compiled workflow chain (event_activation edges)
