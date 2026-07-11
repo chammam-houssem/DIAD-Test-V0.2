@@ -372,3 +372,37 @@ anything after 2026-06-28.
   revocation-latency mutations need session/mandate ids on events
   (typed-event/v0.2); `cis_imports` manifest support (capability gap 1) is the
   gate before P2 authoring.
+
+## 2026-07-11 — OTel GenAI semantic-conventions integration plan
+
+- Analyzed `open-telemetry/semantic-conventions-genai` (fetched 2026-07-11)
+  against `docs/Plan_conceptual.md`, `docs/Plan_technical.md`, and
+  `docs/DIAD_OTEL_INTEGRATION_PATHWAY.md`: confirmed agent/workflow/tool span
+  operations, MCP client/server conventions with `params._meta` propagation,
+  inference/evaluation events, duration+token metrics, and the 30+-library
+  mock-server compliance harness; everything Development status, no tagged
+  release (pin-and-manifest required).
+- Authored `docs/OTEL_Semantic_Plan.md` v0.1: repo-verified gap analysis,
+  six adopted decisions (D-1–D-6), explicit open decisions (TBD-14 dual
+  indirect-object hedge, TBD-16 `nabdico/telemetry/` recommendation pending
+  user confirmation), and an eleven-item checkbox work plan (WP-1
+  specification lock → WP-11 deferred live pipeline) cross-referenced to
+  PO-OPEN-02/04 and P1 graduation.
+- Annotated the master ledgers with dated ◐ notes: Plan_conceptual §2 item 1
+  (TBD-14), §4 typed-event item, §9 item 3; Plan_technical companions header,
+  TBD-16 packaging item, §2 proof-obligation gate, §9 OTel-first section.
+- Docs-only pass: no `nabdico/` core, rules, vocab, or registries touched, so
+  `NABDICO_CHANGES_LOG.md` unchanged. TBD-14/15/16 remain open — surfaced,
+  not resolved.
+
+## 2026-07-11 — OTel harmonization opportunities register
+
+- Added `docs/harmonization_opportunities_OTEL.md`: a working register of
+  existing DIAD/nABDICO concepts that overlap with OTel GenAI/MCP semantics.
+  It classifies mappings as adopt, reframe, retain, or defer; proposes only
+  candidate v0.2 naming improvements; and explicitly preserves institutional
+  grammar, authority, CIS, verdict, and canonical-state semantics as
+  DIAD-owned.
+- Docs-only pass: no `nabdico/` core, rules, vocab, registries, or runtime
+  contract changed. The document keeps TBD-14/15/16 and PO-OPEN-01 through
+  PO-OPEN-04 open.

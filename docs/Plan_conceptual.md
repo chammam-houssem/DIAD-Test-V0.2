@@ -5,7 +5,8 @@
 **Companions:** [`Plan_technical.md`](Plan_technical.md) (the PRC trace-compiler
 spec) and
 [`DIAD_PROOF_OBLIGATIONS_AND_SCENARIO_REQUIREMENTS_REGISTER_v0.1.md`](DIAD_PROOF_OBLIGATIONS_AND_SCENARIO_REQUIREMENTS_REGISTER_v0.1.md)
-(the claims-to-experiments bridge). **Governing manual:** `agent.md`.
+(the claims-to-experiments bridge) and [`OTEL_Semantic_Plan.md`](OTEL_Semantic_Plan.md)
+(the OpenTelemetry GenAI/MCP integration work plan). **Governing manual:** `agent.md`.
 
 > **How to use this document (binding on the orchestrator agent).**
 > This is a living goal ledger, not a snapshot. Whenever you complete, partially
@@ -91,7 +92,12 @@ These sharpen (not replace) the grammar in `agent.md` §2–§5.
    validates only the flat direct fields and its manual reading of indirect is
    "agent/role target" — this divergence is registered as **TBD-14** in
    `agent.md` §10 and must be settled before the baseline scenario (which needs
-   MCP tool surfaces as indirect objects).
+   MCP tool surfaces as indirect objects). — ◐ 2026-07-11: the upstream OTel
+   MCP conventions (`mcp.*`, `gen_ai.tool.*`) make the *mediating surface*
+   concretely representable, strengthening the concept-note reading;
+   `docs/OTEL_Semantic_Plan.md` §4.2 adopts the interim hedge of carrying both
+   `mediating_surface` and `recipient` indirect-object fields in
+   `typed-event/v0.2` until TBD-14 is decided by the user (surfaced at WP-2).
 2. **Conditions carry time and state.** C is not only when/where: execution
    conditions (`transfer_amount > 300`), state conditions
    (`human_review_required.CIS exists`), temporal conditions (`within 30s after
@@ -240,7 +246,13 @@ ordering is a design hypothesis, not a settled portfolio.
   2026-07-10: failure families, candidate field groups `EF-00`–`EF-09`, CIS
   record requirements, evaluator behaviors, and a schema-acceptance gate are
   now recorded in the proof-obligations register; field names/cardinality and
-  migration remain deliberately open.
+  migration remain deliberately open. — ◐ 2026-07-11: OTel integration analysis
+  (`docs/OTEL_Semantic_Plan.md` §3) confirms upstream GenAI/MCP conventions
+  natively supply the causal/correlation fields (`trace_id`/`span_id`/parent,
+  `mcp.session.id`, `gen_ai.tool.call.id`, `gen_ai.conversation.id`); v0.2
+  should adopt those semantics and add only DIAD-owned fields (mandate/
+  delegation/capability/policy/rule/CIS/state refs). Drafting is WP-2 of that
+  plan; TBD-15 stays open until the schema is accepted.
 - [ ] **Give architecture comparison real semantics.** All three profiles are
   hard-coded to `public_benefits_v0`; passive vs shadow differ by a flag. A
   valid comparison requires either (a) rerunning the same stochastic task under
@@ -596,6 +608,12 @@ occurred?**
   session/delegation/capability, object-version, policy-version, state,
   side-effect, population, and conformance fields; define cardinality,
   migration, and native/OTel/MCP fixtures before freezing the contract (TBD-15).
+  — ◐ 2026-07-11: execution path now specified as WP-1→WP-3 of
+  `docs/OTEL_Semantic_Plan.md` (pin upstream GenAI/MCP conventions commit,
+  draft the v0.2 envelope on OTLP correlation + evidence provenance per
+  `DIAD_OTEL_INTEGRATION_PATHWAY.md` §6.2 with the dual indirect-object hedge
+  for TBD-14, author eight OTLP-JSON fixtures). Schema acceptance still gated
+  on `PO-OPEN-02`/`PO-OPEN-04` and user sign-off.
 - [ ] 4. **Build the selected executable baseline** — if the coverage review
   retains production change, implement only the scoped-session and traceability
   modules first, each with four rules, resolvers, reducers, happy traces, and

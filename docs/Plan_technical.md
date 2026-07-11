@@ -4,7 +4,9 @@
 and Compilation for the DIAD Institutional Trace Compiler*, v0.1, 7 July 2026
 (implementation-facing draft, OTel edition). **Companions:**
 [`Plan_conceptual.md`](Plan_conceptual.md) and
-[`DIAD_PROOF_OBLIGATIONS_AND_SCENARIO_REQUIREMENTS_REGISTER_v0.1.md`](DIAD_PROOF_OBLIGATIONS_AND_SCENARIO_REQUIREMENTS_REGISTER_v0.1.md).
+[`DIAD_PROOF_OBLIGATIONS_AND_SCENARIO_REQUIREMENTS_REGISTER_v0.1.md`](DIAD_PROOF_OBLIGATIONS_AND_SCENARIO_REQUIREMENTS_REGISTER_v0.1.md),
+and [`OTEL_Semantic_Plan.md`](OTEL_Semantic_Plan.md) (the OpenTelemetry
+GenAI/MCP integration work plan operationalizing §9's OTel-first requirement).
 **Governing manual:** `agent.md`.
 
 > **How to use this document (binding on the orchestrator agent).**
@@ -107,7 +109,13 @@ implements substantial overlapping functionality inside `nabdico/`
   §10): implement `diad_trace_compiler/` as a fresh package per the PRC spec,
   or evolve `nabdico/runtime/` toward the PRC contracts. Do not silently
   resolve; surface trade-offs (portability + spec fidelity vs. duplication of
-  evaluator/state logic) before committing code.
+  evaluator/state logic) before committing code. — ◐ 2026-07-11:
+  `docs/OTEL_Semantic_Plan.md` §4.2 records a **recommendation** to evolve
+  `nabdico/` via a new `nabdico/telemetry/` subpackage (per
+  `DIAD_OTEL_INTEGRATION_PATHWAY.md` §7: evaluator, two-tier state, obligation
+  tracker, and CLI already live there; the adapter layer depends on the
+  typed-event schema, never the reverse). TBD-16 remains open pending user
+  confirmation; adapter implementation (WP-4) is blocked on it.
 
 ### Proof-obligation gate before event/package implementation
 
@@ -118,7 +126,12 @@ implements substantial overlapping functionality inside `nabdico/`
   identifiers and bounded evidence statuses.
 - [ ] Map every in-scope failure/proof obligation to required/conditional event
   fields and adapter conformance behavior before accepting the
-  `typed-event/v0.2` schema (`PO-OPEN-02`, `PO-OPEN-04`).
+  `typed-event/v0.2` schema (`PO-OPEN-02`, `PO-OPEN-04`). — ◐ 2026-07-11:
+  execution path defined as WP-1/WP-2 of `docs/OTEL_Semantic_Plan.md`
+  (pin upstream conventions commit + compatibility manifest, then draft the
+  v0.2 envelope with per-field `PO/F/EB` mapping and v0.1 migration); the
+  upstream repo analysis (same doc §2) confirms which correlation/evidence
+  fields arrive natively from OTel GenAI/MCP telemetry.
 - [ ] Choose the executable experimental-manifest schema and owning package
   only after the packaging decision; preserve the register's `SR-01`–`SR-14`
   requirements regardless of package location (`PO-OPEN-06`).
@@ -484,6 +497,12 @@ basis, confidence) → HumanReviewAdapter → *defer free-form transcript parsin
 until deterministic traces work*.
 
 ### OTel-first requirement
+
+> ◐ 2026-07-11: this section is now operationalized by
+> `docs/OTEL_Semantic_Plan.md` (WP-1–WP-11), grounded in a verified analysis of
+> `open-telemetry/semantic-conventions-genai` (agent/workflow/tool/MCP spans,
+> events, metrics, and the reusable mock-server compliance harness — all
+> Development status, no tagged release, hence pin-and-manifest discipline).
 
 Existing agent-runtime telemetry first; DIAD-specific instrumentation second.
 Pipeline: runtime emits OTel spans/events (OTLP, local JSON export, or backend
