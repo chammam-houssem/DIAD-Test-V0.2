@@ -9,7 +9,7 @@ export function StatementContainerNode({ data }) {
   const { rule_id, statement_type, workflow_stage, deontic, institutional_level, component_count } = data;
   return (
     <div className={`nested-statement nested-statement--${statement_type}`}>
-      <NodeResizeControl minWidth={720} minHeight={180} className="nested-resize" />
+      <NodeResizeControl minWidth={420} minHeight={120} className="nested-resize" />
       <div className="nested-statement__header">
         <span className="statement__id">{rule_id}</span>
         <span className="statement__type">{statement_type}</span>
@@ -30,11 +30,11 @@ export function ComponentChipNode({ data }) {
       className={`nested-chip ${kindClass}${wip ? " nested-chip--wip" : ""}`}
       title={[component, ref, label].filter(Boolean).join(" | ")}
     >
-      <Handle type="target" position={Position.Top} className="nested-chip__handle" />
+      <Handle type="target" position={Position.Left} className="nested-chip__handle" />
       <span className="nested-chip__kind">{displayKind || component}</span>
       {icon && <span className="nested-chip__icon">{icon}</span>}
       <span className="nested-chip__label">{label}</span>
-      <Handle type="source" position={Position.Bottom} className="nested-chip__handle" />
+      <Handle type="source" position={Position.Right} className="nested-chip__handle" />
     </div>
   );
 }

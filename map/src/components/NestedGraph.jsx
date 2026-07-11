@@ -49,11 +49,14 @@ function ruleNodeId(node) {
   return node.parentId || null;
 }
 
-function Inspector({ node }) {
+function Inspector({ node, onClose }) {
   if (!node) {
     return (
       <aside className="nested-inspector">
-        <div className="nested-inspector__eyebrow">Inspector</div>
+        <div className="nested-inspector__head">
+          <div className="nested-inspector__eyebrow">Inspector</div>
+          {onClose && <button type="button" className="linkish" onClick={onClose}>Close</button>}
+        </div>
         <h3>Select a statement or component</h3>
         <p>Click a rectangle or chip to see its compiled metadata and linked rules.</p>
       </aside>
@@ -64,8 +67,11 @@ function Inspector({ node }) {
   const links = data.links || [];
   return (
     <aside className="nested-inspector">
-      <div className="nested-inspector__eyebrow">
-        {node.type === "statementContainer" ? "Statement" : "Component"}
+      <div className="nested-inspector__head">
+        <div className="nested-inspector__eyebrow">
+          {node.type === "statementContainer" ? "Statement" : "Component"}
+        </div>
+        {onClose && <button type="button" className="linkish" onClick={onClose}>Close</button>}
       </div>
       <h3>{data.rule_id || data.label || node.id}</h3>
       <dl>
@@ -138,6 +144,7 @@ export default function NestedGraph({ graph, layoutKey = "__full__", onSelectRul
   const [edges, setEdges] = useEdgesState(transformed.edges);
   const [flow, setFlow] = useState(null);
   const [selectedNode, setSelectedNode] = useState(null);
+  const [showInspector, setShowInspector] = useState(false);
   const [query, setQuery] = useState("");
   const [edgeFilters, setEdgeFilters] = useState({
     component_condition: true,
@@ -225,11 +232,17 @@ export default function NestedGraph({ graph, layoutKey = "__full__", onSelectRul
 
   const fitView = () => flow?.fitView({ padding: 0.16, duration: 250 });
 
+  const selectNode = (node) => {
+    setSelectedNode(node);
+    if (node) setShowInspector(true);
+    onSelectRule?.(node?.data?.rule_id);
+  };
+
   return (
-    <div className="nested-workspace">
+    <div className={`nested-workspace${showInspector ? "" : " nested-workspace--solo"}`}>
       <section className="statement-canvas statement-canvas--nested">
         <div className="nested-toolbar">
-          <div>
+          <div className="nested-toolbar__title">
             <h2>Nested Statement Network</h2>
             <span>{nodes.filter((node) => node.type === "statementContainer").length} statements</span>
           </div>
@@ -258,16 +271,22 @@ export default function NestedGraph({ graph, layoutKey = "__full__", onSelectRul
             <button type="button" onClick={resetLayout}>Reset layout</button>
             <button type="button" onClick={fitView}>Fit view</button>
             <button type="button" onClick={clearSaved}>Clear saved positions</button>
+            <button
+              type="button"
+              className={showInspector ? "is-on" : ""}
+              aria-pressed={showInspector}
+              onClick={() => setShowInspector((value) => !value)}
+            >
+              {showInspector ? "Hide inspector" : "Show inspector"}
+            </button>
           </div>
         </div>
+        <div className="nested-flow">
         <ReactFlow
           nodes={displayNodes}
           edges={displayEdges}
           onNodesChange={onNodesChange}
-          onNodeClick={(_, node) => {
-            setSelectedNode(node);
-            onSelectRule?.(node.data?.rule_id);
-          }}
+          onNodeClick={(_, node) => selectNode(node)}
           onPaneClick={() => setSelectedNode(null)}
           onSelectionChange={({ nodes: selected }) => setSelectedNode(selected[0] || null)}
           onInit={setFlow}
@@ -283,8 +302,9 @@ export default function NestedGraph({ graph, layoutKey = "__full__", onSelectRul
           <Controls showInteractive={false} />
           <MiniMap pannable zoomable nodeColor={(node) => (node.type === "statementContainer" ? "#dbeafe" : "#ffffff")} />
         </ReactFlow>
+        </div>
       </section>
-      <Inspector node={selectedNode} />
+      {showInspector && <Inspector node={selectedNode} onClose={() => setShowInspector(false)} />}
     </div>
   );
 }

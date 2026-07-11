@@ -15,26 +15,31 @@ const VIEWS = [
   { id: "nested", label: "Nested statements" },
 ];
 
+const EMPTY_SELECTION = { rule: null, actor: null, module: null, object: null };
+
 export default function App() {
   const [view, setView] = useState("home");
   const [scenarioId, setScenarioId] = useState(bundle.scenarios[0]?.scenario_id || "__full__");
-  const [selection, setSelection] = useState({ rule: null, actor: null, module: null });
+  const [selection, setSelection] = useState(EMPTY_SELECTION);
+  const [showDossier, setShowDossier] = useState(true);
   const scenario = bundle.scenarios.find((item) => item.scenario_id === scenarioId);
   const ruleIds = useMemo(() => new Set(scenario?.rule_ids || bundle.policy.rules.map((rule) => rule.rule_id)), [scenario]);
   const rules = useMemo(() => bundle.policy.rules.filter((rule) => ruleIds.has(rule.rule_id)), [ruleIds]);
   const graph = useMemo(() => filterGraph(bundle.institutional_graph, ruleIds), [ruleIds]);
-  const selectRule = (id) => setSelection({ rule: bundle.policy.rules.find((rule) => rule.rule_id === id) || null, actor: null, module: null });
-  const openScenario = (id) => { setScenarioId(id); setSelection({ rule: null, actor: null, module: null }); setView("policy"); };
+  const selectRule = (id) => setSelection({ ...EMPTY_SELECTION, rule: bundle.policy.rules.find((rule) => rule.rule_id === id) || null });
+  const openScenario = (id) => { setScenarioId(id); setSelection(EMPTY_SELECTION); setView("policy"); };
   const isMap = view !== "home";
+  const dossierVisible = isMap && showDossier;
 
   return <div className="app">
     <header className="topbar"><div className="topbar__title">DIAD Policy Evidence Studio <span className="topbar__view">· mapper-bundle/v0.2</span></div>
-      <label className="structure-picker">Scenario<select value={scenarioId} onChange={(event) => openScenario(event.target.value)}>{bundle.scenarios.map((item) => <option key={item.scenario_id} value={item.scenario_id}>{item.scenario_id}</option>)}</select></label>
       <nav className="tabs" aria-label="Workspace views">{VIEWS.map((item) => <button key={item.id} className={`tab${view === item.id ? " tab--active" : ""}`} onClick={() => setView(item.id)}>{item.label}</button>)}</nav>
+      <label className="structure-picker">Scenario<select value={scenarioId} onChange={(event) => openScenario(event.target.value)}>{bundle.scenarios.map((item) => <option key={item.scenario_id} value={item.scenario_id}>{item.scenario_id}</option>)}</select></label>
+      {isMap && <button type="button" className={`toggle${showDossier ? " toggle--on" : ""}`} aria-pressed={showDossier} onClick={() => setShowDossier((value) => !value)}>{showDossier ? "Hide dossier" : "Show dossier"}</button>}
     </header>
     {view === "home" ? <ScenarioHome scenarios={bundle.scenarios} manifest={bundle.manifest} onOpen={openScenario} /> : <div className="app__body app__body--workspace">
-      <section className="workspace-main"><ViewErrorBoundary resetKey={`${view}:${scenarioId}`} onRecover={() => setView("home")}>{view === "policy" ? <SystemNetwork rules={rules} modules={bundle.cis?.modules || []} scenarioId={scenarioId} onSelectRule={selectRule} onSelectActor={(actor) => setSelection({ rule: null, actor, module: null })} onSelectModule={(module) => setSelection({ rule: null, actor: null, module })} /> : view === "statement" ? <StatementGraph rules={rules} onSelectRule={selectRule} /> : <NestedGraph graph={graph} layoutKey={scenarioId} onSelectRule={selectRule} />}</ViewErrorBoundary></section>
-      {isMap && <RuleDossier rule={selection.rule} actor={selection.actor} module={selection.module} scenarios={bundle.scenarios} onSelectRule={selectRule} />}
+      <section className="workspace-main"><ViewErrorBoundary resetKey={`${view}:${scenarioId}`} onRecover={() => setView("home")}>{view === "policy" ? <SystemNetwork rules={rules} modules={bundle.cis?.modules || []} scenarioId={scenarioId} onSelectRule={selectRule} onSelectActor={(actor) => setSelection({ ...EMPTY_SELECTION, actor })} onSelectObject={(object) => setSelection({ ...EMPTY_SELECTION, object })} onSelectModule={(module) => setSelection({ ...EMPTY_SELECTION, module })} /> : view === "statement" ? <StatementGraph rules={rules} onSelectRule={selectRule} /> : <NestedGraph graph={graph} layoutKey={scenarioId} onSelectRule={selectRule} />}</ViewErrorBoundary></section>
+      {dossierVisible && <RuleDossier rule={selection.rule} actor={selection.actor} module={selection.module} object={selection.object} scenarios={bundle.scenarios} onSelectRule={selectRule} />}
     </div>}
   </div>;
 }

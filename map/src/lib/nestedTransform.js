@@ -6,17 +6,21 @@
 // directly to those component endpoints — nothing is guessed here: every node
 // id, endpoint, interface, and derivation comes from compiled metadata.
 
-const HEADER_H = 50;
-const CHIP_H = 64;
-const PAD_X = 18;
-const LANE_TOP = 92;
-const ROW_GAP = 82;
-const COL_GAP = 220;
-const CONTAINER_W = 880;
-const CONTAINER_MIN_H = 600;
-const STACK_GAP = 140;
+// A statement reads left-to-right as a sentence: Actor · Deontic · Aim ·
+// Conditions · Object · Or-else. Each grammar role is a column; multiple
+// components in the same role stack vertically within that column. Statements
+// are stacked top-to-bottom in workflow order.
+const LANE_TOP = 60;
+const ROW_GAP = 62;
+const COL_W = 214;
+const CHIP_W = 190;
+const PAD_L = 22;
+const PAD_R = 28;
+const CONTAINER_MIN_H = 132;
+const STACK_GAP = 56;
 
-// Institutional order for component rows inside a statement container.
+// Institutional order for components inside a statement (also the tie-break
+// order when several share a column).
 const COMPONENT_ORDER = [
   "A",
   "D",
@@ -29,7 +33,22 @@ const COMPONENT_ORDER = [
   "entity",
 ];
 
-const LEVEL_COLUMN = { constitutional: 0, collective_choice: 1, operational: 2 };
+// Left-to-right column for each grammar role.
+const COLUMN_INDEX = {
+  A: 0,
+  D: 1,
+  I: 2,
+  "C.activation": 3,
+  "C.execution": 3,
+  B: 4,
+  entity: 4,
+  "O.on_compliance": 5,
+  "O.on_failure": 5,
+};
+
+function columnIndex(component) {
+  return COLUMN_INDEX[component] ?? 2;
+}
 
 // Cross-rule edge styling by compiled interface/type.
 const CROSS_STYLE = {
@@ -42,11 +61,8 @@ function pretty(name) {
   return String(name).replace(/_/g, " ");
 }
 
-function chipWidth(label, component) {
-  if (component === "C.activation" || component === "C.execution") return 330;
-  if (component === "O.on_compliance" || component === "O.on_failure") return 280;
-  if (component === "B" || component === "entity") return 320;
-  return Math.min(Math.max(label.length * 6.2 + 88, 190), 300);
+function chipWidth(label) {
+  return Math.min(Math.max(label.length * 6.2 + 44, 150), CHIP_W);
 }
 
 function componentRank(component) {
@@ -54,42 +70,23 @@ function componentRank(component) {
   return rank === -1 ? COMPONENT_ORDER.length : rank;
 }
 
-function layoutMetrics(counts) {
-  const conditionRows = Math.max(
-    counts.get("C.activation") || 0,
-    counts.get("C.execution") || 0,
-    1
-  );
-  const aimRows = Math.max(counts.get("I") || 0, 1);
-  const objectRows = Math.max(counts.get("B") || 0, counts.get("entity") || 0, 1);
-  const actorY = LANE_TOP;
-  const deonticY = actorY + 72;
-  const aimY = deonticY + 72;
-  const conditionY = aimY + aimRows * ROW_GAP + 42;
-  const objectY = conditionY + conditionRows * ROW_GAP + 42;
-  const outcomeY = objectY + objectRows * ROW_GAP + 74;
-  const height = Math.max(CONTAINER_MIN_H, outcomeY + CHIP_H + 70);
-  return { actorY, deonticY, aimY, conditionY, objectY, outcomeY, height };
+// Container box size from how many components land in each column.
+function layoutMetrics(columnCounts) {
+  let maxRows = 1;
+  let maxCol = 0;
+  for (const [col, count] of columnCounts) {
+    maxRows = Math.max(maxRows, count);
+    maxCol = Math.max(maxCol, col);
+  }
+  const width = PAD_L + maxCol * COL_W + CHIP_W + PAD_R;
+  const height = Math.max(CONTAINER_MIN_H, LANE_TOP + maxRows * ROW_GAP + 20);
+  return { width, height };
 }
 
-function componentLane(component, metrics) {
-  if (component === "C.activation") return { x: 52, y: metrics.conditionY };
-  if (component === "C.execution") return { x: 498, y: metrics.conditionY };
-  if (component === "A") return { x: 290, y: metrics.actorY };
-  if (component === "D") return { x: 305, y: metrics.deonticY };
-  if (component === "I") return { x: 290, y: metrics.aimY };
-  if (component === "B") return { x: 280, y: metrics.objectY };
-  if (component === "O.on_compliance") return { x: 130, y: metrics.outcomeY };
-  if (component === "O.on_failure") return { x: 500, y: metrics.outcomeY };
-  if (component === "entity") return { x: 280, y: metrics.objectY };
-  return { x: PAD_X, y: metrics.aimY };
-}
-
-function componentPosition(component, indexInLane, metrics) {
-  const lane = componentLane(component, metrics);
+function componentPosition(component, indexInColumn) {
   return {
-    x: lane.x,
-    y: lane.y + indexInLane * ROW_GAP,
+    x: PAD_L + columnIndex(component) * COL_W,
+    y: LANE_TOP + indexInColumn * ROW_GAP,
   };
 }
 
@@ -181,7 +178,7 @@ export function nestedTransform(graph) {
 
   const nodes = [];
   const internalEdges = [];
-  const columnY = new Map(); // column index -> running y offset
+  let stackY = 0; // running y offset for the single top-to-bottom stack
 
   const sortedStatements = orderStatements(statements, graph.edges);
   for (const stmt of sortedStatements) {
@@ -192,21 +189,18 @@ export function nestedTransform(graph) {
       return a.id.localeCompare(b.id);
     });
 
-    const laneCounts = new Map();
-    let maxLaneCount = 1;
+    const columnCounts = new Map();
     for (const child of children) {
-      const count = (laneCounts.get(child.component) || 0) + 1;
-      laneCounts.set(child.component, count);
-      maxLaneCount = Math.max(maxLaneCount, count);
+      const col = columnIndex(child.component);
+      columnCounts.set(col, (columnCounts.get(col) || 0) + 1);
     }
-    const metrics = layoutMetrics(laneCounts);
-    const width = CONTAINER_W;
+    const metrics = layoutMetrics(columnCounts);
+    const width = metrics.width;
     const height = metrics.height;
 
-    const col = LEVEL_COLUMN[stmt.data?.institutional_level] ?? 2;
-    const x = col * (CONTAINER_W + COL_GAP);
-    const y = columnY.get(col) ?? 0;
-    columnY.set(col, y + height + STACK_GAP);
+    const x = 0;
+    const y = stackY;
+    stackY += height + STACK_GAP;
 
     nodes.push({
       id: stmt.id,
@@ -223,10 +217,11 @@ export function nestedTransform(graph) {
       },
     });
 
-    const seenInLane = new Map();
-    children.forEach((c, i) => {
-      const indexInLane = seenInLane.get(c.component) || 0;
-      seenInLane.set(c.component, indexInLane + 1);
+    const seenInColumn = new Map();
+    children.forEach((c) => {
+      const col = columnIndex(c.component);
+      const indexInColumn = seenInColumn.get(col) || 0;
+      seenInColumn.set(col, indexInColumn + 1);
       const linked = linksByNode.get(c.id) || [];
       const parentStatement = statementById.get(c.parent);
       nodes.push({
@@ -234,8 +229,8 @@ export function nestedTransform(graph) {
         type: "componentChip",
         parentId: stmt.id,
         extent: "parent",
-        position: componentPosition(c.component, indexInLane, metrics),
-        style: { width: chipWidth(pretty(c.label), c.component) },
+        position: componentPosition(c.component, indexInColumn),
+        style: { width: chipWidth(pretty(c.label)) },
         data: {
           label: pretty(c.label),
           component: c.component,
