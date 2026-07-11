@@ -1,0 +1,100 @@
+# OTel GenAI compatibility manifest (WP-1 spec lock; OTEL_Semantic_Plan.md D-1)
+#
+# Machine-readable pin of the upstream conventions DIAD adapts from, plus the
+# exact attribute surface the plan relies on, so upstream drift fails visibly
+# in tests (tests/test_otel_manifest.py) instead of silently reinterpreting
+# evidence. Upgrades are explicit, fixture-tested passes: change the pin only
+# together with a dated note in docs/OTEL_Semantic_Plan.md and a green run of
+# the fixture suite.
+#
+# Location note: this file lives in docs/ (not nabdico/telemetry/) because
+# packaging decision TBD-16 is still open. Table shape per
+# DIAD_OTEL_INTEGRATION_PATHWAY.md §12.
+
+manifest_version: 1
+created: "2026-07-11"
+
+upstream:
+  repository: https://github.com/open-telemetry/semantic-conventions-genai
+  pinned_commit: 63f8200eee093730ce845d26ce2aafb621b0807e
+  pinned_commit_date: "2026-07-08"
+  pinned_commit_subject: "Use local weaver when available and of the right version (#371)"
+  pinned_at: "2026-07-11"
+  maturity: Development   # no tagged release upstream; never track main (D-1)
+  core_semconv: managed-with-weaver-against-core-registry  # exact core version to be recorded at WP-4
+
+compatibility:
+  adapter_version: none-yet            # WP-4 blocked on TBD-16
+  typed_event_version: typed-event/v0.1  # v0.2 pending PO-OPEN-02 / PO-OPEN-04 + user sign-off
+  evaluator: passive_v0                # nabdico/runtime/evaluator.py; flat projection per D-8
+
+# The attribute surface the plan relies on (OTEL_Semantic_Plan.md §2.2).
+# "required" lists are what tests/test_otel_manifest.py asserts fixtures carry.
+relied_upon:
+  span_operations:
+    attribute: gen_ai.operation.name
+    values:
+      - create_agent
+      - invoke_agent
+      - invoke_workflow
+      - plan
+      - execute_tool
+      - chat
+      - generate_content
+      - text_completion
+      - embeddings
+      - retrieval
+  span_attributes:
+    - gen_ai.operation.name
+    - gen_ai.provider.name
+    - gen_ai.agent.id
+    - gen_ai.agent.name
+    - gen_ai.agent.description
+    - gen_ai.agent.version
+    - gen_ai.conversation.id
+    - gen_ai.request.model
+    - gen_ai.tool.name
+    - gen_ai.tool.call.id
+    - gen_ai.usage.input_tokens
+    - gen_ai.usage.output_tokens
+    - error.type
+    - server.address
+    - server.port
+  mcp_attributes:
+    - mcp.method.name        # required on MCP spans
+    - mcp.session.id
+    - mcp.protocol.version
+  events:
+    - gen_ai.client.inference.operation.details   # message content opt-in, sensitive
+    - gen_ai.evaluation.result                    # projection target only (D-4, D-7)
+  metrics:
+    - gen_ai.client.token.usage
+    - gen_ai.client.operation.duration
+    - gen_ai.workflow.duration
+    - gen_ai.invoke_agent.duration
+    - gen_ai.execute_tool.duration
+
+# Per-fixture required attributes, keyed by fixture file under
+# tests/fixtures/otlp/. The drift test asserts every span-set below is
+# satisfied by the named fixture.
+fixture_requirements:
+  execute_tool.json:
+    spans:
+      - operation: execute_tool
+        required_attributes:
+          - gen_ai.operation.name
+          - gen_ai.provider.name
+          - gen_ai.tool.name
+          - gen_ai.tool.call.id
+  mcp_client_server_pair.json:
+    spans:
+      - operation: mcp_client
+        required_attributes:
+          - mcp.method.name
+          - mcp.session.id
+          - mcp.protocol.version
+          - gen_ai.tool.name
+      - operation: mcp_server
+        required_attributes:
+          - mcp.method.name
+          - mcp.session.id

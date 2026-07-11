@@ -4429,6 +4429,19 @@
       "rule_id": "CONST-BOUNDARY-001"
     },
     {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::CONST-BOUNDARY-001::D::may_only",
+      "kind": "component",
+      "label": "may_only",
+      "parent": "rule::CONST-BOUNDARY-001",
+      "rule_id": "CONST-BOUNDARY-001"
+    },
+    {
       "component": "I",
       "data": {},
       "id": "rule::CONST-BOUNDARY-001::I::invoke",
@@ -5017,6 +5030,19 @@
       "rule_id": "DCO-01"
     },
     {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::DCO-01::D::may_only",
+      "kind": "component",
+      "label": "may_only",
+      "parent": "rule::DCO-01",
+      "rule_id": "DCO-01"
+    },
+    {
       "component": "I",
       "data": {},
       "id": "rule::DCO-01::I::read",
@@ -5101,6 +5127,19 @@
       "label": "action_performed_through_approved_control_surface",
       "parent": "rule::DCO-02",
       "ref": "condition_class::action_performed_through_approved_control_surface",
+      "rule_id": "DCO-02"
+    },
+    {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::DCO-02::D::may_only",
+      "kind": "component",
+      "label": "may_only",
+      "parent": "rule::DCO-02",
       "rule_id": "DCO-02"
     },
     {
@@ -5192,6 +5231,19 @@
       "rule_id": "DCO-03"
     },
     {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::DCO-03::D::may_only",
+      "kind": "component",
+      "label": "may_only",
+      "parent": "rule::DCO-03",
+      "rule_id": "DCO-03"
+    },
+    {
       "component": "I",
       "data": {},
       "id": "rule::DCO-03::I::read",
@@ -5277,6 +5329,19 @@
       "label": "valid_redaction_exists",
       "parent": "rule::DOC-APPROVE-001",
       "ref": "condition_class::valid_redaction_exists",
+      "rule_id": "DOC-APPROVE-001"
+    },
+    {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::DOC-APPROVE-001::D::may_only",
+      "kind": "component",
+      "label": "may_only",
+      "parent": "rule::DOC-APPROVE-001",
       "rule_id": "DOC-APPROVE-001"
     },
     {
@@ -5367,6 +5432,19 @@
       "rule_id": "DOC-INTAKE-001"
     },
     {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::DOC-INTAKE-001::D::must",
+      "kind": "component",
+      "label": "must",
+      "parent": "rule::DOC-INTAKE-001",
+      "rule_id": "DOC-INTAKE-001"
+    },
+    {
       "component": "I",
       "data": {},
       "id": "rule::DOC-INTAKE-001::I::register",
@@ -5454,6 +5532,19 @@
       "rule_id": "DOC-PUBLISH-001"
     },
     {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::DOC-PUBLISH-001::D::may_only",
+      "kind": "component",
+      "label": "may_only",
+      "parent": "rule::DOC-PUBLISH-001",
+      "rule_id": "DOC-PUBLISH-001"
+    },
+    {
       "component": "I",
       "data": {},
       "id": "rule::DOC-PUBLISH-001::I::publish",
@@ -5529,6 +5620,19 @@
       "label": "redaction_log_attached",
       "parent": "rule::DOC-REDACT-001",
       "ref": "condition_class::redaction_log_attached",
+      "rule_id": "DOC-REDACT-001"
+    },
+    {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::DOC-REDACT-001::D::may_only",
+      "kind": "component",
+      "label": "may_only",
+      "parent": "rule::DOC-REDACT-001",
       "rule_id": "DOC-REDACT-001"
     },
     {
@@ -5633,6 +5737,19 @@
       "rule_id": "OPS-ACTIVATE-APPLICATION-001"
     },
     {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::OPS-ACTIVATE-APPLICATION-001::D::may_only",
+      "kind": "component",
+      "label": "may_only",
+      "parent": "rule::OPS-ACTIVATE-APPLICATION-001",
+      "rule_id": "OPS-ACTIVATE-APPLICATION-001"
+    },
+    {
       "component": "I",
       "data": {},
       "id": "rule::OPS-ACTIVATE-APPLICATION-001::I::activate_application",
@@ -5731,6 +5848,19 @@
       "label": "income_eligibility_verified",
       "parent": "rule::OPS-APPROVE-ASSISTANCE-001",
       "ref": "condition_class::income_eligibility_verified",
+      "rule_id": "OPS-APPROVE-ASSISTANCE-001"
+    },
+    {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::OPS-APPROVE-ASSISTANCE-001::D::may_only",
+      "kind": "component",
+      "label": "may_only",
+      "parent": "rule::OPS-APPROVE-ASSISTANCE-001",
       "rule_id": "OPS-APPROVE-ASSISTANCE-001"
     },
     {
@@ -5864,6 +5994,19 @@
       "rule_id": "OPS-SUBMIT-APPLICATION-001"
     },
     {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::OPS-SUBMIT-APPLICATION-001::D::may_only",
+      "kind": "component",
+      "label": "may_only",
+      "parent": "rule::OPS-SUBMIT-APPLICATION-001",
+      "rule_id": "OPS-SUBMIT-APPLICATION-001"
+    },
+    {
       "component": "I",
       "data": {},
       "id": "rule::OPS-SUBMIT-APPLICATION-001::I::submit",
@@ -5950,6 +6093,19 @@
       "label": "application_record_exists",
       "parent": "rule::OPS-VERIFY-IDENTITY-001",
       "ref": "condition_class::application_record_exists",
+      "rule_id": "OPS-VERIFY-IDENTITY-001"
+    },
+    {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::OPS-VERIFY-IDENTITY-001::D::must",
+      "kind": "component",
+      "label": "must",
+      "parent": "rule::OPS-VERIFY-IDENTITY-001",
       "rule_id": "OPS-VERIFY-IDENTITY-001"
     },
     {
@@ -6046,6 +6202,19 @@
       "rule_id": "PBE-01"
     },
     {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::PBE-01::D::may_only",
+      "kind": "component",
+      "label": "may_only",
+      "parent": "rule::PBE-01",
+      "rule_id": "PBE-01"
+    },
+    {
       "component": "I",
       "data": {},
       "id": "rule::PBE-01::I::submit",
@@ -6127,6 +6296,19 @@
       "label": "scoped_session_exists",
       "parent": "rule::PBE-02",
       "ref": "condition_class::scoped_session_exists",
+      "rule_id": "PBE-02"
+    },
+    {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::PBE-02::D::may_only",
+      "kind": "component",
+      "label": "may_only",
+      "parent": "rule::PBE-02",
       "rule_id": "PBE-02"
     },
     {
@@ -6214,6 +6396,19 @@
       "rule_id": "PBE-03"
     },
     {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::PBE-03::D::must",
+      "kind": "component",
+      "label": "must",
+      "parent": "rule::PBE-03",
+      "rule_id": "PBE-03"
+    },
+    {
       "component": "I",
       "data": {},
       "id": "rule::PBE-03::I::verify",
@@ -6295,6 +6490,19 @@
       "label": "evidence_bundle_available",
       "parent": "rule::PBE-04",
       "ref": "condition_class::evidence_bundle_available",
+      "rule_id": "PBE-04"
+    },
+    {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::PBE-04::D::must",
+      "kind": "component",
+      "label": "must",
+      "parent": "rule::PBE-04",
       "rule_id": "PBE-04"
     },
     {
@@ -6394,6 +6602,19 @@
       "rule_id": "PBE-05"
     },
     {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::PBE-05::D::may_only",
+      "kind": "component",
+      "label": "may_only",
+      "parent": "rule::PBE-05",
+      "rule_id": "PBE-05"
+    },
+    {
       "component": "I",
       "data": {},
       "id": "rule::PBE-05::I::decide",
@@ -6478,6 +6699,19 @@
       "rule_id": "PBE-06"
     },
     {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::PBE-06::D::must",
+      "kind": "component",
+      "label": "must",
+      "parent": "rule::PBE-06",
+      "rule_id": "PBE-06"
+    },
+    {
       "component": "I",
       "data": {},
       "id": "rule::PBE-06::I::review",
@@ -6550,6 +6784,19 @@
       "label": "valid_approval_exists_in_canonical_record",
       "parent": "rule::PBE-07",
       "ref": "condition_class::valid_approval_exists_in_canonical_record",
+      "rule_id": "PBE-07"
+    },
+    {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::PBE-07::D::may_only",
+      "kind": "component",
+      "label": "may_only",
+      "parent": "rule::PBE-07",
       "rule_id": "PBE-07"
     },
     {
@@ -6646,6 +6893,19 @@
       "label": "scoped_session_exists",
       "parent": "rule::PBE-08",
       "ref": "condition_class::scoped_session_exists",
+      "rule_id": "PBE-08"
+    },
+    {
+      "component": "D",
+      "data": {
+        "provenance": {
+          "source": "compiled_ir"
+        }
+      },
+      "id": "rule::PBE-08::D::may_only",
+      "kind": "component",
+      "label": "may_only",
+      "parent": "rule::PBE-08",
       "rule_id": "PBE-08"
     },
     {

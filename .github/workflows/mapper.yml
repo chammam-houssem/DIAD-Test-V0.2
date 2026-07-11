@@ -1,0 +1,30 @@
+name: Mapper validation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  mapper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: "npm", cache-dependency-path: map/package-lock.json }
+      - run: python -m pip install -e . pytest
+      - run: python -m nabdico.cli check diad-sandbox --strict
+      - run: python -m nabdico.cli mapper-bundle diad-sandbox --output map/src/data/mapper-bundle/v0.2 --check
+      - run: python -m pytest -q
+      - run: npm ci
+        working-directory: map
+      - run: npm run test
+        working-directory: map
+      - run: npx playwright install --with-deps chromium
+        working-directory: map
+      - run: npm run test:browser
+        working-directory: map
+      - run: npm run build
+        working-directory: map

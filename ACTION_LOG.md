@@ -1,5 +1,24 @@
 # DIAD Implementation Action Log
 
+## Mapper Evaluation V0.2 — 2026-07-11
+
+- Inspected the current `map/` implementation, generated mapper data, and a
+  live local preview from a policy-researcher perspective.
+- Added `docs/mapper_evaluation_report_V0.2.md`: a V0.2 product assessment and
+  delivery sequence for an evidence-led mapper experience. It proposes no
+  grammar or runtime-semantic changes.
+- Identified a release-blocking generated-data mismatch: the live mapper
+  renders 24 rules while `nabdico check diad-sandbox --strict` validates 30
+  current rules with zero failures/link gaps. The report names the six omitted
+  rules and makes freshness validation P0.
+- Recorded additional mapper gaps: evaluator/state/CIS outputs are absent from
+  the UI; frontend text matching synthesizes one module; object badges use a
+  broad `FILE` fallback; documentation says four viewers while the app routes
+  three; and mapper-specific test files are absent.
+- Verified `npm run build` succeeds (with a single 621 kB bundle warning) and
+  `python -m pytest --collect-only -q` collects 127 tests. Existing unrelated
+  working-tree changes were preserved.
+
 Session date: 2026-06-28
 
 ## Repository Guide
@@ -406,3 +425,104 @@ anything after 2026-06-28.
 - Docs-only pass: no `nabdico/` core, rules, vocab, registries, or runtime
   contract changed. The document keeps TBD-14/15/16 and PO-OPEN-01 through
   PO-OPEN-04 open.
+
+## 2026-07-11 — OTel plan tightening pass + WP-1/WP-3 groundwork (safe slice)
+
+Scope deliberately limited to clear, non-breaking gains: docs, new fixtures,
+one new self-contained test, ledgers. No `nabdico/` code, no schema freeze,
+no evaluator/state change, no live SDK/Collector work.
+
+**Done:**
+
+- Tightened `docs/OTEL_Semantic_Plan.md` (status bumped v0.1 → v0.2) with six
+  new decisions, D-7–D-12, closing the gaps the user's assessment identified:
+  - **D-7** — explicit verdict vocabulary mapping: internal
+    `valid`/`invalid`/`not_evaluable`/`not_applicable`/`residual_unclassified`
+    stays canonical and unrenamed; `compliant`/`violation`/`indeterminate`
+    exist only in output projections, with a full mapping table.
+  - **D-8** — compatibility strategy: v0.2 keeps a flattened evaluator-facing
+    projection; the evaluator is not rewritten for nested fields.
+  - **D-9** — two-stage deduplication (normalize via a static
+    operation-precedence table, then select, then rule-match), replacing the
+    circular "highest rule-matching span" wording.
+  - **D-10** — `raw_ref` frozen as a string format (`sha256:<hex>`) only; the
+    content-addressed store (interface, retention, privacy) is new open item
+    **TBD-17**, gating WP-4 ingestion of non-fixture data.
+  - **D-11** — per-rule evidence profiles recognized as a rule-language change
+    and split out as new open item **TBD-18**; rules unchanged until then.
+  - **D-12** — WP-7 (DIAD telemetry emission) and WP-10 (metrics) re-gated on
+    WP-8 green (equivalence proof), same hard gate as WP-11.
+  Correction notes appended (never deleted) at D-6, WP-5, WP-7, WP-9, WP-10;
+  TBD-17/TBD-18 registered in §7.
+- **WP-1 groundwork:** created `docs/otel_compatibility_manifest.yaml` —
+  upstream `open-telemetry/semantic-conventions-genai` pinned at commit
+  `63f8200eee093730ce845d26ce2aafb621b0807e` (2026-07-08, verified via GitHub
+  API on 2026-07-11), plus the exact span/MCP/event/metric attribute lists
+  relied on and per-fixture required-attribute declarations. Placed in
+  `docs/`, not `nabdico/telemetry/`, so packaging decision TBD-16 stays open.
+- **WP-3 groundwork (2 of 8):** committed draft offline OTLP-JSON fixtures
+  `tests/fixtures/otlp/execute_tool.json` and
+  `tests/fixtures/otlp/mcp_client_server_pair.json` (paired CLIENT/SERVER
+  spans, shared `mcp.session.id`, server parented on client). Both carry a
+  `_fixture` draft header referencing the manifest and pin.
+- Added `tests/test_otel_manifest.py` — self-contained drift test (stdlib +
+  yaml only, no nabdico import): manifest well-formed, pin present, fixture
+  set in sync with the manifest, required attributes present per span, MCP
+  pair coherent.
+
+**Verified:**
+
+- `python -m pytest tests/test_otel_manifest.py -q` → 5 passed.
+- `python -m pytest -q` → 127 passed (122 pre-existing unchanged — zero
+  runtime impact).
+
+**Left open (not silently resolved):**
+
+- TBD-14 (indirect B), TBD-15/WP-2 (`typed-event/v0.2` draft — gated on
+  PO-OPEN-02/PO-OPEN-04 and user sign-off), TBD-16 (packaging — WP-4 blocked),
+  new TBD-17 (raw OTLP store) and TBD-18 (evidence-profile rule-language
+  change); remaining six WP-3 fixtures wait on the v0.2 shape and D-9 policy.
+- `NABDICO_CHANGES_LOG.md` intentionally not updated: no `nabdico/` core,
+  rules, vocab, or registries touched this pass.
+
+## 2026-07-11 — HTML project landing page (non-technical documentation)
+
+- Created `HTML/index.html`: a self-contained project landing page for a
+  policy-research audience with three tabs — Overview, Methodology (nABDICO
+  grammar, vocabulary/registries, verdict vocabulary, two-tier state, CIS,
+  OTel evidence boundary), and Demo (the architecture as built).
+- The Demo tab is grounded in real repository artifacts, not mock-ups: the
+  pipeline diagram names actual paths (`diad-sandbox/`, `nabdico/frontend`,
+  `nabdico/runtime/evaluator.py`, `state.py`); the case walkthrough embeds the
+  real `public_benefits_v0` traces, and the verdicts shown (happy path 8
+  valid; `no_approval` mutation 6 valid / 1 invalid under PBE-07 with failed
+  condition `valid_approval_exists_in_canonical_record`, failed components
+  C+D, divergence with state hashes) were produced by running
+  `nabdico evaluate` on 2026-07-11.
+- Added an `html-landing` entry to `.claude/launch.json` (static
+  `python -m http.server 8642 --directory HTML`) for previewing.
+- Verified in the browser preview: tab switching, pipeline stage selection,
+  compliant/broken run toggle, auto-opened invalid verdict panel, two-ledger
+  chips (canonical refuses evt-008), divergence card; zero console errors.
+- Documentation-only pass: no `nabdico/` core, rules, vocab, or registries
+  touched, so `NABDICO_CHANGES_LOG.md` unchanged.
+
+## 2026-07-11 — Mapper V0.2 P0–P1 implementation
+
+- Added a static compiler-owned `mapper-bundle/v0.2`, its CLI generator and
+  freshness check; regenerated the mapper payload for all 30 compiled rules.
+- Reworked the mapper around Scenario Home, Policy Map, actor responsibility
+  dossiers, manifest-backed CIS lifecycle cards, and a shared rule dossier.
+  Removed browser-side CIS/object inference.
+- Reordered Nested Statement Network layout to Actor → Deontic → Aim →
+  Conditions → Object/entity → Or else; only compiler-declared components are
+  rendered.
+- Verified bundle exporter tests (2 passed), bundle freshness check, and Python
+  syntax. Mapper Vite/Vitest production validation remains environment-blocked:
+  esbuild cannot spawn inside the sandbox, and elevated execution was declined.
+- Follow-up repair: wrapped routed mapper views in a recovery boundary and made
+  CIS cards/dossiers tolerate sparse or older bundle module records, preventing
+  a Policy Map render failure from blanking the application.
+- Corrected the actual Policy Map failure: a `&&`/`||` precedence error in the
+  CIS module filter evaluated `module.used_by` for null/sparse entries. The
+  filter now returns early and has a regression test for null and legacy data.

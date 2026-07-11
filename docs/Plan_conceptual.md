@@ -614,6 +614,13 @@ occurred?**
   `DIAD_OTEL_INTEGRATION_PATHWAY.md` §6.2 with the dual indirect-object hedge
   for TBD-14, author eight OTLP-JSON fixtures). Schema acceptance still gated
   on `PO-OPEN-02`/`PO-OPEN-04` and user sign-off.
+  — ◐ 2026-07-11 (later pass): WP-1 done in groundwork form
+  (`docs/otel_compatibility_manifest.yaml`, upstream pinned, drift test
+  `tests/test_otel_manifest.py` green) and 2 of 8 WP-3 fixtures committed as
+  drafts (`tests/fixtures/otlp/`); OTEL plan tightened with decisions
+  D-7–D-12 (verdict projection mapping, flat evaluator projection, two-stage
+  dedup, `raw_ref`/TBD-17, evidence profiles/TBD-18, WP-7/WP-10 gated on
+  WP-8). Schema still gated on `PO-OPEN-02`/`PO-OPEN-04` and user sign-off.
 - [ ] 4. **Build the selected executable baseline** — if the coverage review
   retains production change, implement only the scoped-session and traceability
   modules first, each with four rules, resolvers, reducers, happy traces, and
@@ -629,6 +636,9 @@ occurred?**
 - [ ] 9. **Extend the mapper from static rule graphs to run overlays** —
   failed modules, delegation chains, network topology, invalid transitions,
   observed/canonical divergence.
+  — ◐ 2026-07-11: Mapper V0.2 P0–P1 landed a compiler-owned static bundle,
+  scenario-led policy reading, actor/CIS dossiers, provenance, and freshness
+  checks. Run/state overlays remain intentionally deferred to P2/P3.
 
 ---
 

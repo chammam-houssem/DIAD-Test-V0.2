@@ -6,7 +6,7 @@ import { ReactFlow, Background, Controls } from "@xyflow/react";
 import { statementNodeTypes } from "./statementNode.jsx";
 import { statementTransform } from "../lib/statementTransform.js";
 
-export default function StatementGraph({ rules }) {
+export default function StatementGraph({ rules, onSelectRule }) {
   const { nodes, edges } = useMemo(() => statementTransform(rules), [rules]);
 
   return (
@@ -19,6 +19,7 @@ export default function StatementGraph({ rules }) {
         fitView
         minZoom={0.2}
         nodesConnectable={false}
+        onNodeClick={(_, node) => onSelectRule?.(node.data.rule_id)}
         proOptions={{ hideAttribution: true }}
       >
         <Background gap={20} color="#e2e8f0" />

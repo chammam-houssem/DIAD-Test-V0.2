@@ -11,6 +11,7 @@ from nabdico.frontend.registries import validate_registries
 from nabdico.frontend.resolve import load_vocab
 from nabdico.frontend.scenarios import list_scenario_manifests
 from nabdico.ir.graph import build_component_graph
+from nabdico.mapper_bundle import write_mapper_bundle
 from nabdico.runtime.cis import validate_cis
 from nabdico.runtime.evaluator import evaluate_trace
 
@@ -94,6 +95,16 @@ def _cmd_evaluate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_mapper_bundle(args: argparse.Namespace) -> int:
+    try:
+        target = write_mapper_bundle(Path(args.sandbox), Path(args.output), check=args.check)
+    except (NabdicoError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(f"Mapper bundle {'validated' if args.check else 'wrote'}: {target}")
+    return 0
+
+
 def _cmd_scenarios_list(args: argparse.Namespace) -> int:
     try:
         manifests = list_scenario_manifests(Path(args.sandbox))
@@ -146,6 +157,12 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate_cmd.add_argument("sandbox")
     evaluate_cmd.add_argument("trace")
     evaluate_cmd.set_defaults(func=_cmd_evaluate)
+
+    bundle_cmd = subparsers.add_parser("mapper-bundle", help="generate or validate mapper-bundle/v0.2")
+    bundle_cmd.add_argument("sandbox")
+    bundle_cmd.add_argument("--output", required=True, help="directory that will contain bundle.json")
+    bundle_cmd.add_argument("--check", action="store_true", help="fail if the committed bundle is stale")
+    bundle_cmd.set_defaults(func=_cmd_mapper_bundle)
 
     return parser
 

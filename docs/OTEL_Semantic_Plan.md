@@ -1,7 +1,8 @@
 # OTEL Semantic Plan — integrating the OpenTelemetry GenAI semantic conventions
 
-**Created:** 2026-07-11 · **Status:** integration plan v0.1 (adopted work plan;
-open decisions marked). **Sources:** repository analysis of
+**Created:** 2026-07-11 · **Status:** integration plan v0.2 (tightened
+2026-07-11: decisions D-7–D-12 added, WP-1–WP-3 groundwork in progress,
+WP-4+ gated; open decisions marked). **Sources:** repository analysis of
 [open-telemetry/semantic-conventions-genai](https://github.com/open-telemetry/semantic-conventions-genai)
 (fetched 2026-07-11) and
 [`DIAD_OTEL_INTEGRATION_PATHWAY.md`](DIAD_OTEL_INTEGRATION_PATHWAY.md)
@@ -161,6 +162,76 @@ operation semantics, never let raw telemetry become canonical state.
 - **D-6. Evidence profiles from day one.** Metadata-only / structured-redacted
   / full-content-research, with per-rule minimum-profile declarations and
   `indeterminate` semantics for withheld content.
+  *2026-07-11 correction (D-7, D-11):* "verdict is `indeterminate`" reads as
+  "verdict is `not_evaluable`, projected as `indeterminate`" — the internal
+  vocabulary is unchanged. Per-rule minimum-profile declarations are a
+  rule-language change and are re-scoped out of the telemetry critical path
+  (see D-11 / TBD-18); the doctrine stands, the implementation is gated.
+
+#### Added 2026-07-11 — tightening pass (D-7–D-12)
+
+- **D-7. Verdict vocabulary mapping (projection-only).** The internal verdict
+  vocabulary is unchanged and canonical: `valid` / `invalid` / `not_evaluable`
+  / `not_applicable` / `residual_unclassified`
+  (`nabdico/runtime/evaluator.py` `VerdictStatus`; shared as a hard `Literal`
+  contract with `nabdico/runtime/state.py` `resolve_event` /
+  `DivergenceReason` and the `EvaluationSummary` field names — never rename).
+  The words `compliant` / `violation` / `indeterminate` used by this plan and
+  the pathway exist **only** in output projections (`diad.policy.evaluation`,
+  `gen_ai.evaluation.result`), mapped as:
+
+  | Internal (canonical) | Projection |
+  | --- | --- |
+  | `valid` | `compliant` |
+  | `invalid` | `violation` |
+  | `not_evaluable` | `indeterminate` (reason: evidence withheld/insufficient) |
+  | `not_applicable` | not projected (per-rule non-activation) |
+  | `residual_unclassified` | `indeterminate` (reason: no applicable rule) |
+
+  Everywhere this plan says "verdict is `indeterminate`", read "verdict is
+  `not_evaluable`, projected as `indeterminate`".
+- **D-8. Compatibility strategy: flattened evaluator-facing projection.** The
+  evaluator is **not** rewritten for nested fields in v0.2. The adapter (when
+  built, WP-4) normalizes nested `source`/`correlation`/`operation`/`objects`
+  structures into the existing flat v0.1 evaluator-facing fields; nested data
+  rides alongside as additive, optional fields the evaluator ignores. The
+  evaluator core keeps reading exactly the flat fields it reads today
+  (`actor_role`, `actor_class`, `action_class`, `action_situation`,
+  `workflow_stage`, `action_type`, `target_object_*`, `target_namespace`,
+  `actor_id`, `case_id`, `event_id`, `result`). Rewriting the evaluator for
+  nested access is a separately gated, later decision.
+- **D-9. Two-stage deduplication (replaces "highest rule-matching span",
+  which was circular — rule matching requires a normalized event first).**
+  *Stage 1 — normalize:* every candidate span becomes a provisional normalized
+  event, tagged from a **static, rule-independent operation-precedence
+  table**: `invoke_workflow > invoke_agent > execute_tool > MCP client >
+  MCP server > transport`. *Stage 2 — select:* group provisional events by
+  logical-call key (`gen_ai.tool.call.id` when present; else MCP
+  client/server span pairing; else parentage within the trace); exactly one
+  primary event per group, chosen by the precedence table; the remaining
+  spans attach as supporting evidence refs. Rule matching runs **only after**
+  selection, on the primary event; there is no re-selection after rule
+  matching. Ambiguous groupings mark the event so the evaluator returns
+  `not_evaluable` (projected `indeterminate` per D-7). WP-5 implements this
+  policy; the precedence table is a declared profile setting.
+- **D-10. `raw_ref` is an interface, not a mere field.** `raw_ref` is an
+  opaque content address of the canonicalized raw OTLP JSON envelope, format
+  `sha256:<hex>`. This plan freezes the string format only. The
+  content-addressed store behind it (write/read interface, retention policy,
+  privacy policy) is a named open item — **TBD-17** — that gates WP-4
+  ingestion of any non-fixture data. Offline fixtures may use repo-relative
+  file refs in the interim.
+- **D-11. Evidence profiles are a rule-language change — split out.** Per-rule
+  minimum-evidence profiles touch the rule YAML schema, frontend validation
+  (`nabdico/frontend/typecheck.py`), and evaluator semantics — not just
+  telemetry. They are removed from the telemetry critical path: D-6 stands as
+  doctrine, implementation is re-scoped to its own design note — **TBD-18** —
+  gated like any other rule-language change. Until TBD-18 is resolved, the
+  adapter records evidence completeness descriptively and rules are unchanged.
+- **D-12. WP-7 and WP-10 re-gated.** Emitting DIAD telemetry events
+  (`emit.py`) and derived metrics must follow a working input adapter and the
+  equivalence proof, not accompany them: both are blocked on WP-8 green, the
+  same hard gate as WP-11.
 
 ### 4.2 Still open — do not silently resolve
 
@@ -195,6 +266,11 @@ critical path to `typed-event/v0.2` acceptance (`PO-OPEN-02`, `PO-OPEN-04`).
   YAML) compatibility manifest with the table shape from pathway §12. Include
   the exact attribute lists relied on (operations, MCP, events, metrics) so
   drift fails visibly in tests. *(Pathway M0; D-1.)*
+  *◐ 2026-07-11:* manifest created as `docs/otel_compatibility_manifest.yaml`
+  (in `docs/`, not `nabdico/telemetry/`, so TBD-16 stays open); upstream
+  pinned at commit `63f8200eee093730ce845d26ce2aafb621b0807e` (2026-07-08);
+  drift test `tests/test_otel_manifest.py` green. Exact core-semconv version
+  still to be recorded at WP-4.
 - [ ] **WP-2. Draft `typed-event/v0.2`.** Extend the v0.1 model
   (`nabdico/events/model.py`, currently a flat 20-field envelope) toward the
   pathway §6.2 shape: `source` (format/convention/version/adapter),
@@ -214,6 +290,11 @@ critical path to `typed-event/v0.2` acceptance (`PO-OPEN-02`, `PO-OPEN-04`).
   OTLP JSON, deterministic normalization snapshots, replay equivalence
   asserted byte-for-byte or semantically with a declared comparator.
   *(Pathway Phase A / M1; feeds Technical §11 DoD last item.)*
+  *◐ 2026-07-11:* 2 of 8 fixtures committed as drafts under
+  `tests/fixtures/otlp/` (`execute_tool.json`, `mcp_client_server_pair.json`),
+  attribute-checked against the manifest by `tests/test_otel_manifest.py`.
+  Normalization snapshots and the remaining six fixtures wait on the v0.2
+  shape and the D-9 dedup policy (WP-2/WP-4).
 - [ ] **WP-4. Adapter layer `nabdico/telemetry/`.** `otlp.py` (decode +
   envelope preservation), `adapters/otel_genai_v1.py`, `adapters/otel_mcp_v1.py`,
   `normalize.py` (→ typed-event/v0.2), `identity.py` (registry-resolved actor/
@@ -226,6 +307,10 @@ critical path to `typed-event/v0.2` acceptance (`PO-OPEN-02`, `PO-OPEN-04`).
   logical tool execution; client/server pairs verify delivery, don't double
   count; retries collapse unless the rule says otherwise; ambiguous groupings
   → `indeterminate`. Test against the duplicate-nesting fixture.
+  *◐ 2026-07-11:* policy tightened to the two-stage algorithm in D-9
+  (normalize with a static precedence table, then select, then rule-match) —
+  "highest rule-matching semantic boundary" alone was circular;
+  "ambiguous → `indeterminate`" reads as `not_evaluable` projected per D-7.
 - [ ] **WP-6. Evaluator integration.** `nabdico evaluate
   --input-format otlp-json` (adapter selection, convention-version report,
   evidence-completeness report); pass normalized events to the existing
@@ -236,6 +321,9 @@ critical path to `typed-event/v0.2` acceptance (`PO-OPEN-02`, `PO-OPEN-04`).
   obligation lifecycle events (§5.4), inheriting trace/span context when
   trace-bound; optional `gen_ai.evaluation.result` projection (D-4). Full
   state payloads stay in the canonical store; telemetry carries hashes/refs.
+  *✗→gated 2026-07-11 (D-12):* blocked on WP-8 green — output telemetry
+  follows the working input adapter and equivalence proof, not the initial
+  integration. Verdict projection uses the D-7 mapping table.
 - [ ] **WP-8. Equivalence + compliance report.** Paired-fixture test: the same
   institutional findings from OTel-derived and hand-written DIAD events
   (Technical §11 last DoD item); auto-generated supported-version matrix and
@@ -246,12 +334,14 @@ critical path to `typed-event/v0.2` acceptance (`PO-OPEN-02`, `PO-OPEN-04`).
   result-without-call, conflicting client/server reports, post-deadline
   action, forged role/principal baggage, late evidence, mixed convention
   versions (pathway §13.3). Verdict on evidence loss is `indeterminate`.
+  *2026-07-11 (D-7):* i.e. `not_evaluable`, projected as `indeterminate`.
 - [ ] **WP-10. Metrics derivation.** Reuse standard operational metrics
   (durations, tokens) as the cost/latency side of architecture comparison;
   derive `diad.*` institutional metrics **only** from verdict/state events,
   with the pathway §9.2 dimension and cardinality rules (never `rule_id`,
   `run_id`, object ids as dimensions) and §9.3 computability contract for each
   metric definition.
+  *✗→gated 2026-07-11 (D-12):* blocked on WP-8 green, same hard gate as WP-11.
 - [ ] **WP-11 (deferred). Live pipeline.** Local Docker Collector (Phase B),
   one SDK + one agent framework + one MCP path with compliance matrix
   (Phase C), then shadow/Kubernetes/enforcement (Phases E–G) strictly after
@@ -287,3 +377,10 @@ The ones this plan forces to a head first: Q1 (indirect B — at WP-2), Q2
 (institutional-act selection — at WP-5), Q7–Q9 (minimum evidence per rule
 class, metadata-only evaluability, absent-vs-false-vs-concealed — at WP-2/WP-9),
 Q14 (idempotency key across retries/duplicates — at WP-5).
+
+*Added 2026-07-11:* two new named open items from the tightening pass —
+**TBD-17** (content-addressed raw OTLP store behind `raw_ref`: interface,
+retention, privacy; gates WP-4 ingestion of non-fixture data; see D-10) and
+**TBD-18** (per-rule minimum evidence profiles as a rule-language change:
+rule schema, `frontend/typecheck.py` validation, evaluator semantics; see
+D-11). Both are open — do not silently resolve.

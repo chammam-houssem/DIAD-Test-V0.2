@@ -132,7 +132,7 @@ function Inspector({ node }) {
   );
 }
 
-export default function NestedGraph({ graph, layoutKey = "__full__" }) {
+export default function NestedGraph({ graph, layoutKey = "__full__", onSelectRule }) {
   const transformed = useMemo(() => nestedTransform(graph), [graph]);
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges] = useEdgesState(transformed.edges);
@@ -264,7 +264,10 @@ export default function NestedGraph({ graph, layoutKey = "__full__" }) {
           nodes={displayNodes}
           edges={displayEdges}
           onNodesChange={onNodesChange}
-          onNodeClick={(_, node) => setSelectedNode(node)}
+          onNodeClick={(_, node) => {
+            setSelectedNode(node);
+            onSelectRule?.(node.data?.rule_id);
+          }}
           onPaneClick={() => setSelectedNode(null)}
           onSelectionChange={({ nodes: selected }) => setSelectedNode(selected[0] || null)}
           onInit={setFlow}

@@ -121,6 +121,17 @@ def build_component_graph(compilation: SandboxCompilation) -> ComponentGraph:
                 "iad_rule_type": rule.iad_rule_type,
             },
         )
+        deontic = rule.norm.get("deontic_operator")
+        if deontic:
+            nodes[f"rule::{rule.rule_id}::D::{deontic}"] = GraphNode(
+                id=f"rule::{rule.rule_id}::D::{deontic}",
+                kind="component",
+                label=deontic,
+                parent=statement_id,
+                rule_id=rule.rule_id,
+                component="D",
+                data={"provenance": {"source": "compiled_ir"}},
+            )
         entity = (rule.norm.get("constituted_entity") or {}).get("entity_type")
         if entity:
             entity_id = f"rule::{rule.rule_id}::entity::{entity}"

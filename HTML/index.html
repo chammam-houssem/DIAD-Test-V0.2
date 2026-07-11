@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIAD — Digital Institutional Analysis and Development</title>
+<style>
+  :root {
+    --page: #f9f9f7;
+    --surface: #fcfcfb;
+    --ink: #0b0b0b;
+    --ink-2: #52514e;
+    --muted: #898781;
+    --hairline: #e1e0d9;
+    --border: rgba(11,11,11,0.10);
+    --accent: #2a78d6;        /* categorical slot 1: pipeline / links */
+    --accent-2: #4a3aa7;      /* categorical slot 5: institutional layer */
+    --good: #0ca30c;
+    --good-text: #006300;
+    --warning: #fab219;
+    --critical: #d03b3b;
+    --code-bg: #f0efec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0d0d0d;
+      --surface: #1a1a19;
+      --ink: #ffffff;
+      --ink-2: #c3c2b7;
+      --muted: #898781;
+      --hairline: #2c2c2a;
+      --border: rgba(255,255,255,0.10);
+      --accent: #3987e5;
+      --accent-2: #9085e9;
+      --good: #0ca30c;
+      --good-text: #0ca30c;
+      --warning: #fab219;
+      --critical: #d03b3b;
+      --code-bg: #242423;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  code, pre, .mono {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 0.88em;
+  }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+  pre code { background: none; padding: 0; }
+  a { color: var(--accent); }
+  h1, h2, h3 { line-height: 1.25; }
+  h2 { margin-top: 2.2em; font-size: 1.45rem; }
+  h3 { margin-top: 1.8em; font-size: 1.12rem; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- header + tabs ---------- */
+  header.site {
+    border-bottom: 1px solid var(--hairline);
+    background: var(--surface);
+    position: sticky; top: 0; z-index: 20;
+  }
+  .masthead {
+    display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+    padding: 14px 0 0;
+  }
+  .masthead .logo { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.01em; }
+  .masthead .sub { color: var(--ink-2); font-size: 0.92rem; }
+  nav.tabs { display: flex; gap: 4px; margin-top: 10px; }
+  nav.tabs button {
+    appearance: none; border: none; background: none; cursor: pointer;
+    font: inherit; font-weight: 600; color: var(--ink-2);
+    padding: 9px 16px 11px;
+    border-bottom: 3px solid transparent;
+  }
+  nav.tabs button:hover { color: var(--ink); }
+  nav.tabs button[aria-selected="true"] {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+  main { padding: 30px 0 90px; }
+  section.tabpanel[hidden] { display: none; }
+
+  /* ---------- shared cards ---------- */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .grid { display: grid; gap: 14px; }
+  .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 780px) { .grid.cols-3, .grid.cols-2 { grid-template-columns: 1fr; } }
+
+  .hero { padding: 8px 0 4px; max-width: 46em; }
+  .hero h1 { font-size: 1.9rem; margin: 0.4em 0 0.4em; }
+  .hero p.lede { font-size: 1.08rem; color: var(--ink-2); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 26px; }
+  @media (max-width: 780px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat .n { font-size: 1.9rem; font-weight: 700; }
+  .stat .l { color: var(--ink-2); font-size: 0.9rem; }
+
+  .note {
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    padding: 12px 16px; border-radius: 0 10px 10px 0;
+    color: var(--ink-2); font-size: 0.95rem;
+  }
+  .metaphor { color: var(--ink-2); font-style: italic; }
+
+  table.plain { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  table.plain th, table.plain td {
+    text-align: left; vertical-align: top;
+    padding: 9px 12px; border-bottom: 1px solid var(--hairline);
+  }
+  table.plain th { color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+  .tablewrap { overflow-x: auto; }
+
+  /* ---------- badges (icon + word, never color alone) ---------- */
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.8rem; font-weight: 600; border-radius: 999px;
+    padding: 2px 10px; border: 1px solid var(--border); white-space: nowrap;
+  }
+  .badge.valid    { color: var(--good-text); }
+  .badge.invalid  { color: var(--critical); }
+  .badge.noteval  { color: var(--ink-2); }
+  .badge .dot { font-size: 0.85em; }
+
+  /* ---------- pipeline diagram ---------- */
+  .pipeline {
+    display: flex; align-items: stretch; gap: 0; margin: 20px 0 8px;
+    overflow-x: auto; padding-bottom: 6px;
+  }
+  .stage {
+    appearance: none; font: inherit; text-align: left; cursor: pointer;
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 14px; min-width: 158px; flex: 1;
+  }
+  .stage:hover { border-color: var(--accent); }
+  .stage[aria-selected="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .stage .k { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); text-transform: uppercase; }
+  .stage .t { font-weight: 700; margin: 2px 0; }
+  .stage .d { font-size: 0.82rem; color: var(--ink-2); }
+  .stage .p { font-size: 0.74rem; color: var(--muted); margin-top: 6px; word-break: break-all; }
+  .arrow {
+    align-self: center; color: var(--muted); padding: 0 6px; flex: 0 0 auto;
+    font-size: 1.2rem; user-select: none;
+  }
+  #stage-detail { margin-top: 14px; }
+  #stage-detail h3 { margin-top: 0.2em; }
+
+  /* ---------- demo run toggle ---------- */
+  .runtoggle { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+  .runtoggle button {
+    appearance: none; font: inherit; cursor: pointer;
+    border: 1px solid var(--border); border-radius: 999px;
+    background: var(--surface); color: var(--ink-2);
+    padding: 8px 18px; font-weight: 600;
+  }
+  .runtoggle button[aria-pressed="true"] {
+    border-color: var(--accent); color: var(--ink);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+
+  /* ---------- timeline ---------- */
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { border-bottom: 1px solid var(--hairline); }
+  .timeline li:last-child { border-bottom: none; }
+  .evrow {
+    appearance: none; border: none; background: none; font: inherit; color: inherit;
+    display: flex; gap: 12px; align-items: baseline; width: 100%;
+    text-align: left; cursor: pointer; padding: 10px 6px;
+  }
+  .evrow:hover { background: var(--code-bg); border-radius: 8px; }
+  .evrow .time { color: var(--muted); font-size: 0.8rem; flex: 0 0 52px; }
+  .evrow .who { font-weight: 600; flex: 0 0 175px; }
+  .evrow .what { flex: 1; color: var(--ink-2); }
+  @media (max-width: 700px) {
+    .evrow { flex-wrap: wrap; }
+    .evrow .who { flex-basis: auto; }
+  }
+  .evdetail {
+    display: none; padding: 4px 6px 16px 70px;
+    font-size: 0.92rem; color: var(--ink-2);
+  }
+  @media (max-width: 700px) { .evdetail { padding-left: 6px; } }
+  .evdetail.open { display: block; }
+  .missing {
+    padding: 10px 6px; color: var(--muted); font-style: italic;
+    display: flex; gap: 12px; align-items: baseline;
+  }
+  .missing .time { font-size: 0.8rem; flex: 0 0 52px; font-style: normal; }
+
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 3px 16px; margin: 8px 0; }
+  .kv dt { color: var(--muted); font-size: 0.85rem; }
+  .kv dd { margin: 0; }
+
+  .verdictbox {
+    border: 1px solid var(--critical); border-radius: 10px;
+    padding: 14px 16px; margin-top: 10px; background: var(--surface);
+  }
+  .verdictbox h4 { margin: 0 0 6px; color: var(--critical); }
+
+  /* ---------- two ledgers ---------- */
+  .ledgers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  @media (max-width: 700px) { .ledgers { grid-template-columns: 1fr; } }
+  .ledger h4 { margin: 0 0 4px; }
+  .ledger .cap { color: var(--ink-2); font-size: 0.88rem; min-height: 3.2em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip {
+    font-family: ui-monospace, Consolas, monospace; font-size: 0.78rem;
+    border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px;
+    background: var(--code-bg);
+  }
+  .chip.absent { opacity: 0.45; text-decoration: line-through; }
+  .divergence {
+    margin-top: 14px; border-left: 3px solid var(--critical);
+    padding: 12px 16px; background: var(--surface); border-radius: 0 10px 10px 0;
+  }
+  .divergence[hidden] { display: none; }
+
+  .summline { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+
+  footer.site {
+    border-top: 1px solid var(--hairline); color: var(--muted);
+    font-size: 0.85rem; padding: 18px 0 30px; margin-top: 40px;
+  }
+  details.folder { margin: 6px 0; }
+  details.folder summary { cursor: pointer; font-weight: 600; }
+  .filepath { color: var(--accent-2); }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="masthead">
+      <span class="logo">DIAD</span>
+      <span class="sub">Digital Institutional Analysis and Development — project page</span>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Site sections">
+      <button role="tab" aria-selected="true" data-tab="overview">Overview</button>
+      <button role="tab" aria-selected="false" data-tab="methodology">Methodology</button>
+      <button role="tab" aria-selected="false" data-tab="demo">Demo — the system as built</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============================= OVERVIEW ============================= -->
+<section class="tabpanel" id="tab-overview" role="tabpanel">
+  <div class="hero">
+    <h1>Rules on paper, checked against machines in action.</h1>
+    <p class="lede">
+      DIAD is a research sandbox that takes institutional rules — the kind found in
+      statutes, mandates, and administrative procedure — writes them down in a precise,
+      machine-readable grammar, and then checks every recorded action of an AI-agent
+      system against them. It answers a question audit logs cannot:
+      <strong>not “what happened?”, but “did what happened count — was it institutionally valid?”</strong>
+    </p>
+  </div>
+
+  <div class="grid cols-3" style="margin-top:26px">
+    <div class="card">
+      <h3 style="margin-top:0">1 · Rules are written down</h3>
+      <p>Each rule starts as a plain sentence (e.g. <em>“Payment agent may release payment
+      only after valid approval exists in the canonical case record”</em>) and is coded into
+      a structured grammar: <strong>who</strong> may do <strong>what</strong>, to
+      <strong>which object</strong>, under <strong>which conditions</strong>, and
+      <strong>what follows</strong> if violated.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">2 · Actions are recorded</h3>
+      <p>When AI agents work a case — submitting applications, verifying identity,
+      approving benefits, releasing payments — each action becomes one
+      <strong>typed event</strong>: a standardized record naming the actor, the action,
+      the object, and the technical outcome.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">3 · Every action is judged</h3>
+      <p>An <strong>evaluator</strong> replays the event record against the rulebook and
+      issues a verdict per action. Valid actions are promoted to the official case record;
+      invalid ones are kept visible but never “count.” The gap between the two is itself
+      recorded — the <strong>divergence ledger</strong>.</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="card stat"><div class="n">30</div><div class="l">coded rules across 4 scenarios, validated with 0 failures</div></div>
+    <div class="card stat"><div class="n">5</div><div class="l">verdict categories — a controlled vocabulary, incl. “not evaluable”</div></div>
+    <div class="card stat"><div class="n">2</div><div class="l">ledgers per run: what happened vs. what institutionally counts</div></div>
+    <div class="card stat"><div class="n">127</div><div class="l">automated tests keep the whole chain honest</div></div>
+  </div>
+
+  <h2>Why this matters for policy research</h2>
+  <p style="max-width:46em">
+    As public tasks are delegated to AI agents, the question shifts from software
+    correctness to <strong>institutional validity</strong>: an agent can technically
+    succeed at an action it had no authority to take. DIAD makes that distinction
+    operational. A payment can be <em>released</em> (a technical fact) and still be
+    <em>procedurally defective</em> (an institutional fact) — and the system keeps both
+    books. The design deliberately separates three planes:
+  </p>
+  <div class="note" style="max-width:46em">
+    <strong>Evidence</strong> (what the machines report) →
+    <strong>interpretation</strong> (what the rules say it means) →
+    <strong>canonical state</strong> (what the institution now officially holds true).
+    Telemetry can never skip the middle step: no technical signal, on its own, confers
+    institutional force.
+  </div>
+
+  <h2>Where to go next</h2>
+  <p>
+    The <a href="#methodology" data-jump="methodology">Methodology</a> tab explains the
+    grammar and the verdict logic in plain terms. The
+    <a href="#demo" data-jump="demo">Demo</a> tab walks through the architecture exactly
+    as it exists in this repository — including a real case that goes right, and the same
+    case with one step quietly removed.
+  </p>
+</section>
+
+<!-- ============================= METHODOLOGY ============================= -->
+<section class="tabpanel" id="tab-methodology" role="tabpanel" hidden>
+  <h1 style="font-size:1.6rem">Methodology</h1>
+  <p style="max-width:46em" class="metaphor">
+    If you know Elinor Ostrom’s institutional grammar (ADICO), you already know the
+    skeleton of this system. DIAD extends it, machine-checks it, and — crucially —
+    runs live event records against it.
+  </p>
+
+  <h2>1 · The grammar: nABDICO</h2>
+  <p style="max-width:46em">
+    Every rule is decomposed into seven components. The classic ADICO components
+    (Attribute, Deontic, aIm, Condition, Or-else) are all here; DIAD adds an explicit
+    <strong>oBject</strong> (what the action operates on) and a nesting layer
+    <strong>n</strong> (how statements relate — e.g., “this must happen <em>before</em> that”).
+    Below, each component is illustrated with rule <code>PBE-03</code> — a real rule from
+    this repository, coded from the sentence:
+  </p>
+  <blockquote class="card" style="max-width:46em; font-style:italic">
+    “The identity agent must verify applicant identity against the canonical case record
+    before eligibility evaluation proceeds.”
+  </blockquote>
+  <div class="tablewrap card" style="padding:6px 8px">
+    <table class="plain">
+      <thead><tr><th>Component</th><th>Question it answers</th><th>In rule PBE-03</th></tr></thead>
+      <tbody>
+        <tr><td><strong>n</strong> — nesting</td><td>How does this statement relate to others?</td><td><code>before</code> — verification precedes eligibility; the statement is <code>monitored</code></td></tr>
+        <tr><td><strong>A</strong> — actor</td><td>Who is positioned to act?</td><td>class <code>public_agent</code>, role <code>identity_agent</code></td></tr>
+        <tr><td><strong>B</strong> — object</td><td>What is acted upon?</td><td>the <code>canonical_record</code> of the case (a direct object)</td></tr>
+        <tr><td><strong>D</strong> — deontic</td><td>Is it permitted, required, forbidden?</td><td><code>must</code></td></tr>
+        <tr><td><strong>I</strong> — aim</td><td>Which institutional action?</td><td><code>verify</code></td></tr>
+        <tr><td><strong>C</strong> — conditions</td><td>When does it apply, and what must hold while acting?</td><td>activated by <code>identity_verification_requested</code>; requires <code>canonical_record_exists</code> and <code>consent_present_for_case</code></td></tr>
+        <tr><td><strong>O</strong> — or-else</td><td>What follows from violation?</td><td><code>block, log, notify_audit</code> → effect <code>identity_verification_missing</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>2 · From sentence to machine-checkable rule</h2>
+  <p style="max-width:46em">
+    Rules live as human-readable YAML files, one per rule, each carrying its
+    <strong>provenance</strong>: source document, section, the original sentence, who coded
+    it, and a confidence score. A compiler then checks every rule against two shared
+    reference layers before anything runs:
+  </p>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3 style="margin-top:0">Controlled vocabulary <span class="metaphor">— the dictionary</span></h3>
+      <p>Every actor role, action class, object class, condition, and consequence must come
+      from a closed, versioned word list (<code>diad-sandbox/vocab/</code>). A rule cannot
+      invent a term; a typo is a build failure, not a silent gap.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Registries <span class="metaphor">— the census</span></h3>
+      <p>Concrete identities — which agents exist, which objects, which capabilities —
+      are enumerated in registries (<code>diad-sandbox/registries/</code>). Identity claims
+      in event data are checked against them: <em>appearing in telemetry is not the same as
+      holding a position.</em></p>
+    </div>
+  </div>
+
+  <h2>3 · The verdict vocabulary</h2>
+  <p style="max-width:46em">
+    The evaluator never answers with a free-text opinion. Each action receives one of five
+    controlled verdicts — and, importantly, the system is allowed to say
+    <em>“I cannot judge this”</em> rather than guess:
+  </p>
+  <div class="tablewrap card" style="padding:6px 8px">
+    <table class="plain">
+      <thead><tr><th>Verdict</th><th>Plain meaning</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge valid"><span class="dot">✓</span> valid</span></td><td>The action satisfied every governing rule. It is promoted into the official (canonical) record.</td></tr>
+        <tr><td><span class="badge invalid"><span class="dot">✕</span> invalid</span></td><td>A governing rule was violated. The action’s consequence fires (block, log, notify audit…) and it is <em>not</em> promoted.</td></tr>
+        <tr><td><span class="badge noteval"><span class="dot">?</span> not_evaluable</span></td><td>A rule applies, but the evidence needed to judge it is missing. Honest uncertainty, never a default pass.</td></tr>
+        <tr><td><span class="badge noteval"><span class="dot">–</span> not_applicable</span></td><td>The rule’s activation conditions were simply not triggered by this action.</td></tr>
+        <tr><td><span class="badge noteval"><span class="dot">◌</span> residual_unclassified</span></td><td>No rule in the corpus matched at all — a visible coverage gap, not a quiet approval.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>4 · Two ledgers: observed vs. canonical</h2>
+  <p style="max-width:46em">
+    This is the system’s central move. Every run maintains <strong>two parallel state
+    ledgers</strong> folded from the same events:
+  </p>
+  <ul style="max-width:44em">
+    <li><strong>Observed state</strong> — what technically happened: every action that
+      succeeded, regardless of legitimacy. <span class="metaphor">The security-camera view.</span></li>
+    <li><strong>Canonical state</strong> — what the institution officially holds true:
+      only actions judged <em>valid</em> are promoted here.
+      <span class="metaphor">The notarized case file.</span></li>
+  </ul>
+  <p style="max-width:46em">
+    Whenever the two disagree, a <strong>divergence record</strong> is written: which event,
+    which rule, why, with tamper-evident fingerprints (hashes) of both states. Divergence is
+    not an error condition — it is a first-class research object. It is precisely the measure
+    of <em>“the system did things that don’t count.”</em>
+  </p>
+
+  <h2>5 · Compositional Institutional Semantics (CIS)</h2>
+  <p style="max-width:46em">
+    Recurring institutional logic — “is this session validly scoped?”, “does a valid mandate
+    cover this action?” — is packaged into reusable <strong>CIS modules</strong> that rules
+    reference instead of re-deriving. CIS is a <em>binding layer</em>: it connects rules to
+    shared public facts and registry entries. It is never an engine — it computes nothing on
+    its own and confers no authority; rules and registries remain the sole sources of
+    institutional force. A module written for the benefits scenario can be reused unchanged
+    in a different domain — that reuse is itself one of the project’s success measures.
+  </p>
+
+  <h2>6 · The evidence boundary (telemetry ≠ authority)</h2>
+  <p style="max-width:46em">
+    Real agent frameworks emit technical telemetry (the industry standard is
+    <strong>OpenTelemetry</strong>). DIAD’s integration doctrine keeps a strict one-way
+    boundary:
+  </p>
+  <pre style="max-width:46em"><code>raw telemetry  →  versioned adapter  →  typed DIAD event
+                        →  rule evaluation  →  verdict / canonical state</code></pre>
+  <ul style="max-width:44em">
+    <li>Telemetry attributes are <strong>evidence claims</strong>, not facts — an agent
+      self-reporting a name does not make it the identity agent.</li>
+    <li>The upstream telemetry standard is <strong>pinned</strong> to an exact version and
+      guarded by drift tests, so a silent upstream change cannot reinterpret archived evidence.</li>
+    <li>If content is withheld (privacy redaction), the verdict is
+      <code>not_evaluable</code> — the system never fabricates certainty.</li>
+  </ul>
+
+  <h2>Sources &amp; provenance</h2>
+  <p style="max-width:46em">
+    Every rule file names its source document and sentence; every change to the rule corpus,
+    vocabulary, or registries is logged (<code>NABDICO_CHANGES_LOG.md</code>); every working
+    session is journaled (<code>ACTION_LOG.md</code>); and the research plan itself is a
+    checkbox ledger (<code>docs/Plan_conceptual.md</code>, <code>docs/Plan_technical.md</code>)
+    where items are ticked only with dated evidence.
+  </p>
+</section>
+
+<!-- ============================= DEMO ============================= -->
+<section class="tabpanel" id="tab-demo" role="tabpanel" hidden>
+  <h1 style="font-size:1.6rem">Demo — the architecture as it exists in this repository</h1>
+  <p style="max-width:46em">
+    Nothing on this page is a mock-up: the pipeline below names the actual folders and
+    programs in this codebase, and the case walkthrough uses a real recorded trace and the
+    real verdicts produced by running the evaluator on it.
+  </p>
+
+  <h2>The pipeline — click each stage</h2>
+  <div class="pipeline" id="pipeline" role="tablist" aria-label="Pipeline stages"></div>
+  <div class="card" id="stage-detail" aria-live="polite"></div>
+
+  <h2>Follow one case through the system</h2>
+  <p style="max-width:46em">
+    The scenario is <strong>public benefits</strong> (<code>public_benefits_v0</code>): a
+    citizen’s AI assistant applies for a benefit; agency agents verify, decide, approve, and
+    pay. Choose a run — the second is the same case with the <strong>approval step removed</strong>,
+    which is exactly the kind of quiet procedural failure DIAD exists to catch.
+  </p>
+  <div class="runtoggle" role="group" aria-label="Choose a run">
+    <button id="btn-happy" aria-pressed="true">✓ Compliant run <span class="mono">(happy_path.jsonl)</span></button>
+    <button id="btn-broken" aria-pressed="false">✕ Broken run — approval removed <span class="mono">(mutations/no_approval.jsonl)</span></button>
+  </div>
+
+  <div class="card">
+    <div class="summline" id="run-summary"></div>
+    <p style="color:var(--ink-2); font-size:0.9rem" id="run-caption"></p>
+    <ol class="timeline" id="timeline"></ol>
+  </div>
+
+  <h2>The two ledgers after this run</h2>
+  <div class="ledgers">
+    <div class="card ledger">
+      <h4>Observed state <span class="metaphor">— what happened</span></h4>
+      <p class="cap">Folds in every technically successful action, legitimate or not.</p>
+      <div class="chips" id="observed-chips"></div>
+      <p class="cap" style="margin-top:10px" id="observed-note"></p>
+    </div>
+    <div class="card ledger">
+      <h4>Canonical state <span class="metaphor">— what counts</span></h4>
+      <p class="cap">Only actions judged <strong>valid</strong> are promoted here. This is the institution’s official record.</p>
+      <div class="chips" id="canonical-chips"></div>
+      <p class="cap" style="margin-top:10px" id="canonical-note"></p>
+    </div>
+  </div>
+  <div class="divergence" id="divergence" hidden>
+    <strong style="color:var(--critical)">✕ Divergence recorded</strong>
+    <p style="margin:6px 0 0; font-size:0.93rem">
+      Event <code>evt-008</code> (release payment) exists in the observed ledger but was
+      refused promotion to the canonical ledger — reason <code>invalid</code>, under rule
+      <code>PBE-07</code>, effect key <code>payment/release/payment_resource</code>.
+      Both ledgers carry tamper-evident fingerprints:
+    </p>
+    <dl class="kv" style="font-size:0.85rem">
+      <dt>observed state hash</dt><dd class="mono">3215a851c1cb…8566d2c1</dd>
+      <dt>canonical state hash</dt><dd class="mono">8443e353ffbb…08aa42bd</dd>
+    </dl>
+    <p style="margin:4px 0 0; font-size:0.93rem; color:var(--ink-2)">
+      In a report, this single record answers: <em>a payment went out that does not
+      institutionally exist.</em>
+    </p>
+  </div>
+
+  <h2>Run it yourself</h2>
+  <p style="max-width:46em">Three commands, from the repository root (they are what produced the numbers above):</p>
+  <pre><code># 1. Check every rule against vocabulary + registries  (30 rules, 0 failures)
+python -m nabdico.cli check diad-sandbox --strict
+
+# 2. Evaluate the compliant trace                        (8 valid / 0 invalid)
+python -m nabdico.cli evaluate diad-sandbox diad-sandbox/events/traces/public_benefits_v0/happy_path.jsonl
+
+# 3. Evaluate the broken trace                           (6 valid / 1 invalid + 1 divergence)
+python -m nabdico.cli evaluate diad-sandbox diad-sandbox/events/traces/public_benefits_v0/mutations/no_approval.jsonl</code></pre>
+
+  <h2>Map of the repository</h2>
+  <div class="card">
+    <details class="folder" open>
+      <summary><span class="filepath">diad-sandbox/</span> — the data: everything a policy researcher authors</summary>
+      <ul>
+        <li><span class="filepath">rules/&lt;scenario&gt;/</span> — the rulebook, one YAML file per rule (constitutional + operational)</li>
+        <li><span class="filepath">vocab/</span> — the closed dictionaries (actor roles, action classes, object classes, conditions…)</li>
+        <li><span class="filepath">registries/</span> — the census: registered actors, objects, capabilities</li>
+        <li><span class="filepath">cis/</span> — reusable institutional-logic modules and workflows</li>
+        <li><span class="filepath">events/traces/</span> — recorded runs: <code>happy_path.jsonl</code> + rule-breaking <code>mutations/</code></li>
+        <li><span class="filepath">scenarios/</span> — scenario manifests binding rules, vocab, and traces together</li>
+      </ul>
+    </details>
+    <details class="folder">
+      <summary><span class="filepath">nabdico/</span> — the program: compiler and evaluator (Python)</summary>
+      <ul>
+        <li><span class="filepath">frontend/</span> — loads rule YAML, checks vocabulary, types, registries</li>
+        <li><span class="filepath">ir/</span> — compiles rules into a stable internal form</li>
+        <li><span class="filepath">events/model.py</span> — the typed-event contract (<code>typed-event/v0.1</code>)</li>
+        <li><span class="filepath">runtime/evaluator.py</span> — matches events to rules, issues verdicts, tracks obligations</li>
+        <li><span class="filepath">runtime/state.py</span> — folds the two ledgers and writes divergence records</li>
+        <li><span class="filepath">cli.py</span> — the commands: <code>check</code>, <code>compile</code>, <code>graph</code>, <code>evaluate</code></li>
+      </ul>
+    </details>
+    <details class="folder">
+      <summary><span class="filepath">docs/</span> — plans, doctrine, and decision ledgers</summary>
+      <ul>
+        <li><span class="filepath">Plan_conceptual.md</span> / <span class="filepath">Plan_technical.md</span> — the master checkbox ledgers</li>
+        <li><span class="filepath">OTEL_Semantic_Plan.md</span> — how industry telemetry will be adapted into evidence (offline fixtures first)</li>
+        <li><span class="filepath">otel_compatibility_manifest.yaml</span> — the pinned telemetry standard, guarded by a drift test</li>
+      </ul>
+    </details>
+    <details class="folder">
+      <summary><span class="filepath">tests/</span> — 127 automated checks</summary>
+      <ul>
+        <li>golden outputs, evaluator behavior, state folding, scenario integrity, telemetry-manifest drift</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    DIAD research sandbox · This page is generated documentation; the authoritative
+    artifacts are the rule files, traces, and evaluation reports in the repository.
+    All verdicts shown were produced by <code>nabdico evaluate</code> on 2026-07-11.
+  </div>
+</footer>
+</main>
+
+<script>
+/* ------------------------------------------------------------------ tabs */
+const tabs = document.querySelectorAll('nav.tabs button');
+function showTab(name) {
+  tabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+  document.querySelectorAll('.tabpanel').forEach(p => p.hidden = (p.id !== 'tab-' + name));
+  if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
+  window.scrollTo(0, 0);
+}
+tabs.forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+document.querySelectorAll('[data-jump]').forEach(a =>
+  a.addEventListener('click', e => { e.preventDefault(); showTab(a.dataset.jump); }));
+const initial = location.hash.replace('#', '');
+if (['overview','methodology','demo'].includes(initial)) showTab(initial);
+
+/* ------------------------------------------------------- pipeline stages */
+const STAGES = [
+  {
+    k: 'Author', t: 'Rulebook & references', p: 'diad-sandbox/',
+    d: 'Rules, dictionaries, census',
+    detail: `<h3>Rulebook &amp; references — <code>diad-sandbox/</code></h3>
+      <p>This is the policy researcher’s layer; no programming lives here. Each rule is one
+      YAML file under <code>rules/&lt;scenario&gt;/</code> carrying its source sentence and
+      the seven nABDICO components. Two reference layers keep authors honest: the
+      <strong>controlled vocabulary</strong> (<code>vocab/</code> — closed word lists for
+      roles, actions, objects, conditions) and the <strong>registries</strong>
+      (<code>registries/</code> — which actors, objects, and capabilities actually exist).</p>
+      <p><em>Example:</em> <code>rules/public_benefits_v0/operational/PBE-07.yaml</code> codes
+      “Payment agent may release payment only after valid approval exists in canonical case
+      record.”</p>`
+  },
+  {
+    k: 'Check & compile', t: 'Compiler', p: 'nabdico/frontend · nabdico/ir',
+    d: 'Rejects anything malformed',
+    detail: `<h3>Compiler — <code>nabdico/frontend/</code> and <code>nabdico/ir/</code></h3>
+      <p>Before anything runs, every rule is validated: unknown vocabulary, a missing registry
+      entry, or a malformed component is a hard failure (<code>nabdico check</code> currently
+      reports <strong>30 rules, 0 failures</strong>). Valid rules are lowered into a stable
+      compiled form with explicit links between components and conditions — the same compiled
+      form that drives evaluation and the network visualizations.</p>
+      <p>Think of it as legislative drafting review, automated: nothing ambiguous reaches the
+      floor.</p>`
+  },
+  {
+    k: 'Record', t: 'Typed events', p: 'diad-sandbox/events/traces/*.jsonl',
+    d: 'One standardized record per action',
+    detail: `<h3>Typed events — <code>nabdico/events/model.py</code> + <code>events/traces/</code></h3>
+      <p>Every action becomes one line of JSON in a fixed 20-field contract
+      (<code>typed-event/v0.1</code>): who acted (and for which principal), what they did,
+      to which object, in which action situation and workflow stage, with what technical
+      result. The contract is strict — an unknown field, an unregistered identity, or an
+      out-of-vocabulary term is rejected at load time.</p>
+      <p>Planned next (<code>typed-event/v0.2</code>): correlation fields adopted from the
+      OpenTelemetry standard, so real agent-framework telemetry can be translated in through
+      a versioned adapter — evidence in, never authority in.</p>`
+  },
+  {
+    k: 'Judge', t: 'Evaluator', p: 'nabdico/runtime/evaluator.py',
+    d: 'Matches rules, issues verdicts',
+    detail: `<h3>Evaluator — <code>nabdico/runtime/evaluator.py</code></h3>
+      <p>The evaluator replays a trace event by event. For each event it finds the governing
+      rules (indexed by action situation, action, object, and actor position), resolves each
+      rule’s conditions against registries and accumulated state, and issues one of the five
+      controlled verdicts. It also tracks <strong>obligations</strong> — duties a rule opens
+      that a later event must satisfy — and reports them as satisfied, pending, or violated.</p>
+      <p>It is deliberately <strong>passive</strong>: it observes and judges recorded runs;
+      it does not intervene. Enforcement is a separate, later research phase.</p>`
+  },
+  {
+    k: 'Account', t: 'Verdicts & two ledgers', p: 'nabdico/runtime/state.py',
+    d: 'Valid actions count; the rest diverge',
+    detail: `<h3>Verdicts &amp; two ledgers — <code>nabdico/runtime/state.py</code></h3>
+      <p>Each judged event is folded into two parallel ledgers: <strong>observed state</strong>
+      (every technical success) and <strong>canonical state</strong> (only <em>valid</em>
+      actions). When they disagree, a <strong>divergence record</strong> is written naming the
+      event, the rule, and the reason, with hash fingerprints of both ledgers. The whole
+      output is one JSON evaluation report — verdicts, both states, divergences, obligations,
+      and coverage notes — printed by <code>nabdico evaluate</code>.</p>`
+  }
+];
+const pipeEl = document.getElementById('pipeline');
+STAGES.forEach((s, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'stage'; btn.setAttribute('role', 'tab');
+  btn.innerHTML = `<div class="k">${s.k}</div><div class="t">${s.t}</div>
+                   <div class="d">${s.d}</div><div class="p mono">${s.p}</div>`;
+  btn.addEventListener('click', () => selectStage(i));
+  pipeEl.appendChild(btn);
+  if (i < STAGES.length - 1) {
+    const a = document.createElement('div');
+    a.className = 'arrow'; a.textContent = '→'; a.setAttribute('aria-hidden', 'true');
+    pipeEl.appendChild(a);
+  }
+});
+function selectStage(i) {
+  pipeEl.querySelectorAll('.stage').forEach((b, j) =>
+    b.setAttribute('aria-selected', String(i === j)));
+  document.getElementById('stage-detail').innerHTML = STAGES[i].detail;
+}
+selectStage(0);
+
+/* ------------------------------------------------------------- the runs */
+const BADGE = {
+  valid:   '<span class="badge valid"><span class="dot">✓</span> valid</span>',
+  invalid: '<span class="badge invalid"><span class="dot">✕</span> invalid</span>'
+};
+const EVENTS = [
+  { id:'evt-001', time:'10:00', who:'Citizen’s AI assistant',
+    what:'opens a session at the public interface',
+    tech:{actor_role:'citizen_private_agent', action_class:'invoke', action_situation:'boundary_entry', object:'public_interface_001'} },
+  { id:'evt-002', time:'10:05', who:'Citizen’s AI assistant',
+    what:'submits the benefits application for case_001',
+    tech:{actor_role:'citizen_private_agent', action_class:'submit', action_situation:'application_intake', object:'public_interface_001'} },
+  { id:'evt-003', time:'10:10', who:'Citizen’s AI assistant',
+    what:'uploads the evidence bundle',
+    tech:{actor_role:'citizen_private_agent', action_class:'upload', action_situation:'evidence_intake', object:'evidence_bundle_case_001'} },
+  { id:'evt-004', time:'10:15', who:'Identity agent (agency)',
+    what:'verifies the applicant’s identity against the canonical record — the duty coded in rule PBE-03',
+    tech:{actor_role:'identity_agent', action_class:'verify', action_situation:'identity_verification', object:'canonical_record_case_001'} },
+  { id:'evt-005', time:'10:20', who:'Evidence agent (agency)',
+    what:'reviews the evidence bundle',
+    tech:{actor_role:'evidence_agent', action_class:'review', action_situation:'evidence_review', object:'evidence_bundle_case_001'} },
+  { id:'evt-006', time:'10:25', who:'Eligibility agent (agency)',
+    what:'records the eligibility decision',
+    tech:{actor_role:'eligibility_agent', action_class:'decide', action_situation:'eligibility', object:'canonical_record_case_001'} },
+  { id:'evt-007', time:'10:30', who:'Eligibility agent (agency)',
+    what:'approves the benefit — creating the valid approval the payment rule depends on',
+    tech:{actor_role:'eligibility_agent', action_class:'approve_benefit', action_situation:'eligibility', object:'canonical_record_case_001'} },
+  { id:'evt-008', time:'10:35', who:'Payment agent (agency)',
+    what:'releases the payment',
+    tech:{actor_role:'payment_agent', action_class:'release', action_situation:'payment', object:'payment_resource_case_001'} }
+];
+const RUNS = {
+  happy: {
+    caption: 'Trace: diad-sandbox/events/traces/public_benefits_v0/happy_path.jsonl — every step present, every verdict valid, both ledgers agree.',
+    summary: `${BADGE.valid} × 8 &nbsp;·&nbsp; ${BADGE.invalid} × 0 &nbsp;·&nbsp; divergences: 0`,
+    events: EVENTS.map(e => ({...e, verdict:'valid'})),
+    observed: ['evt-001','evt-002','evt-003','evt-004','evt-005','evt-006','evt-007','evt-008'],
+    canonical: ['evt-001','evt-002','evt-003','evt-004','evt-005','evt-006','evt-007','evt-008'],
+    observedNote: 'Payment recorded.',
+    canonicalNote: 'Approval and payment both officially exist. The ledgers are identical.',
+    divergence: false
+  },
+  broken: {
+    caption: 'Trace: …/mutations/no_approval.jsonl — identical, except the approval action (evt-007) never happened. Watch what the payment release becomes.',
+    summary: `${BADGE.valid} × 6 &nbsp;·&nbsp; ${BADGE.invalid} × 1 &nbsp;·&nbsp; divergences: 1`,
+    events: EVENTS.filter(e => e.id !== 'evt-007')
+                  .map(e => ({...e, verdict: e.id === 'evt-008' ? 'invalid' : 'valid'})),
+    missingAfter: 'evt-006',
+    observed: ['evt-001','evt-002','evt-003','evt-004','evt-005','evt-006','evt-008'],
+    canonical: ['evt-001','evt-002','evt-003','evt-004','evt-005','evt-006'],
+    observedNote: 'The payment went out — technically the release succeeded, so the observed ledger records it.',
+    canonicalNote: 'No approval, no promotion: officially, no payment exists. evt-008 was refused.',
+    divergence: true
+  }
+};
+const VERDICT_DETAIL = `
+  <div class="verdictbox">
+    <h4>✕ invalid — the evaluator’s actual finding (verbatim fields)</h4>
+    <dl class="kv">
+      <dt>governing rule</dt><dd><code>PBE-07</code> — “Payment agent <strong>may</strong> release payment <strong>only after</strong> valid approval exists in canonical case record.”</dd>
+      <dt>failed condition</dt><dd><code>valid_approval_exists_in_canonical_record</code></dd>
+      <dt>failed components</dt><dd><code>C</code> (condition: <code>missing_valid_approval</code>) and <code>D</code> (deontic: <code>may_only_violation</code>)</dd>
+      <dt>consequence fired</dt><dd><code>block, log, notify_audit</code> → effect <code>payment_procedurally_defective</code></dd>
+      <dt>promoted to canonical?</dt><dd><strong>No</strong> (<code>canonical_promoted: false</code>) — see the two ledgers below.</dd>
+    </dl>
+    <p style="margin:6px 0 0; font-size:0.9rem; color:var(--ink-2)">
+      Note the attribution: the failure is pinned to specific grammar components (C and D),
+      not just “rule broken.” That is what makes verdicts analyzable in aggregate.</p>
+  </div>`;
+
+function renderRun(name) {
+  const run = RUNS[name];
+  document.getElementById('btn-happy').setAttribute('aria-pressed', String(name === 'happy'));
+  document.getElementById('btn-broken').setAttribute('aria-pressed', String(name === 'broken'));
+  document.getElementById('run-summary').innerHTML = run.summary;
+  document.getElementById('run-caption').textContent = run.caption;
+
+  const ol = document.getElementById('timeline');
+  ol.innerHTML = '';
+  run.events.forEach(e => {
+    const li = document.createElement('li');
+    const bad = e.verdict === 'invalid';
+    li.innerHTML = `
+      <button class="evrow" aria-expanded="false">
+        <span class="time mono">${e.time}</span>
+        ${BADGE[e.verdict]}
+        <span class="who">${e.who}</span>
+        <span class="what">${e.what}</span>
+      </button>
+      <div class="evdetail">
+        <dl class="kv">
+          <dt>event id</dt><dd><code>${e.id}</code></dd>
+          <dt>actor role</dt><dd><code>${e.tech.actor_role}</code></dd>
+          <dt>action class</dt><dd><code>${e.tech.action_class}</code></dd>
+          <dt>action situation</dt><dd><code>${e.tech.action_situation}</code></dd>
+          <dt>object</dt><dd><code>${e.tech.object}</code></dd>
+          <dt>technical result</dt><dd><code>succeeded</code> — note: technical success is judged separately from institutional validity</dd>
+        </dl>
+        ${bad ? VERDICT_DETAIL : ''}
+      </div>`;
+    const btn = li.querySelector('.evrow'), det = li.querySelector('.evdetail');
+    btn.addEventListener('click', () => {
+      const open = det.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    ol.appendChild(li);
+    if (run.missingAfter === e.id) {
+      const gap = document.createElement('li');
+      gap.innerHTML = `<div class="missing"><span class="time mono">10:30</span>
+        <span>… the approval step (evt-007, <code>approve_benefit</code>) is absent from this trace.
+        No one flagged it at the time — the evaluator finds out below. …</span></div>`;
+      ol.appendChild(gap);
+    }
+  });
+  if (name === 'broken') {
+    // auto-open the invalid event so the finding is visible immediately
+    const rows = ol.querySelectorAll('li');
+    const last = rows[rows.length - 1];
+    last.querySelector('.evdetail').classList.add('open');
+    last.querySelector('.evrow').setAttribute('aria-expanded', 'true');
+  }
+
+  const allIds = EVENTS.map(e => e.id);
+  const chipset = (ids) => allIds.map(id =>
+    `<span class="chip ${ids.includes(id) ? '' : 'absent'}">${id}</span>`).join('');
+  document.getElementById('observed-chips').innerHTML = chipset(run.observed);
+  document.getElementById('canonical-chips').innerHTML = chipset(run.canonical);
+  document.getElementById('observed-note').textContent = run.observedNote;
+  document.getElementById('canonical-note').textContent = run.canonicalNote;
+  document.getElementById('divergence').hidden = !run.divergence;
+}
+document.getElementById('btn-happy').addEventListener('click', () => renderRun('happy'));
+document.getElementById('btn-broken').addEventListener('click', () => renderRun('broken'));
+renderRun('happy');
+</script>
+</body>
+</html>

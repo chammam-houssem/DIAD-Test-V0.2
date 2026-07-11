@@ -1,0 +1,47 @@
+{
+  "_fixture": {
+    "status": "draft",
+    "purpose": "WP-3 groundwork: minimal OTLP-JSON trace with one execute_tool span carrying the attributes docs/otel_compatibility_manifest.yaml declares required. Not yet normalization-tested (that is WP-4); consumed only by tests/test_otel_manifest.py for spec-lock drift visibility.",
+    "manifest": "docs/otel_compatibility_manifest.yaml",
+    "pinned_commit": "63f8200eee093730ce845d26ce2aafb621b0807e",
+    "raw_ref_note": "Per D-10, offline fixtures use repo-relative file refs until TBD-17 defines the content-addressed store."
+  },
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": { "stringValue": "diad-fixture-agent" } },
+          { "key": "service.namespace", "value": { "stringValue": "diad-sandbox" } }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "fixture.instrumentation.genai",
+            "version": "0.0.1"
+          },
+          "spans": [
+            {
+              "traceId": "5b8efff798038103d269b633813fc60c",
+              "spanId": "eee19b7ec3c1b174",
+              "parentSpanId": "",
+              "name": "execute_tool search_documents",
+              "kind": 1,
+              "startTimeUnixNano": "1783190400000000000",
+              "endTimeUnixNano": "1783190400250000000",
+              "attributes": [
+                { "key": "gen_ai.operation.name", "value": { "stringValue": "execute_tool" } },
+                { "key": "gen_ai.provider.name", "value": { "stringValue": "fixture-provider" } },
+                { "key": "gen_ai.tool.name", "value": { "stringValue": "search_documents" } },
+                { "key": "gen_ai.tool.call.id", "value": { "stringValue": "call_fixture_0001" } },
+                { "key": "gen_ai.agent.id", "value": { "stringValue": "agent-caseworker-01" } },
+                { "key": "gen_ai.agent.name", "value": { "stringValue": "caseworker-assistant" } }
+              ],
+              "status": { "code": 1 }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

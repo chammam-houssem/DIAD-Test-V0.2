@@ -18,11 +18,11 @@ const STACK_GAP = 140;
 
 // Institutional order for component rows inside a statement container.
 const COMPONENT_ORDER = [
-  "C.activation",
-  "C.execution",
   "A",
   "D",
   "I",
+  "C.activation",
+  "C.execution",
   "B",
   "O.on_compliance",
   "O.on_failure",
@@ -62,18 +62,19 @@ function layoutMetrics(counts) {
   );
   const aimRows = Math.max(counts.get("I") || 0, 1);
   const objectRows = Math.max(counts.get("B") || 0, counts.get("entity") || 0, 1);
-  const actorY = LANE_TOP + conditionRows * ROW_GAP + 56;
+  const actorY = LANE_TOP;
   const deonticY = actorY + 72;
   const aimY = deonticY + 72;
-  const objectY = aimY + aimRows * ROW_GAP + 42;
+  const conditionY = aimY + aimRows * ROW_GAP + 42;
+  const objectY = conditionY + conditionRows * ROW_GAP + 42;
   const outcomeY = objectY + objectRows * ROW_GAP + 74;
   const height = Math.max(CONTAINER_MIN_H, outcomeY + CHIP_H + 70);
-  return { actorY, deonticY, aimY, objectY, outcomeY, height };
+  return { actorY, deonticY, aimY, conditionY, objectY, outcomeY, height };
 }
 
 function componentLane(component, metrics) {
-  if (component === "C.activation") return { x: 52, y: LANE_TOP };
-  if (component === "C.execution") return { x: 498, y: LANE_TOP };
+  if (component === "C.activation") return { x: 52, y: metrics.conditionY };
+  if (component === "C.execution") return { x: 498, y: metrics.conditionY };
   if (component === "A") return { x: 290, y: metrics.actorY };
   if (component === "D") return { x: 305, y: metrics.deonticY };
   if (component === "I") return { x: 290, y: metrics.aimY };
@@ -105,40 +106,9 @@ function displayKind(component) {
   return component;
 }
 
-function objectIcon(label, ref) {
-  const text = `${label || ""} ${ref || ""}`.toLowerCase();
-  if (text.includes("spreadsheet") || text.includes("table") || text.includes("csv")) return "SHEET";
-  if (text.includes("registry") || text.includes("database")) return "DATA";
-  return "FILE";
-}
-
-function visualNode(stmt, component, label) {
-  return {
-    id: `visual::${stmt.id}::${component}`,
-    component,
-    data: { visual: true },
-    kind: "component",
-    label,
-    parent: stmt.id,
-    ref: null,
-    rule_id: stmt.rule_id,
-  };
-}
-
-function completeDecisionSlots(stmt, children) {
-  const slots = [...children];
-  const has = (component) => slots.some((child) => child.component === component);
-
-  if (stmt.data?.deontic_operator && !has("D")) {
-    slots.push(visualNode(stmt, "D", stmt.data.deontic_operator));
-  }
-  if (!has("O.on_compliance")) {
-    slots.push(visualNode(stmt, "O.on_compliance", "compliance path"));
-  }
-  if (!has("O.on_failure")) {
-    slots.push(visualNode(stmt, "O.on_failure", "violation / failure path"));
-  }
-  return slots;
+function objectKind(component) {
+  const kind = component.data?.properties?.direct_object_kind;
+  return kind ? pretty(kind) : "Type not declared";
 }
 
 // Order statements by the compiled workflow chain (event_activation edges)
@@ -215,7 +185,7 @@ export function nestedTransform(graph) {
 
   const sortedStatements = orderStatements(statements, graph.edges);
   for (const stmt of sortedStatements) {
-    const children = completeDecisionSlots(stmt, childrenByRule.get(stmt.id) || []).sort((a, b) => {
+    const children = [...(childrenByRule.get(stmt.id) || [])].sort((a, b) => {
       const ka = componentRank(a.component);
       const kb = componentRank(b.component);
       if (ka !== kb) return ka - kb;
@@ -277,8 +247,8 @@ export function nestedTransform(graph) {
           workflow_stage: parentStatement?.data?.workflow_stage || null,
           derivation: c.data?.derivation || null,
           links: linked,
-          icon: c.component === "B" || c.component === "entity" ? objectIcon(c.label, c.ref) : null,
-          visual: Boolean(c.data?.visual),
+          icon: c.component === "B" || c.component === "entity" ? objectKind(c) : null,
+          visual: false,
           wip: c.data?.properties?.canonical_status === "in_progress",
         },
       });
@@ -312,14 +282,18 @@ export function nestedTransform(graph) {
       });
     };
 
-    const actor = first("A") || first("entity") || first("I") || first("B");
-    for (const condition of [...all("C.activation"), ...all("C.execution")]) {
-      addInternal(condition, actor, "condition-merge");
-    }
     addInternal(first("A"), first("D"));
     addInternal(first("D") || first("A"), first("I"));
-    addInternal(first("I"), first("B") || first("entity"));
-    const finalMain = first("B") || first("entity") || first("I");
+    const conditions = [...all("C.activation"), ...all("C.execution")];
+    const conditionSource = first("I") || first("D") || first("A");
+    for (const condition of conditions) addInternal(conditionSource, condition, "condition-entry");
+    const object = first("B") || first("entity");
+    if (conditions.length) {
+      for (const condition of conditions) addInternal(condition, object, "condition-merge");
+    } else {
+      addInternal(conditionSource, object);
+    }
+    const finalMain = object || conditionSource;
     addInternal(finalMain, first("O.on_compliance"), "outcome-compliance");
     addInternal(finalMain, first("O.on_failure"), "outcome-failure");
   }

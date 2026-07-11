@@ -549,6 +549,12 @@ One replayable event trace → state, facts, evaluations, findings, metrics.
   *Accept:* invalid events rejected; valid seed events pass; every required
   field maps to a `PO/F/EB` need; conditional cardinality and v0.1 migration are
   tested; source-to-DIAD losses remain explicit.
+  — ◐ 2026-07-11: groundwork landed — OTel compatibility manifest
+  (`docs/otel_compatibility_manifest.yaml`, upstream pinned) plus first two
+  draft OTLP fixtures and drift test (`tests/fixtures/otlp/`,
+  `tests/test_otel_manifest.py`); compatibility strategy decided as flat
+  evaluator-facing projection (OTEL plan D-8). Schema itself still gated on
+  `PO-OPEN-02`/`PO-OPEN-04` and user sign-off.
 - [ ] **3.** Append-only `EventStore`.
   *Accept:* `events_diad.jsonl` written, read, ordered, replayed.
 - [ ] **4.** `CanonicalState` + identity/delegation reducers.

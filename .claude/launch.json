@@ -7,6 +7,12 @@
       "runtimeArgs": ["--prefix", "map", "run", "dev"],
       "port": 5173,
       "autoPort": true
+    },
+    {
+      "name": "html-landing",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8642", "--directory", "HTML"],
+      "port": 8642
     }
   ]
 }

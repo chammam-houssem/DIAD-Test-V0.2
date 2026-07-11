@@ -1,0 +1,80 @@
+{
+  "_fixture": {
+    "status": "draft",
+    "purpose": "WP-3 groundwork: paired MCP CLIENT/SERVER spans for one tools/call — shared mcp.session.id, server span parented on the client span via propagated W3C context (params._meta). Not yet normalization-tested (that is WP-4); consumed only by tests/test_otel_manifest.py for spec-lock drift visibility.",
+    "manifest": "docs/otel_compatibility_manifest.yaml",
+    "pinned_commit": "63f8200eee093730ce845d26ce2aafb621b0807e",
+    "raw_ref_note": "Per D-10, offline fixtures use repo-relative file refs until TBD-17 defines the content-addressed store."
+  },
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": { "stringValue": "diad-fixture-agent" } },
+          { "key": "service.namespace", "value": { "stringValue": "diad-sandbox" } }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "fixture.instrumentation.mcp.client",
+            "version": "0.0.1"
+          },
+          "spans": [
+            {
+              "traceId": "7c1efff798038103d269b633813fc61d",
+              "spanId": "aaa19b7ec3c1b201",
+              "parentSpanId": "",
+              "name": "tools/call search_documents",
+              "kind": 3,
+              "startTimeUnixNano": "1783190401000000000",
+              "endTimeUnixNano": "1783190401400000000",
+              "attributes": [
+                { "key": "mcp.method.name", "value": { "stringValue": "tools/call" } },
+                { "key": "mcp.session.id", "value": { "stringValue": "mcp-session-fixture-01" } },
+                { "key": "mcp.protocol.version", "value": { "stringValue": "2025-06-18" } },
+                { "key": "gen_ai.tool.name", "value": { "stringValue": "search_documents" } },
+                { "key": "server.address", "value": { "stringValue": "mcp-fixture-server.local" } },
+                { "key": "server.port", "value": { "intValue": "8443" } }
+              ],
+              "status": { "code": 1 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": { "stringValue": "diad-fixture-mcp-server" } },
+          { "key": "service.namespace", "value": { "stringValue": "diad-sandbox" } }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "fixture.instrumentation.mcp.server",
+            "version": "0.0.1"
+          },
+          "spans": [
+            {
+              "traceId": "7c1efff798038103d269b633813fc61d",
+              "spanId": "bbb19b7ec3c1b202",
+              "parentSpanId": "aaa19b7ec3c1b201",
+              "name": "tools/call search_documents",
+              "kind": 2,
+              "startTimeUnixNano": "1783190401050000000",
+              "endTimeUnixNano": "1783190401350000000",
+              "attributes": [
+                { "key": "mcp.method.name", "value": { "stringValue": "tools/call" } },
+                { "key": "mcp.session.id", "value": { "stringValue": "mcp-session-fixture-01" } },
+                { "key": "gen_ai.tool.name", "value": { "stringValue": "search_documents" } }
+              ],
+              "status": { "code": 1 }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -582,3 +582,19 @@ additive at the compiler/IR/mapper layers.
   intentionally semantic, additive change; count assertions updated (24 → 30,
   5 → 8 modules). `nabdico check --strict`: 30 rules, 0 failures, 0 link gaps.
   Full suite: 122 tests pass.
+
+## 2026-07-11 — Mapper bundle v0.2 (additive export)
+
+- Added `nabdico mapper-bundle <sandbox> --output <dir> [--check]` and the
+  compiler-owned `mapper-bundle/v0.2` contract. It exports compiled rules,
+  component graph, scenario memberships, linked architecture manifests, CIS
+  manifests/workflows, provenance, strict-check status, and deterministic
+  source/bundle checksums for the read-only mapper.
+- The component graph now adds compiler-derived `D` endpoints from each
+  compiled rule's deontic operator so the mapper can render the formal order
+  without a frontend placeholder. Rule lowering, evaluator behavior,
+  registries, and CIS runtime semantics are unchanged. CIS binding labels are
+  explicitly manifest evidence rather than runtime claims.
+- Validation: `python -m pytest tests/test_mapper_bundle.py -q` (2 passed),
+  bundle regeneration, and `mapper-bundle --check` passed against the current
+  30-rule corpus.
