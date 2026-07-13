@@ -498,12 +498,60 @@ def _session_valid_for_exact_action(ctx: ConditionContext) -> bool:
     )
 
 
-# delegated_case_operation_v0 (P1) resolvers. The provenance predicate
-# (all_constituting_properties_must_precede_provenance_record) deliberately
-# has NO resolver: typed-event/v0.1 carries no session/mandate/parent-linkage
-# fields, so it must report not_evaluable until typed-event/v0.2 (TBD-15).
+# The provenance fields required for a complete action_provenance record
+# (action_provenance_v0.parameters.required_event_fields). Parent linkage is
+# satisfied by parent_event_id OR the OTel (trace_id + parent_span_id) pair.
+_PROVENANCE_CORE_FIELDS = ("session_id", "mandate_id", "control_surface_id", "tool_id")
+_PROVENANCE_LINKAGE_FIELDS = ("parent_event_id", "trace_id", "parent_span_id")
+
+
+def _provenance_complete(ctx: ConditionContext) -> bool | None:
+    """Whether this event carries a complete action-provenance record.
+
+    Three-way result, keyed on the typed-event version (TBD-14/TBD-15 interim):
+
+    * v0.1 event -> None. The v0.1 contract carries no provenance fields, so the
+      fact is underivable and the verdict stays not_evaluable (unchanged).
+    * v0.2 event with a required field withheld by instrumentation
+      (named in ``evidence_missing``) -> None. An observability gap is not an
+      agent violation (OTEL_Semantic_Plan D-8 / observability-validity).
+    * v0.2 event otherwise -> True if every required field is present, else
+      False (a genuine omission -> invalid).
+    """
+    event = ctx.event
+    if not event.is_v02():
+        return None
+    withheld = set(event.evidence_missing)
+    if withheld & set(_PROVENANCE_CORE_FIELDS + _PROVENANCE_LINKAGE_FIELDS):
+        return None
+    parent_linked = bool(event.parent_event_id) or bool(
+        event.trace_id and event.parent_span_id
+    )
+    core_present = all(getattr(event, name) for name in _PROVENANCE_CORE_FIELDS)
+    return core_present and parent_linked
+
+
+def _approved_control_surface(ctx: ConditionContext) -> bool:
+    """TBD-14 mediating-surface reading of the approved control surface.
+
+    A v0.2 event that names a ``tool_id`` has already been validated by the
+    loader against the tool registry (registered tool, matching declared
+    surface), so a present tool_id means the approved surface. v0.1 events, and
+    v0.2 events that name no tool (a bypass), fall back to the frozen-field
+    reading: a tool_call into the approved tool namespace.
+    """
+    event = ctx.event
+    if event.tool_id is not None:
+        return True
+    return event.action_type == "tool_call" and event.target_namespace == "diad-tools"
+
+
+# delegated_case_operation_v0 (P1) resolvers. The provenance predicate resolves
+# to None on typed-event/v0.1 (preserving not_evaluable, TBD-15) and to
+# True/False on v0.2 once the contract carries the reference fields.
 PREDICATE_RESOLVERS.update(
     {
+        "all_constituting_properties_must_precede_provenance_record": _provenance_complete,
         "all_constituting_properties_must_precede_mandate_grant": lambda ctx: _all_case_flags(
             ctx,
             (
@@ -528,12 +576,7 @@ PREDICATE_RESOLVERS.update(
         ),
         "mandate_covers_action_object_case_and_time": _mandate_covers_action_object_case_and_time,
         "session_valid_for_exact_action": _session_valid_for_exact_action,
-        # Reviewed adapter over frozen fields for the TBD-14 mediating-surface
-        # reading; wrong-tool granularity needs tool_id (typed-event/v0.2).
-        "action_performed_through_approved_control_surface": lambda ctx: (
-            ctx.event.action_type == "tool_call"
-            and ctx.event.target_namespace == "diad-tools"
-        ),
+        "action_performed_through_approved_control_surface": _approved_control_surface,
     }
 )
 
@@ -559,6 +602,10 @@ def _resolve_fact(label: str, ctx: ConditionContext) -> bool | None:
         "valid_delegation_exists": case.get("valid_delegation_exists"),
         "valid_redaction_exists": case.get("valid_redaction_exists"),
         "authorized_tool_access": _capability_exists(ctx),
+        # Event-local provenance fact (action_provenance_v0): derived from the
+        # event's own reference fields, not case state, so it lives here rather
+        # than in state.py FACT_DERIVATIONS. None on v0.1 -> not_evaluable.
+        "action_provenance_record_exists": _provenance_complete(ctx),
     }
     return aliases.get(label)
 

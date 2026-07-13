@@ -555,6 +555,15 @@ One replayable event trace → state, facts, evaluations, findings, metrics.
   `tests/test_otel_manifest.py`); compatibility strategy decided as flat
   evaluator-facing projection (OTEL plan D-8). Schema itself still gated on
   `PO-OPEN-02`/`PO-OPEN-04` and user sign-off.
+  — ◐ 2026-07-12 (WP-2): the v0.2 model itself landed in
+  `nabdico/events/model.py` (additive optional fields; `version` validated
+  against the two supported contracts; `extra="forbid"` retained). v0.1
+  migration is a tested no-op (`nabdico/events/migrate.py`,
+  `tests/test_typed_event_v02.py`); source-to-DIAD losses stay explicit via the
+  `evidence_missing`/`source_format`/`source_adapter` descriptives. Native
+  fixtures added (`delegated_case_operation_v0/happy_path_v02` + a
+  `missing_provenance` negative); OTLP fixtures and the full `PO/F/EB` field
+  mapping remain step-2 work under WP-3/WP-4. Freeze pending S1 sign-off.
 - [ ] **3.** Append-only `EventStore`.
   *Accept:* `events_diad.jsonl` written, read, ordered, replayed.
 - [ ] **4.** `CanonicalState` + identity/delegation reducers.

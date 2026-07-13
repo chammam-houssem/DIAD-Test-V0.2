@@ -621,6 +621,19 @@ occurred?**
   D-7–D-12 (verdict projection mapping, flat evaluator projection, two-stage
   dedup, `raw_ref`/TBD-17, evidence profiles/TBD-18, WP-7/WP-10 gated on
   WP-8). Schema still gated on `PO-OPEN-02`/`PO-OPEN-04` and user sign-off.
+  — ◐ 2026-07-12 (WP-2): `typed-event/v0.2` drafted directly in
+  `nabdico/events/model.py` as additive optional fields (correlation, session/
+  mandate, tool/control-surface, TBD-14 dual hedge `*_mediating_surface_id` +
+  `*_recipient_id`, `raw_ref`, `evidence_missing`); v0.1 loads unchanged
+  (`nabdico/events/migrate.py` no-op upgrade). This resolves P1's designed
+  `not_evaluable`: `_provenance_complete` now derives
+  `action_provenance_record_exists` — the v0.2 happy path
+  (`delegated_case_operation_v0/happy_path_v02`) evaluates DCO-03 **valid**,
+  `mutations/missing_provenance` **invalid**, and a withheld-field variant
+  stays **not_evaluable** (instrumentation vs behavior). `action_provenance_v0`
+  → `status: draft`; new `registries/tool_registry.yaml` gates tool/surface
+  ids. Item stays open pending WP-3→WP-8 (OTel fixtures + adapter + equivalence)
+  and S1 schema-freeze sign-off. TBD-14 interim = mediating-surface reading.
 - [ ] 4. **Build the selected executable baseline** — if the coverage review
   retains production change, implement only the scoped-session and traceability
   modules first, each with four rules, resolvers, reducers, happy traces, and

@@ -1,4 +1,10 @@
+# Reference shape of a typed event. This file documents the contract; it is
+# not loaded or validated by code (the authoritative schema is
+# nabdico/events/model.py::TypedEvent). Two versions coexist.
+#
+# typed-event/v0.1 — the original flat contract (required fields only):
 event:
+  version: typed-event/v0.1
   run_id: ""
   event_id: ""
   timestamp: ""
@@ -24,3 +30,35 @@ event:
   target_namespace: ""
   pre_state_ref: ""
   post_state_ref: ""
+
+# typed-event/v0.2 — adds the optional fields below (WP-2 / TBD-15). Every field
+# is optional and absent on a v0.1 record, so a v0.1 event validates and
+# evaluates unchanged. The evaluator reads them flat (D-8), never nested.
+event_v0_2_additions:
+  # Correlation / causal linkage (OTel span/trace surface).
+  trace_id: null
+  span_id: null
+  parent_span_id: null
+  parent_event_id: null       # OR (trace_id + parent_span_id) for parent linkage
+  tool_call_id: null
+  # Delegated authority / session references.
+  session_id: null
+  mandate_id: null
+  delegation_id: null
+  capability_id: null
+  # Control-surface / tool identity (mediating-surface reading, TBD-14). A named
+  # tool_id / control_surface_id must resolve against registries/tool_registry.yaml.
+  tool_id: null
+  control_surface_id: null
+  # Indirect-object dual hedge (TBD-14): both carried; only the mediating
+  # surface is read by the interim evaluator, the recipient is retained unread.
+  indirect_object_mediating_surface_id: null
+  indirect_object_recipient_id: null
+  # Provenance / policy.
+  raw_ref: null               # frozen as "sha256:<hex>" when present (D-10)
+  policy_version: null
+  # Adapter descriptives: how the event was derived, and which required fields
+  # the instrumentation could not supply (withheld -> not_evaluable, not invalid).
+  source_format: null
+  source_adapter: null
+  evidence_missing: []

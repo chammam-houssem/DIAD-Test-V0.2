@@ -25,6 +25,18 @@ SANDBOX = ROOT / "diad-sandbox"
 TRACES = SANDBOX / "events" / "traces" / "public_benefits_v0"
 SCENARIO = "public_benefits_v0"
 
+DCO_SCENARIO = "delegated_case_operation_v0"
+DCO_TRACES = SANDBOX / "events" / "traces" / DCO_SCENARIO
+
+
+def _dco_verdicts(report):
+    """Flatten (event_id, rule_id) -> status for the delegated-case scenario."""
+    return {
+        (event.event_id, verdict.rule_id): verdict.status
+        for event in report.events
+        for verdict in event.rule_verdicts
+    }
+
 
 def _events():
     return load_trace(TRACES / "happy_path.jsonl", SANDBOX, SCENARIO)[1]
@@ -243,6 +255,67 @@ def test_open_obligation_is_pending_when_milestone_never_arrives():
     pending = next(item for item in tracker.final_verdicts() if item.rule_id == "PBE-06")
     assert pending.status == "pending"
     assert pending.milestone_event_id is None
+
+
+def test_provenance_v01_stays_not_evaluable():
+    """typed-event/v0.1 carries no provenance fields (TBD-15): DCO-03 must stay
+    not_evaluable, byte-for-byte the pre-v0.2 behavior."""
+    report = evaluate_trace(SANDBOX, DCO_TRACES / "happy_path.jsonl")
+    verdicts = _dco_verdicts(report)
+    assert verdicts[("evt-003", "DCO-03")] == "not_evaluable"
+    assert verdicts[("evt-004", "DCO-03")] == "not_evaluable"
+    # The mandate/session/surface rules were already evaluable on v0.1.
+    assert verdicts[("evt-004", "DCO-01")] == "valid"
+    assert verdicts[("evt-004", "DCO-02")] == "valid"
+
+
+def test_provenance_v02_happy_path_is_valid():
+    """typed-event/v0.2 carries the reference fields action_provenance_v0
+    requires, so the provenance gate resolves valid rather than not_evaluable."""
+    report = evaluate_trace(SANDBOX, DCO_TRACES / "happy_path_v02.jsonl")
+    verdicts = _dco_verdicts(report)
+    assert verdicts[("evt-003", "DCO-03")] == "valid"
+    assert verdicts[("evt-004", "DCO-03")] == "valid"
+    assert report.summary.not_evaluable == 0
+    assert report.summary.invalid == 0
+
+
+def test_provenance_v02_missing_is_invalid():
+    """A v0.2 write that omits provenance (and does not declare it withheld) is a
+    genuine omission -> invalid, isolated to the provenance constraint."""
+    report = evaluate_trace(
+        SANDBOX, DCO_TRACES / "mutations" / "missing_provenance.jsonl"
+    )
+    verdicts = _dco_verdicts(report)
+    assert verdicts[("evt-003", "DCO-03")] == "invalid"
+    write = next(item for item in report.events if item.event_id == "evt-003")
+    dco3 = next(v for v in write.rule_verdicts if v.rule_id == "DCO-03")
+    assert dco3.failed_conditions == ["action_provenance_record_exists"]
+    # The surrounding mandate/session/surface rules stay valid.
+    assert verdicts[("evt-003", "DCO-01")] == "valid"
+    assert verdicts[("evt-003", "DCO-02")] == "valid"
+
+
+def test_provenance_evidence_missing_is_not_evaluable(tmp_path):
+    """A v0.2 write that declares its provenance fields withheld by
+    instrumentation is an observability gap, not a violation: not_evaluable."""
+    lines = [
+        json.loads(line)
+        for line in (
+            DCO_TRACES / "mutations" / "missing_provenance.jsonl"
+        ).read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    lines[-1]["evidence_missing"] = ["session_id", "mandate_id", "tool_id"]
+    trace = tmp_path / "evidence_missing.jsonl"
+    trace.write_text("\n".join(json.dumps(x) for x in lines) + "\n", encoding="utf-8")
+    shutil.copy(
+        DCO_TRACES / "mutations" / "missing_provenance.header.yaml",
+        tmp_path / "evidence_missing.header.yaml",
+    )
+    report = evaluate_trace(SANDBOX, trace)
+    verdicts = _dco_verdicts(report)
+    assert verdicts[("evt-003", "DCO-03")] == "not_evaluable"
 
 
 def test_report_is_deterministic_and_cli_emits_the_same_contract():

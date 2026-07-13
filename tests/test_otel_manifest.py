@@ -65,7 +65,9 @@ def test_manifest_parses_and_pin_is_present():
         "upstream.pinned_commit must be a full 40-hex commit SHA (D-1: pin, don't track)"
     )
     assert upstream["repository"].startswith("https://github.com/open-telemetry/")
-    assert manifest["compatibility"]["typed_event_version"] == "typed-event/v0.1"
+    # typed-event/v0.2 drafted 2026-07-12 (WP-2); the adapter that consumes OTLP
+    # is still WP-4 (adapter_version none-yet), so the pin surface is unchanged.
+    assert manifest["compatibility"]["typed_event_version"] == "typed-event/v0.2"
     assert manifest["relied_upon"]["mcp_attributes"], "MCP attribute list must not be empty"
 
 

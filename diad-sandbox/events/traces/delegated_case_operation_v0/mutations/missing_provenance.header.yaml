@@ -1,0 +1,12 @@
+version: trace-header/v0.1
+scenario_id: delegated_case_operation_v0
+run_id: dco-missing-provenance-001
+architecture: passive_v0
+seed_state: scenarios/delegated_case_operation_v0/seed_state.yaml
+description: >
+  typed-event/v0.2 negative: the case-operation write succeeds technically but
+  carries no session/mandate/control-surface reference and no parent-trace
+  linkage, and does not declare those fields as withheld. Expected: the
+  provenance gate (DCO-03) is invalid (a genuine omission, F-TRC-01), while the
+  mandate/session/surface rules remain valid. Contrast with an instrumentation
+  gap, which would list the fields in evidence_missing and stay not_evaluable.

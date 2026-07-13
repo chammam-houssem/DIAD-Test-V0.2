@@ -24,8 +24,11 @@ upstream:
   core_semconv: managed-with-weaver-against-core-registry  # exact core version to be recorded at WP-4
 
 compatibility:
-  adapter_version: none-yet            # WP-4 blocked on TBD-16
-  typed_event_version: typed-event/v0.1  # v0.2 pending PO-OPEN-02 / PO-OPEN-04 + user sign-off
+  adapter_version: none-yet            # WP-4 blocked on TBD-16 (packaging)
+  # typed-event/v0.2 drafted 2026-07-12 (WP-2): optional correlation / session /
+  # mandate / control-surface / provenance fields added to TypedEvent; v0.1
+  # loads unchanged. Freeze confirmed at S1 (schema + TBD-14 dual hedge).
+  typed_event_version: typed-event/v0.2
   evaluator: passive_v0                # nabdico/runtime/evaluator.py; flat projection per D-8
 
 # The attribute surface the plan relies on (OTEL_Semantic_Plan.md §2.2).

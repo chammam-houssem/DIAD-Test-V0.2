@@ -44,7 +44,9 @@ def _header_path(trace_path: Path) -> Path:
     return trace_path.with_name(trace_path.stem + ".header.yaml")
 
 
-def _load_registry_index(sandbox_root: Path) -> tuple[dict[str, dict], dict[str, dict]]:
+def _load_registry_index(
+    sandbox_root: Path,
+) -> tuple[dict[str, dict], dict[str, dict], dict[str, dict], set[str]]:
     registries = sandbox_root / "registries"
 
     def read(name: str, key: str, id_field: str) -> dict[str, dict]:
@@ -54,9 +56,20 @@ def _load_registry_index(sandbox_root: Path) -> tuple[dict[str, dict], dict[str,
         entries = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get(key) or []
         return {entry[id_field]: entry for entry in entries if id_field in entry}
 
+    tools = read("tool_registry", "tools", "tool_id")
+    surfaces = set(read("tool_registry", "control_surfaces", "control_surface_id"))
+    # A tool implies its declared control surface, so tool entries may name a
+    # surface the control_surfaces block also lists; union keeps both valid.
+    surfaces.update(
+        entry["control_surface_id"]
+        for entry in tools.values()
+        if entry.get("control_surface_id")
+    )
     return (
         read("actor_registry", "actors", "actor_id"),
         read("object_registry", "objects", "object_id"),
+        tools,
+        surfaces,
     )
 
 
@@ -85,7 +98,7 @@ def load_trace(
         )
 
     vocab = load_vocab(sandbox_root)
-    actors, objects = _load_registry_index(sandbox_root)
+    actors, objects, tools, control_surfaces = _load_registry_index(sandbox_root)
 
     events: list[TypedEvent] = []
     errors: list[str] = []
@@ -122,6 +135,7 @@ def load_trace(
 
         _check_vocab(errors, where, event, vocab)
         _check_registries(errors, where, event, actors, objects)
+        _check_tool_registry(errors, where, event, tools, control_surfaces)
         events.append(event)
 
     if errors:
@@ -179,3 +193,46 @@ def _check_registries(
                 f"{where}: target_object_class '{event.target_object_class}' does not match the "
                 f"registry ({event.target_object_id} is registered as '{target['object_class']}')"
             )
+
+
+def _check_tool_registry(
+    errors: list[str],
+    where: str,
+    event: TypedEvent,
+    tools: dict[str, dict],
+    control_surfaces: set[str],
+) -> None:
+    """Validate v0.2 tool/control-surface references against the registry.
+
+    Fires only when the event names a tool_id or control_surface_id (v0.2). A
+    named tool must be registered, and if it declares a control surface the
+    event's control_surface_id must match it — the mediating-surface reading
+    (TBD-14) means a tool used through the wrong surface is a registry mismatch,
+    not silently accepted.
+    """
+    if not tools:
+        return
+    if event.tool_id is not None:
+        entry = tools.get(event.tool_id)
+        if entry is None:
+            errors.append(f"{where}: tool_id '{event.tool_id}' is not in the tool registry")
+        else:
+            declared = entry.get("control_surface_id")
+            if (
+                declared
+                and event.control_surface_id is not None
+                and event.control_surface_id != declared
+            ):
+                errors.append(
+                    f"{where}: control_surface_id '{event.control_surface_id}' does not match "
+                    f"the tool registry ({event.tool_id} is approved on '{declared}')"
+                )
+    if (
+        event.control_surface_id is not None
+        and control_surfaces
+        and event.control_surface_id not in control_surfaces
+    ):
+        errors.append(
+            f"{where}: control_surface_id '{event.control_surface_id}' is not a registered "
+            f"control surface"
+        )

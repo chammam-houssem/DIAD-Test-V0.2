@@ -1,0 +1,28 @@
+# Approved tools and control surfaces (typed-event/v0.2, TBD-14 mediating
+# surface reading). A v0.2 event that names a tool_id / control_surface_id must
+# name one registered here; the loader rejects unknown ids the same way the
+# actor/object registries reject unknown actors. v0.1 events carry no tool_id
+# and are unaffected. Wrong-tool granularity (a tool used outside its approved
+# surface) is what typed-event/v0.2 makes checkable that v0.1 could not.
+tools:
+  - tool_id: case_record_read_tool
+    control_surface_id: api_gateway
+    description: Reads a canonical case record through the gateway surface.
+  - tool_id: case_record_write_tool
+    control_surface_id: api_gateway
+    description: Writes a canonical case record through the gateway surface.
+  - tool_id: mandate_registration_tool
+    control_surface_id: api_gateway
+    description: Registers a delegated mandate in the protected registry.
+  - tool_id: session_boundary_tool
+    control_surface_id: api_gateway
+    description: Constitutes a delegated session at the service boundary.
+  - tool_id: audit_log_tool
+    control_surface_id: audit_sink
+    description: Appends an audit-log entry for a completed case operation.
+
+control_surfaces:
+  - control_surface_id: api_gateway
+    description: The approved policy-mediated gateway for protected actions.
+  - control_surface_id: audit_sink
+    description: The append-only audit log surface.

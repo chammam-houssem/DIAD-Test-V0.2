@@ -1,17 +1,19 @@
 module_id: action_provenance_v0
 module_type: fact_module
-status: design_only
+status: draft
 version: v0
 
 description: >
   Defines when a case operation carries a complete, attributable provenance
   record: acting agent, represented principal, session reference, mandate
   reference, control-surface reference, and parent trace linkage. Constituted
-  by OPS-P1-PROVENANCE-001 and consumed by DCO-03. design_only on purpose:
-  typed-event/v0.1 carries none of the reference fields, so the fact is not
-  derivable until typed-event/v0.2 (TBD-15). This module is the concrete
-  field-requirement evidence P1 owes that decision; verdicts stay
-  not_evaluable rather than silently true.
+  by OPS-P1-PROVENANCE-001 and consumed by DCO-03. Draft as of typed-event/v0.2
+  (WP-2, 2026-07-12): the contract now carries the required reference fields, so
+  the fact action_provenance_record_exists is derived by _provenance_complete —
+  True when all fields are present, False on a genuine omission (invalid), and
+  None on a v0.1 event or when a required field is withheld by instrumentation
+  (evidence_missing) so the verdict stays not_evaluable rather than silently
+  true. Module freeze (status: bound) is deferred to P1 graduation (S4).
 
 public_interface:
   facts: [action_provenance_record_exists]
@@ -36,10 +38,18 @@ internal_rules: [OPS-P1-PROVENANCE-001]
 code_bindings:
   state_entities: []
   reducers: []
-  fact_resolvers: []
-  evaluator_hooks: []
+  # _provenance_complete resolves both the public fact
+  # (action_provenance_record_exists) and the constituting predicate
+  # (all_constituting_properties_must_precede_provenance_record).
+  fact_resolvers:
+    - "nabdico.runtime.evaluator._provenance_complete"
+  evaluator_hooks:
+    - "nabdico.runtime.evaluator._provenance_complete"
   event_types: [case_operation_requested]
-  tests: []
+  tests:
+    - "tests/test_evaluator.py::test_provenance_v02_happy_path_is_valid"
+    - "tests/test_evaluator.py::test_provenance_v02_missing_is_invalid"
+    - "tests/test_evaluator.py::test_provenance_v01_stays_not_evaluable"
 
 runtime_logging:
   verdict_metadata_field: cis_refs
