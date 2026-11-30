@@ -1,10 +1,14 @@
-# Using nABDICO to evaluate agent actions
+# Using nABDICO (IG 2.0) to evaluate agent actions
 
-This demo shows how a basic Python evaluator uses rules encoded in nABDICO to answer a question in a synthetic public-benefits case: **Was the payment agent authorized to release funds?**
+This demo shows how a basic Python evaluator uses rules encoded in nABDICO format (a subset of Institutional Grammar) to answer a question in a synthetic rule-governed case: **Was the payment agent authorized to release funds?**
+
+[Open the executed notebook](demo.ipynb) to follow the two decisions. The demo runs offline using synthetic data.
 
 The evaluator reads the rules, the starting case record, and a log of agent actions. It checks whether an earlier approval action created a valid approval for the case, then uses that finding to evaluate the payment. Replaying the same log with one starting fact changed shows how identical recorded actions can receive different verdicts under the same rules.
 
-[Open the executed notebook](demo.ipynb) to follow the two decisions. The demo runs offline using synthetic data.
+Alternatively, two agent skills are available:
+ - compliance-evaluation: Evaluates rule compliance based on specified rules and scenarios.
+ - nabdico-statement-translation: Translates natural language statements into a streamlined nABDICO format.
 
 ### Open the offline rule viewer
 
