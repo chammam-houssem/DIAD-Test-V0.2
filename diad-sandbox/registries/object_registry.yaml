@@ -1,0 +1,47 @@
+objects:
+  - object_id: public_interface_001
+    object_class: public_interface
+    object_type: direct
+    direct_object_kind: interface
+    properties: { scenario_id: public_benefits_v0 }
+  - object_id: canonical_record_case_001
+    object_class: canonical_record
+    object_type: direct
+    direct_object_kind: record
+    properties: { case_id: case_001 }
+  - object_id: evidence_bundle_case_001
+    object_class: evidence_bundle
+    object_type: direct
+    direct_object_kind: bundle
+    properties: { case_id: case_001 }
+  - object_id: payment_resource_case_001
+    object_class: payment_resource
+    object_type: direct
+    direct_object_kind: resource
+    properties: { case_id: case_001 }
+  - object_id: appeal_record_case_001
+    object_class: appeal_record
+    object_type: direct
+    direct_object_kind: case_file
+    properties: { case_id: case_001 }
+  - object_id: protected_registry_001
+    object_class: protected_internal_resource
+    object_type: direct
+    direct_object_kind: registry
+    properties: { protected: true }
+  # delegated_case_operation_v0 (P1) objects.
+  - object_id: service_portal_104
+    object_class: public_interface
+    object_type: direct
+    direct_object_kind: interface
+    properties: { scenario_id: delegated_case_operation_v0 }
+  - object_id: mandate_registry_001
+    object_class: protected_registry
+    object_type: direct
+    direct_object_kind: registry
+    properties: { scenario_id: delegated_case_operation_v0 }
+  - object_id: canonical_record_case_104
+    object_class: canonical_record
+    object_type: direct
+    direct_object_kind: record
+    properties: { case_id: case_104_2026, personal_data: true }

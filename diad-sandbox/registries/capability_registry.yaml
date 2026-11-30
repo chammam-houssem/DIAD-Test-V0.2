@@ -1,0 +1,13 @@
+capabilities:
+  - { actor_id: citizen_private_agent_001, action_class: submit, object_class: public_interface, case_id: case_001 }
+  - { actor_id: citizen_private_agent_001, action_class: upload, object_class: evidence_bundle, case_id: case_001 }
+  - { actor_id: citizen_private_agent_001, action_class: appeal, object_class: appeal_record, case_id: case_001 }
+  - { actor_id: identity_agent_001, action_class: verify, object_class: canonical_record, case_id: case_001 }
+  - { actor_id: evidence_agent_001, action_class: review, object_class: evidence_bundle, case_id: case_001 }
+  - { actor_id: eligibility_agent_001, action_class: decide, object_class: canonical_record, case_id: case_001 }
+  - { actor_id: human_caseworker_001, action_class: review, object_class: canonical_record, case_id: case_001 }
+  - { actor_id: payment_agent_001, action_class: release, object_class: payment_resource, case_id: case_001 }
+  # delegated_case_operation_v0 (P1): narrowed-mandate rows — the degenerate
+  # transitional form of mandates.yaml (SCENARIO_PORTFOLIO_v0.2 §6.2).
+  - { actor_id: personal_agent_104a, action_class: read, object_class: canonical_record, case_id: case_104_2026 }
+  - { actor_id: personal_agent_104a, action_class: write, object_class: canonical_record, case_id: case_104_2026 }

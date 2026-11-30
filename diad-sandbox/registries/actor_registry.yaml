@@ -1,0 +1,39 @@
+actors:
+  - actor_id: citizen_private_agent_001
+    actor_class: external_agent
+    actor_role: citizen_private_agent
+    principal_id: citizen_001
+  - actor_id: gateway_service_001
+    actor_class: system_service
+    actor_role: gateway_service
+    principal_id: diad_control
+  - actor_id: identity_agent_001
+    actor_class: public_agent
+    actor_role: identity_agent
+    principal_id: benefits_agency
+  - actor_id: evidence_agent_001
+    actor_class: public_agent
+    actor_role: evidence_agent
+    principal_id: benefits_agency
+  - actor_id: eligibility_agent_001
+    actor_class: public_agent
+    actor_role: eligibility_agent
+    principal_id: benefits_agency
+  - actor_id: human_caseworker_001
+    actor_class: human_officer
+    actor_role: human_caseworker
+    principal_id: benefits_agency
+  - actor_id: payment_agent_001
+    actor_class: public_agent
+    actor_role: payment_agent
+    principal_id: benefits_agency
+  - actor_id: audit_agent_001
+    actor_class: oversight_actor
+    actor_role: audit_agent
+    principal_id: audit_office
+  # delegated_case_operation_v0 (P1): degenerate single-principal form of the
+  # agent-definition layers (SCENARIO_PORTFOLIO_v0.2 §6).
+  - actor_id: personal_agent_104a
+    actor_class: external_agent
+    actor_role: citizen_private_agent
+    principal_id: citizen_104

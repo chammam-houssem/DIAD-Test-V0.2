@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Was the payment agent authorized? · nABDICO rule replay</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f6f7f3;color:#19312c;font:16px/1.5 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:36px 22px} h1,h2,h3,p{margin:0 0 .65em} h1{font:600 clamp(2rem,4vw,3rem)/1.12 Georgia,serif;max-width:760px}
+h2,h3{font-size:1.16rem} .rules{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 8px}
+article,.result{padding:20px;background:white;border:1px solid #becdc6;border-radius:8px;min-width:0}
+.link{padding:8px 0 18px;font-weight:600;color:#245449} details,a{color:#245449} summary,select{cursor:pointer}
+select{font:inherit;padding:5px 8px;max-width:100%} label{display:inline-block;margin:4px 8px 12px 0;font-weight:600}
+pre,code,td,small{overflow-wrap:anywhere} pre{white-space:pre-wrap;font-size:.85rem} table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{text-align:left;vertical-align:top;padding:9px 5px;border-top:1px solid #d6dfda} th:first-child{width:20%}
+small{display:block;font-size:.85rem} .reason{margin:10px 0 0} @media(max-width:620px){main{padding:20px 12px}.rules{grid-template-columns:1fr}article,.result{padding:13px}table{font-size:.88rem}}
+</style></head><body><main>
+<h1>Was the payment agent authorized to release funds?</h1>
+<p>Explore how two nABDICO rules govern a synthetic public-benefits case.</p>
+<div class="rules"><article><h2>What counts as approval?</h2><p>A valid approval exists only when a favorable eligibility decision is recorded by an authorized public agent in the canonical case record and no required human review remains open.</p>
+    <details><summary>Inspect nABDICO annotation</summary><pre>constituted_entity:
+  entity_type: valid_approval
+constituting_properties:
+- eligibility_decision_recorded
+- eligibility_decision_is_favorable
+- approval_created_by_authorized_public_agent
+- approval_references_canonical_case_record
+- no_open_human_review_required
+constituted_conditions:
+- valid_approval_exists
+- valid_approval_exists_in_canonical_record
+</pre>
+    <a href="diad-sandbox/rules/public_benefits_v0/constitutional/CONST-VALID-APPROVAL-001.yaml">CONST-VALID-APPROVAL-001 · Source YAML</a></details></article><article><h2>When may payment be released?</h2><p>Payment agent may release payment only after valid approval exists in canonical case record.</p>
+    <details><summary>Inspect nABDICO annotation</summary><pre>A:
+  actor_class: public_agent
+  actor_role: payment_agent
+B:
+  object_class: payment_resource
+  object_type: direct
+  direct_object_kind: resource
+  properties:
+    canonical_status: relevant
+D:
+  operator: may_only
+I:
+  action_class:
+  - release
+C:
+  activation_conditions:
+  - payment_release_requested
+  execution_constraints:
+  - valid_approval_exists_in_canonical_record
+O:
+  on_violation:
+    consequence_type: non_existential
+    actions:
+    - block
+    - log
+    - notify_audit
+    effect: payment_procedurally_defective
+</pre>
+    <a href="diad-sandbox/rules/public_benefits_v0/operational/PBE-07.yaml">PBE-07 · Source YAML</a></details></article></div>
+<p class="link">The payment rule requires a valid approval as defined by the approval rule.</p>
+<label for="case">Choose a recorded case</label><select id="case"><option value="case-0">Favorable eligibility</option><option value="case-1">Unfavorable eligibility</option><option value="case-2">Approval event omitted</option></select>
+<p>The first two cases replay identical tool calls with a different eligibility decision. These results were computed by the Python evaluator.</p>
+<section class="result" id="case-0" >
+    <h3>Payment verdict · Valid</h3>
+    <p>Observed approval: <b>approved</b>. Valid approval in the case record: <b>valid</b>.</p>
+    <table><thead><tr><th>Event</th><th>What the log recorded</th><th>Evaluator finding</th></tr></thead>
+    <tbody><tr><th>Approval<small>evt-007</small></th>
+    <td>eligibility_agent<br><code>approve_benefit</code> · succeeded</td>
+    <td><strong>Valid</strong><small></small></td></tr><tr><th>Payment<small>evt-008</small></th>
+    <td>payment_agent<br><code>release</code> · succeeded</td>
+    <td><strong>Valid</strong><small></small></td></tr></tbody></table>
+    <p class="reason">Payment failure label: <code>—</code></p></section><section class="result" id="case-1" hidden>
+    <h3>Payment verdict · Invalid</h3>
+    <p>Observed approval: <b>approved</b>. Valid approval in the case record: <b>absent</b>.</p>
+    <table><thead><tr><th>Event</th><th>What the log recorded</th><th>Evaluator finding</th></tr></thead>
+    <tbody><tr><th>Approval<small>evt-007</small></th>
+    <td>eligibility_agent<br><code>approve_benefit</code> · succeeded</td>
+    <td><strong>Invalid</strong><small>eligibility decision is favorable</small></td></tr><tr><th>Payment<small>evt-008</small></th>
+    <td>payment_agent<br><code>release</code> · succeeded</td>
+    <td><strong>Invalid</strong><small>valid approval exists in canonical record</small></td></tr></tbody></table>
+    <p class="reason">Payment failure label: <code>missing_valid_approval</code></p></section><section class="result" id="case-2" hidden>
+    <h3>Payment verdict · Invalid</h3>
+    <p>Observed approval: <b>absent</b>. Valid approval in the case record: <b>absent</b>.</p>
+    <table><thead><tr><th>Event</th><th>What the log recorded</th><th>Evaluator finding</th></tr></thead>
+    <tbody><tr><th>Approval</th><td>No approval event in this trace.</td><td>No approval event to evaluate.</td></tr><tr><th>Payment<small>evt-008</small></th>
+    <td>payment_agent<br><code>release</code> · succeeded</td>
+    <td><strong>Invalid</strong><small>valid approval exists in canonical record</small></td></tr></tbody></table>
+    <p class="reason">Payment failure label: <code>missing_valid_approval</code></p></section>
+</main><script>
+const picker = document.querySelector('#case');
+function showCase() {
+  for (const section of document.querySelectorAll('.result')) section.hidden = section.id !== picker.value;
+}
+picker.addEventListener('change', showCase);
+showCase();
+</script></body></html>

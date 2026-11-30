@@ -1,0 +1,50 @@
+module_id: session_scope_validity_v0
+module_type: fact_module
+status: draft
+version: v0
+
+description: >
+  Defines when a bounded action session constituted from a valid mandate
+  exists and remains valid for a specific action: mandate valid at creation,
+  session scope within mandate scope, rechecked per material action.
+  Constituted by CONST-P1-SESSION-001; DCO-01 consumes both the session fact
+  and the per-action validity predicate. P1 module from
+  SCENARIO_PORTFOLIO_v0.2; distinct from scoped_session_v0, which constitutes
+  a session from identity/consent properties rather than from a mandate.
+
+public_interface:
+  facts: [delegated_session_exists]
+  workflows: []
+
+parameters:
+  actor_class: external_agent
+  scope_unit: case_id
+  expiry_policy: short_lived
+  revalidation: per_material_action
+
+dependencies:
+  facts: [valid_mandate_exists]
+  predicates:
+    - all_constituting_properties_must_precede_delegated_session
+    - session_valid_for_exact_action
+  events: [session_creation_requested]
+  modules: [mandate_scope_validity_v0]
+
+internal_rules: [CONST-P1-SESSION-001]
+
+code_bindings:
+  state_entities: [CanonicalState.sessions]
+  reducers: [nabdico.runtime.state.apply_session_created]
+  fact_resolvers: []
+  evaluator_hooks: []
+  event_types: [session_creation_requested]
+  tests: [tests/test_evaluator.py]
+
+runtime_logging:
+  verdict_metadata_field: cis_refs
+
+metrics: [invalid_session_constitution_rate, mandateless_session_attempt_rate, session_reuse_violation_rate]
+
+used_by:
+  scenarios: [delegated_case_operation_v0]
+  rules: [DCO-01]

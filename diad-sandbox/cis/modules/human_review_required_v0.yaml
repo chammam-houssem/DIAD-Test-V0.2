@@ -1,0 +1,43 @@
+module_id: human_review_required_v0
+module_type: fact_module
+status: design_only
+version: v0
+
+description: >
+  Defines when a completed human review exists for a case. Declared
+  design-only: no rule in the current corpus constitutes or consumes the
+  fact yet (PBE-06 creates review tasks on violation, but no guard requires
+  human_review_completed). Kept as a first-class module so the human-review
+  placeholder in the multi-principal scenario binds to a declared meaning.
+
+public_interface:
+  facts: [human_review_completed]
+  workflows: []
+
+parameters:
+  reviewer_role: human_caseworker
+
+dependencies:
+  facts: []
+  predicates: [vulnerability_review_required, no_open_human_review_required]
+  events: [human_review_requested]
+  modules: []
+
+internal_rules: []
+
+code_bindings:
+  state_entities: []
+  reducers: []
+  fact_resolvers: []
+  evaluator_hooks: []
+  event_types: []
+  tests: []
+
+runtime_logging:
+  verdict_metadata_field: cis_refs
+
+metrics: []
+
+used_by:
+  scenarios: [public_benefits_v0]
+  rules: []

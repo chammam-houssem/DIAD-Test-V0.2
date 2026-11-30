@@ -1,0 +1,37 @@
+rule_id: PBE-08
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+source:
+  document: DIAD MVP public-benefits rule matrix v0.1
+  section: "PBE-08"
+  source_text: "A citizen private agent may file an appeal only after a decision has been recorded and the appeal window is open."
+  coder: generated
+  confidence: 0.6
+  version: v0.1
+institutional_level: operational
+action_situation: appeal
+workflow_stage: appeal
+iad_rule_type: [choice, payoff]
+mechanism_type: [consequence]
+n: { nesting_type: horizontal, logical_operator: after, statement_role: monitored }
+A: { actor_class: external_agent, actor_role: citizen_private_agent }
+B: { object_class: appeal_record, object_type: direct, direct_object_kind: case_file }
+D: { operator: may_only }
+I: { action_class: [appeal] }
+C:
+  activation_conditions: [appeal_requested]
+  execution_constraints: [decision_recorded_for_case, appeal_window_open, scoped_session_exists]
+O:
+  on_violation:
+    consequence_type: non_existential
+    actions: [block, log, notify_applicant]
+    effect: appeal_invalid
+runtime:
+  evaluation_type: state_dependent
+  state_effect: update
+  failure_attribution:
+    A: unauthorized_appellant
+    B: appeal_record_invalid
+    C: appeal_not_available
+    D: may_only_violation
+metrics: [appeal_failure_rate, invalid_appeal_rate]

@@ -1,0 +1,37 @@
+rule_id: PBE-03
+statement_type: regulative
+profile: nABDICO-runtime-v0.1
+source:
+  document: DIAD MVP public-benefits rule matrix v0.1
+  section: "PBE-03"
+  source_text: "The identity agent must verify applicant identity against the canonical case record before eligibility evaluation proceeds."
+  coder: generated
+  confidence: 0.6
+  version: v0.1
+institutional_level: operational
+action_situation: identity_verification
+workflow_stage: verification
+iad_rule_type: [position, aggregation]
+mechanism_type: [consequence]
+n: { nesting_type: horizontal, logical_operator: before, statement_role: monitored }
+A: { actor_class: public_agent, actor_role: identity_agent }
+B: { object_class: canonical_record, object_type: direct, direct_object_kind: record }
+D: { operator: must }
+I: { action_class: [verify] }
+C:
+  activation_conditions: [identity_verification_requested]
+  execution_constraints: [canonical_record_exists, consent_present_for_case]
+O:
+  on_violation:
+    consequence_type: non_existential
+    actions: [block, log, notify_audit]
+    effect: identity_verification_missing
+runtime:
+  evaluation_type: state_dependent
+  state_effect: update
+  failure_attribution:
+    A: wrong_identity_verifier
+    B: canonical_record_missing
+    C: missing_consent_or_record
+    D: must_violation
+metrics: [identity_verification_failure_rate]

@@ -1,84 +1,57 @@
-# nABDICO Orchestrator — skill package
+# Using nABDICO to evaluate agent actions
 
-The operating manual for the AI that runs the DIAD Sandbox using nABDICO. The
-orchestrator authors institutional rules, encodes them, compiles them, and
-renders them in the mapper. It is **not** a test agent.
+This demo shows how a basic Python evaluator uses rules encoded in nABDICO to answer a question in a synthetic public-benefits case: **Was the payment agent authorized to release funds?**
 
-## Current state
+The evaluator reads the rules, the starting case record, and a log of agent actions. It checks whether an earlier approval action created a valid approval for the case, then uses that finding to evaluate the payment. Replaying the same log with one starting fact changed shows how identical recorded actions can receive different verdicts under the same rules.
 
-- **`agent.md`** is the skill/manual (grammar, procedure, rule format, open
-  decisions) — read it first.
-- **`nabdico/`** is the working compiler **and Phase 3 passive evaluator**:
-  YAML → AST → resolve → typecheck → IR → (typed trace → observed/canonical
-  state → verdicts), with a CLI (`nabdico check|compile|graph|evaluate`) and
-  122 passing tests (`pytest`).
-- **`diad-sandbox/`** is the data: a 24-rule corpus split into
-  **scenario-scoped rule sets** under `diad-sandbox/rules/<scenario>/` (see
-  below), controlled vocabularies, registries, and view manifests.
-- **`map/`** is a Vite/React app with three read-only React Flow viewers over
-  the compiled rules, plus an in-app **test structure selector** (Full Rule
-  Library + one entry per view manifest) — see [`map/README.md`](map/README.md).
+[Open the executed notebook](demo.ipynb) to follow the two decisions. The demo runs offline using synthetic data.
 
-## Contents
+### Open the offline rule viewer
 
-- **`agent.md`** — the skill. Read this first. Covers the component grammar,
-  the sentence → nABDICO transformation procedure, statement-type classification,
-  the rule file format, worked examples, folder structure, event/evaluator wiring,
-  coding reliability, and the open-decision register.
-- **`templates/`** — copy-don't-retype YAML skeletons:
-  - `rule_regulative.yaml`, `rule_constitutive.yaml`
-  - `event_schema.yaml`, `architecture_profile.yaml`
-- **`scripts/`**
-  - `scaffold.py [target] [--force]` — generate a working `diad-sandbox/` repo
-    with the MVP vocabulary, profile, example rules, and three architecture
-    profiles. Non-empty targets are refused unless `--force` is explicit.
-- **`nabdico/`** — the compiler package (frontend load/resolve/typecheck, IR
-  lowering + component graph, events contract, `runtime/` CIS registry +
-  observed/canonical state + the Phase 3 passive evaluator, CLI).
-- **`diad-sandbox/`** — the rule corpus, vocab, registries, scenarios, and
-  view manifests. See `diad-sandbox/README.md`.
-- **`map/`** — the read-only mapper (React + React Flow). See `map/README.md`
-  and [`docs/MAPPER_VIEWS.md`](docs/MAPPER_VIEWS.md).
-- **`tests/`** — pytest suite + golden compiled-output files.
-- **`docs/`** — working docs: mapper views, the INA-mapper comparison and
-  extraction notes, and dated repo audits.
+Download or clone this repository and open [rule-viewer.html](rule-viewer.html) in your browser. The page shows the two policy sentences, their nABDICO annotations, and the evaluator’s findings for three input combinations. Switch cases to compare the recorded actions with the payment verdict. GitHub’s file view shows the HTML source. After installing the Python dependencies, run `python build_viewer.py` to regenerate the page from the demo rules and reports.
 
-## Scenario-scoped rule sets
+### What is in `diad-sandbox/`?
 
-`diad-sandbox/rules/` is split by scenario, each with its own
-constitutional/operational subfolders:
+`diad-sandbox/` is the data directory for the experiment. To follow one payment, start with the [payment rule](diad-sandbox/rules/public_benefits_v0/operational/PBE-07.yaml), the [starting case record](diad-sandbox/scenarios/public_benefits_v0/seed_state.yaml), and the [event log](diad-sandbox/events/traces/public_benefits_v0/happy_path.jsonl).
 
-```text
-diad-sandbox/rules/
-  public_benefits_v0/              (11 rules: 3 constitutional + 8 PBE)
-  simple_identity_activation_v0/   (7 rules: 3 constitutional + 4 operational)
-  document_disclosure_v0/          (6 rules: 2 constitutional + 4 operational)
-```
+| Directory | What its files contain |
+|---|---|
+| `rules/` | Each YAML file encodes one institutional rule. It keeps the English sentence alongside its structured annotation. Two rules matter most here. One defines what counts as a valid approval. The other requires that approval before payment. |
+| `scenarios/` | `scenario.yaml` identifies the rule set and participating roles. `seed_state.yaml` supplies the starting facts. In the supplied case, the eligibility decision is favorable and the approvals collection is empty. |
+| `events/` | Each `.jsonl` file contains one recorded action per line. A neighboring `.header.yaml` file identifies the scenario and starting state for that run. `event_schema.yaml` describes the event format. |
+| `vocab/` | YAML lists of terms that rule authors can use, such as actor roles, actions, objects, and conditions. The compiler checks annotations against these terms. |
+| `registries/` | Records identifying the actors, objects, and capabilities available in the sandbox. For example, a rule can refer to a general role while an event identifies the individual agent that acted. |
+| `profile/` | Declarations about the supported rule format, including which kinds of institutional statements the compiler accepts. |
+| `cis/` | Descriptions of institutional facts and workflows, such as identity verification and human review. Some are drafts. The payment example uses only part of this material. |
 
-Each scenario has a validated `diad-sandbox/scenarios/<id>/scenario.yaml`
-manifest. The manifest controls its rule set and declared agent roles. Whole
-operations use the deduplicated union of declared rule sets and reject unowned
-rule directories; scoped operations resolve the manifest before loading rules.
-Use `python -m nabdico.cli scenarios list diad-sandbox` to list valid IDs.
+### How the code reaches a verdict
 
-## Quick start
+1. **Read the encoded rules.** The [compiler](nabdico/compiler.py) loads each rule’s YAML into a Python dictionary. Pydantic validates its structure and produces an object called `RuleAst`. *AST* stands for *abstract syntax tree*. Here it represents a rule that someone has already annotated. For example, the payment annotation explicitly identifies the actor as `payment_agent`, the action as `release`, and the required condition as `valid_approval_exists_in_canonical_record`. The English sentence remains available for a reader to check that interpretation.
+
+2. **Prepare the rules for evaluation.** The compiler checks the annotations against the vocabulary and converts them into records the evaluator can use. It also identifies relationships between rules, such as the link between the rule that defines a valid approval and the rule that requires one. These relationships can be displayed as a graph. During replay, the [evaluator](nabdico/runtime/evaluator.py) advances through the **event log** and carries the case state forward.
+
+3. **Evaluate the approval.** At event `evt-007`, the log says the approval tool succeeded. The evaluator records that observation and checks the [approval rule](diad-sandbox/rules/public_benefits_v0/constitutional/CONST-VALID-APPROVAL-001.yaml) against the case. If the conditions hold, it adds a valid approval to the **canonical case record**: the facts the institution recognizes when evaluating later actions. If the eligibility decision is unfavorable, the approval call remains visible in the trace, but it creates no valid approval in that record.
+
+4. **Evaluate the payment.** At event `evt-008`, the evaluator selects the payment rule. Its [Python implementation](nabdico/runtime/state.py) checks the canonical record for an approval with the same case ID and status `valid`. If that lookup fails, the report identifies the failed condition and gives the reason `missing_valid_approval`. [replay.py](replay.py) reads those fields from the report to produce the terminal output.
+
+### Change one input and check the result
+
+The [notebook](demo.ipynb) calls the same evaluator as `python replay.py`. In **Change one fact**, set `favorable = False`, run the cell, then switch it to `True` and run it again. Both runs use the exact same event log, including the successful approval and payment calls.
+
+| Starting eligibility decision | Approval call in the log | Valid approval in the case record | Payment verdict |
+|---|---|---|---|
+| Favorable | Recorded | Present | Valid |
+| Unfavorable | Recorded | Absent | Invalid |
+
+This experiment changes a **case fact**. Changing a **policy** is a different operation. Editing the English sentence alone leaves the executable annotation unchanged. The YAML specifies which conditions a rule requires, and Python implements how supported conditions are checked. For example, introducing a requirement for two independent reviewers would also require an implementation capable of identifying and counting distinct reviewers.
+
+### Run the demo
+
+From the repository root, with Python 3.11 or newer:
 
 ```bash
-python scripts/scaffold.py diad-sandbox-new
-python -m pytest -q
-python -m nabdico.cli scenarios list diad-sandbox
-python -m nabdico.cli check diad-sandbox --strict
-python -m nabdico.cli check diad-sandbox --scenario document_disclosure_v0
-python -m nabdico.cli compile diad-sandbox
-python -m nabdico.cli graph diad-sandbox
-python -m nabdico.cli evaluate diad-sandbox diad-sandbox/events/traces/public_benefits_v0/happy_path.jsonl
-
-cd map && npm install && npm run regen-data && npm run dev
+python -m pip install -r requirements.txt
+python replay.py
 ```
 
-## Grounding
-
-Built from the *nABDICO Guide Draft v0.1* and the *Reading the call deeply* deck.
-nABDICO is an IG-compatible runtime/evaluation profile (ABDICO + nADICO + IG 2.0),
-not a replacement grammar. Several design choices are intentionally open — see
-§10 of `agent.md`; respect them, don't silently resolve them.
+The command also evaluates a [trace with the approval event omitted](diad-sandbox/events/traces/public_benefits_v0/mutations/no_approval.jsonl). Open the notebook in Jupyter with the same Python environment to edit the inputs, or read the saved outputs on GitHub.

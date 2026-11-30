@@ -1,0 +1,10 @@
+workflow_id: unauthorized_access_response_v0
+version: v0
+
+description: >
+  Reusable institutional response to an unauthorized access attempt on a
+  protected resource: classify the boundary violation, write an audit log
+  entry, and notify the audit agent. Mirrors CONST-BOUNDARY-001's
+  on-violation actions as a named, reusable CIS workflow.
+
+actions: [classify_boundary_violation, log_audit_event, notify_audit_agent]

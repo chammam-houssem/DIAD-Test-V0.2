@@ -1,0 +1,16 @@
+canonical_state:
+  cases:
+    case_001:
+      case_id: case_001
+      status: open
+      stage_history: []
+      citizen_identity_verified: true
+      private_agent_authorized: true
+      citizen_consent_present: true
+      purpose_declared: true
+      case_scope_defined: true
+      consent_present: true
+      eligibility_decision_is_favorable: true
+  sessions: {}
+  approvals: {}
+  payments: {}

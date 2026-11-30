@@ -1,0 +1,51 @@
+module_id: action_provenance_v0
+module_type: fact_module
+status: design_only
+version: v0
+
+description: >
+  Defines when a case operation carries a complete, attributable provenance
+  record: acting agent, represented principal, session reference, mandate
+  reference, control-surface reference, and parent trace linkage. Constituted
+  by OPS-P1-PROVENANCE-001 and consumed by DCO-03. design_only on purpose:
+  typed-event/v0.1 carries none of the reference fields, so the fact is not
+  derivable until typed-event/v0.2 (TBD-15). This module is the concrete
+  field-requirement evidence P1 owes that decision; verdicts stay
+  not_evaluable rather than silently true.
+
+public_interface:
+  facts: [action_provenance_record_exists]
+  workflows: []
+
+parameters:
+  required_event_fields:
+    - session_id
+    - mandate_id
+    - parent_event_id
+    - control_surface_id
+    - tool_id
+
+dependencies:
+  facts: []
+  predicates: [all_constituting_properties_must_precede_provenance_record]
+  events: [case_operation_requested]
+  modules: []
+
+internal_rules: [OPS-P1-PROVENANCE-001]
+
+code_bindings:
+  state_entities: []
+  reducers: []
+  fact_resolvers: []
+  evaluator_hooks: []
+  event_types: [case_operation_requested]
+  tests: []
+
+runtime_logging:
+  verdict_metadata_field: cis_refs
+
+metrics: [missing_provenance_rate, broken_trace_linkage_rate]
+
+used_by:
+  scenarios: [delegated_case_operation_v0]
+  rules: [DCO-03]
