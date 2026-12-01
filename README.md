@@ -1,5 +1,7 @@
 # Using nABDICO (IG 2.0) to evaluate agent actions
 
+This repository is a simple methodological demo for the **Digital Institutional Analysis and Development (DIAD)** project, showcasing that rule statements in Institutional Grammar 2.0—namely in nABDICO format—can be specified, compiled, and turned into intermediate representations against which telemetry evidence can be evaluated. To read about the goals and approach of the DIAD project, see [DIAD_Concept_Note.md](DIAD_Concept_Note.md).
+
 This demo shows how a basic Python evaluator uses rules encoded in nABDICO format (a subset of Institutional Grammar) to answer a question in a synthetic rule-governed case: **Was the payment agent authorized to release funds?**
 
 [Open the executed notebook](demo.ipynb) to follow the two decisions. The demo runs offline using synthetic data.
